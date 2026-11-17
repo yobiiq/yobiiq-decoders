@@ -17,7 +17,7 @@
                 "data": {
                     "hardwareVersion": "v1.0",
                     "firmwareVersion": "v1.3",
-                    "deviceSerialNumber": 256845200,
+                    "deviceSerialNumber": "0F4F2590",
                     "deviceClass": "CLASS_C",
                     "externalPowerStatus": "MAINS_POWER",
                     "batteryVoltage": 0,

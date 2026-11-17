@@ -17,7 +17,7 @@
  * @copyright   YOBIIQ B.V. | https://www.yobiiq.com
  *
  * @release     06-11-2026
- * @update      06-11-2026
+ * @update      17-11-2026
  *
  * @product     P1002029   IQ UFC (iQ UFHCC underfloor heating and cooling controller)
  *
@@ -90,13 +90,13 @@ var OUTPUT_ALARM_FLAGS = [
  * Temperatures are in degrees Celsius (raw x 0.01), currents in mA, voltages in mV, powers in mW.
  *
  *   NAME        key in the decoded object, Param / Registers name in commands
- *   TYPE        U8 U16 U32 I16 STR VER VER3 ENUM FLAGS IP4
+ *   TYPE        U8 U16 U32 I16 STR VER VER3 ENUM FLAGS HEX IP4
  *   RW          what the firmware accepts over LoRaWAN: "R", "W", "RW" or "" (uplink only)
  *   RESOLUTION  decoded value = raw * RESOLUTION (and raw = value / RESOLUTION when encoding)
  *   DECIMALS    rounding of scaled values (default 3)
  *   VALUES      ENUM labels by raw value; unknown values decode as "UNKNOWN (<raw>)"
  *   FLAGS       FLAGS bits: [{NAME: ..., BIT: n, VALUES: [label when 0, label when 1]}]
- *   SIZE        byte size of FLAGS registers
+ *   SIZE        byte size of FLAGS and HEX registers
  *   MIN, MAX    accepted range of written values (in decoded units; ENUM: raw values); STR: length
  */
 var REGISTERS = {
@@ -112,7 +112,7 @@ var REGISTERS = {
     "0xFF65": {NAME: "manufacturer", TYPE: "STR", RW: "R"},
     "0xFF66": {NAME: "originalEquipmentManufacturer", TYPE: "STR", RW: "R"},
     "0xFF67": {NAME: "deviceModel", TYPE: "STR", RW: "R"},
-    "0xFF68": {NAME: "deviceSerialNumber", TYPE: "U32", RW: "R"},
+    "0xFF68": {NAME: "deviceSerialNumber", TYPE: "HEX", RW: "R", SIZE: 4},
     "0xFF69": {NAME: "firmwareVersion", TYPE: "VER", RW: "R"},
     "0xFF6A": {NAME: "hardwareVersion", TYPE: "VER", RW: "R"},
     "0xFF6B": {NAME: "externalPowerStatus", TYPE: "ENUM", RW: "R", VALUES: {0: "BATTERY_POWER", 1: "MAINS_POWER"}},
@@ -681,6 +681,9 @@ function decodeValue(bytes, index, reg) {
     case "FLAGS":
         value = decodeFlags(readUint(bytes, index, size), reg.FLAGS);
         break;
+    case "HEX":
+        value = readHex(bytes, index, size);
+        break;
     case "IP4":
         value = bytes[index] + "." + bytes[index + 1] + "." + bytes[index + 2] + "." + bytes[index + 3];
         break;
@@ -694,7 +697,7 @@ function valueSize(bytes, index, reg) {
     if (reg.TYPE === "STR") {
         return index < bytes.length ? 1 + bytes[index] : -1;
     }
-    if (reg.TYPE === "FLAGS") {
+    if (reg.TYPE === "FLAGS" || reg.TYPE === "HEX") {
         return reg.SIZE;
     }
     return has(TYPE_SIZES, reg.TYPE) ? TYPE_SIZES[reg.TYPE] : -1;
@@ -752,6 +755,14 @@ function readInt(bytes, index, size) {
     var value = readUint(bytes, index, size);
     var range = Math.pow(2, 8 * size);
     return value >= range / 2 ? value - range : value;
+}
+
+function readHex(bytes, index, size) {
+    var text = "";
+    for (var i = 0; i < size; i = i + 1) {
+        text = text + byteToHex(bytes[index + i]);
+    }
+    return text;
 }
 
 function readString(bytes, index, length) {
