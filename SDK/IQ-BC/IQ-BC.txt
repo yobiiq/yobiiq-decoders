@@ -1,0 +1,612 @@
+1. Restart the LoRaWAN interface (fPort 50)
+
+{
+    "fPort": 50,
+    "Type": "Config",
+    "Config": [
+        {
+            "Param": "restartLoRaWAN",
+            "Value": 1
+        }
+    ]
+}
+
+
+2. Configure ADR and SF (2 parameters, fPort 50)
+
+{
+    "fPort": 50,
+    "Type": "Config",
+    "Config": [
+        {
+            "Param": "adr",
+            "Value": 0
+        },
+        {
+            "Param": "sf",
+            "Value": "SF9BW125"
+        }
+    ]
+}
+
+- Enum values are given as a number (3) or as the label shown in uplinks ("SF9BW125").
+- At most 10 parameters, and at most 64 bytes once encoded (a 15 character string takes 18).
+- Strings are ASCII, at most 15 characters.
+- The device answers on fPort 50 with 00 when the command is applied, or 01 when it is rejected.
+  A rejected command changes nothing, the LoRaWAN settings of the same command included.
+
+
+3. Read device registers (fPort 100)
+
+{
+    "fPort": 100,
+    "Type": "Reading",
+    "Reading": [
+        "firmwareVersion",
+        "adr",
+        "sf",
+        "radioMode",
+        "numberOfJoinAttempts",
+        "linkCheckTimeframe",
+        "dataRetransmission",
+        "lorawanWatchdogAlarm"
+    ]
+}
+
+- At most 10 registers per Reading. Registers marked (W) below cannot be read.
+- The answer comes as an uplink on fPort 100.
+
+
+4. Two OpenTherm circuits: channel1 and channel2
+
+The BC has two OpenTherm circuits, OTC1 and OTC2, each with a boiler port and a thermostat port.
+The BC-OT1-GBS has OTC1 only: it never sends OTC2 registers or alarms, and it refuses a command
+that writes one.
+Every register below the generic ones exists once per circuit, but the Modbus settings (example 11),
+which are device-wide. Uplinks decode the registers of OTC1 into the object "channel1" and the ones
+of OTC2 into "channel2":
+
+{
+    "dataloggerTimestamp": 1767225600,
+    "channel1": {
+        "boilerFlowWaterTemperature": {"status": "REFRESHED", "value": 45.5}
+    },
+    "channel2": {
+        "boilerFlowWaterTemperature": {"status": "NOT_REFRESHED", "value": 60.25}
+    }
+}
+
+Commands name a circuit register channel1.<name> (OTC1) or channel2.<name> (OTC2), for example
+"channel1.controlStrategy"; the generic registers and the Modbus settings keep their name ("adr",
+"modbusAddress"). One command may mix both circuits, generic registers and Modbus settings.
+
+- On the air, the register address of OTC2 is the one of OTC1 plus 0x0100 (control strategy
+  0x1120 on OTC1, 0x1220 on OTC2; Data-ID 25 0x5119 and 0x5219).
+- Both circuits run at the factory. Disable an unused circuit with channel2.circuitEnabled
+  (example 9), so that its missing boiler raises no communication alarm.
+
+
+5. Configure a 15 min periodic unconfirmed uplink on fPort 1
+
+{
+    "fPort": 1,
+    "Type": "Periodic",
+    "Periodic": {
+        "UplinkInterval": 15,
+        "Mode": 0,
+        "Status": 1,
+        "Registers": [
+            "channel1.roomSetpoint",
+            "channel1.relativeModulationLevel",
+            "channel1.centralHeatingWaterPressure",
+            "channel1.roomTemperature",
+            "channel1.boilerFlowWaterTemperature",
+            "channel1.domesticHotWaterTemperature",
+            "channel1.outsideTemperature",
+            "channel1.returnWaterTemperature"
+        ]
+    }
+}
+
+- fPort 1 to 10, one configuration per fPort. Any subset of the four fields may be sent.
+- UplinkInterval: minutes, 1 to 65535
+- Mode: 0 = unconfirmed uplink, 1 = confirmed uplink
+- Status: 0 = fPort disabled, 1 = fPort enabled
+- Registers: at most 10 readable registers, of either circuit
+- Factory configuration, one uplink per circuit every 5 minutes, unconfirmed: fPort 1 with the
+  eight OTC1 Data-IDs above (16, 17, 18, 24 to 28), fPort 2 with the same Data-IDs of OTC2. The
+  other periodic fPorts have no factory configuration.
+- Switch off the uplink of an unused OTC2:
+
+{
+    "fPort": 2,
+    "Type": "Periodic",
+    "Periodic": {
+        "Status": 0
+    }
+}
+
+
+6. OpenTherm Data-IDs
+
+Each OpenTherm Data-ID (0 to 127) of each circuit is a read only register, named after its
+OpenTherm 2.2 meaning (roomTemperature is Data-ID 24, outsideTemperature Data-ID 27, ...). Any
+Data-ID can also be named dataId<Data-ID> in a Reading or a Periodic command, for example
+"channel1.dataId24" or "channel2.dataId34"; the Data-IDs without a name below decode as
+dataId<Data-ID>, with their two data bytes in hexadecimal.
+
+{
+    "fPort": 100,
+    "Type": "Reading",
+    "Reading": [
+        "channel1.masterSlaveStatus",
+        "channel1.roomTemperature",
+        "channel1.outsideTemperature",
+        "channel2.masterSlaveStatus",
+        "channel2.dataId34"
+    ]
+}
+
+- Each Data-ID decodes as {"status": ..., "value": ...}:
+  status REFRESHED: the value was updated within the shortest uplink interval of the enabled
+  periodic fPorts that carry the Data-ID (5 minutes for a Data-ID on no periodic fPort, the same
+  for uplinks and reads), NOT_REFRESHED: the value is older, UNAVAILABLE: no value (value null),
+  for example a Data-ID the boiler does not support, a value cleared by a communication alarm, or
+  a disabled circuit.
+- Temperatures in degC, levels in %, pressure in bar, flow rate in l/min, boiler capacity in kW,
+  rounded to 2 decimals (OpenTherm fixed point values have a resolution of 1/256).
+- The device reads the boiler Data-IDs on its own. It never reads the Data-IDs that a thermostat
+  writes to the boiler (controlSetpoint, masterConfiguration, remoteCommand, coolingControlSignal,
+  controlSetpoint2, maximumRelativeModulationLevel, roomSetpoint, roomSetpoint2, roomTemperature,
+  masterOpenThermVersion, masterProductVersion, dataId71), nor the status Data-IDs
+  masterSlaveStatus, dataId70 and dataId101, which it reads only with its own status in
+  controller mode or with the thermostat request. Their values come from the thermostat requests
+  that the device passes to the boiler, and in controller mode from its own requests. The
+  thermostat communication alarm clears the Data-IDs written by the thermostat, the boiler
+  communication alarm all the others.
+
+
+7. Operation mode and control strategy (fPort 50)
+
+{
+    "fPort": 50,
+    "Type": "Config",
+    "Config": [
+        {
+            "Param": "channel1.operationMode",
+            "Value": "CONTROLLER"
+        },
+        {
+            "Param": "channel1.controlStrategy",
+            "Value": "HEATING_CURVE"
+        },
+        {
+            "Param": "channel1.thermostatEnabled",
+            "Value": "DISABLED"
+        },
+        {
+            "Param": "channel1.boilerCentralHeating",
+            "Value": "ENABLED"
+        },
+        {
+            "Param": "channel1.boilerDomesticHotWater",
+            "Value": "ENABLED"
+        }
+    ]
+}
+
+- operationMode: 0 = PASSTHROUGH (the thermostat controls the boiler, factory value),
+  1 = CONTROLLER (the BC sends its own setpoint to the boiler). Writing the control strategy does
+  not change the operation mode.
+- controlStrategy, the setpoint the BC sends in controller mode:
+  1 = FIXED_SETPOINT (fixedSetpoint),
+  2 = OPENTHERM_MASTER (the control setpoint of the thermostat, factory value),
+  3 = HEATING_CURVE (from outsideTemperatureInput),
+  4 = HEATING_CURVE_ROOM_COMPENSATION (plus the room compensation, from deltaRoomTemperatureInput),
+  5 = HEATING_CURVE_DEWPOINT_FLOOR (at least dewpointTemperatureInput plus dewpointOffset),
+  6 = EXTERNAL_HEAT_DEMAND (externalHeatDemand).
+- thermostatEnabled: 0 = DISABLED, 1 = ENABLED (factory value). With OPENTHERM_MASTER in
+  controller mode and the thermostat disabled, the BC sends defaultBoilerSetpoint and
+  thermostatSourceWarning reads WARNING.
+- boilerCentralHeating, boilerDomesticHotWater, boilerCooling, boilerOutsideTemperatureCompensation,
+  boilerCentralHeating2: 0 = DISABLED, 1 = ENABLED, the boiler functions requested in controller
+  mode (factory values: central heating and domestic hot water enabled). boilerCentralHeating2 is
+  the second heating circuit of the boiler, not the second OpenTherm circuit.
+- The settings of a command are checked together at the end of the command, so they can be
+  written in any order. When the settings of a circuit do not fit together, the device answers 01
+  and keeps none of the command, for both circuits: equal outside temperatures of the curve, a
+  heating curve minimum above the maximum, a compensation minimum above the maximum. The encoder
+  only checks each value on its own; read the settings back to check a change.
+
+
+8. Heating curve and room compensation (fPort 50)
+
+{
+    "fPort": 50,
+    "Type": "Config",
+    "Config": [
+        {
+            "Param": "channel1.heatingCurveOutsideTemperature1",
+            "Value": -10
+        },
+        {
+            "Param": "channel1.heatingCurveSupplyTemperature1",
+            "Value": 60
+        },
+        {
+            "Param": "channel1.heatingCurveOutsideTemperature2",
+            "Value": 20
+        },
+        {
+            "Param": "channel1.heatingCurveSupplyTemperature2",
+            "Value": 20
+        },
+        {
+            "Param": "channel1.heatingCurveMinimumTemperature",
+            "Value": 10
+        },
+        {
+            "Param": "channel1.heatingCurveMaximumTemperature",
+            "Value": 80
+        },
+        {
+            "Param": "channel1.compensationFactorHigh",
+            "Value": 5
+        },
+        {
+            "Param": "channel1.compensationFactorLow",
+            "Value": 5
+        },
+        {
+            "Param": "channel1.compensationMinimum",
+            "Value": -3
+        },
+        {
+            "Param": "channel1.compensationMaximum",
+            "Value": 3
+        }
+    ]
+}
+
+- Temperatures and temperature differences in degC, with 2 decimals. The values above are the
+  factory values of both circuits. Ranges: heatingCurveMinimumTemperature,
+  heatingCurveMaximumTemperature and the supply temperatures 1 and 2: 0 to 100; the outside
+  temperatures 1 and 2: -40 to 60. The encoder refuses a value out of its range, and so does the
+  device (answer 01).
+- The curve is a line through point 1 (heatingCurveOutsideTemperature1,
+  heatingCurveSupplyTemperature1) and point 2 (heatingCurveOutsideTemperature2,
+  heatingCurveSupplyTemperature2), limited to heatingCurveMinimumTemperature and
+  heatingCurveMaximumTemperature. The two points may not have the same outside temperature.
+- Room compensation (strategy 4): the factor times deltaRoomTemperatureInput, limited to
+  compensationMinimum and compensationMaximum (-100 to 100 degC), added to the curve value.
+  compensationFactorHigh is used when the room is colder than its setpoint (deltaR above 0),
+  compensationFactorLow when it is warmer (deltaR below 0). Factors in degC/degC, -5 to 5 in steps of
+  0.5; the encoder refuses other values. Example: curve 50 degC, deltaR -1.2 degC, factor 5: -6 degC,
+  limited to -3 degC: 47 degC.
+- Dewpoint floor (strategy 5): the setpoint is at least dewpointTemperatureInput plus
+  dewpointOffset (0 to 20 degC, factory value 3 degC), also above heatingCurveMaximumTemperature.
+- fixedSetpoint (strategy 1): 0 to 100 degC, factory value 60 degC.
+- defaultBoilerSetpoint (0.01 to 100 degC, factory value 40 degC) is sent to the boiler while an
+  input of the strategy is missing; configurationAlarm then names the missing input.
+- The same command for OTC2 names channel2.heatingCurveOutsideTemperature1, ...
+
+
+9. Inputs and circuit (fPort 50)
+
+{
+    "fPort": 50,
+    "Type": "Config",
+    "Config": [
+        {
+            "Param": "channel1.outsideTemperatureInput",
+            "Value": -5.25
+        },
+        {
+            "Param": "channel1.dewpointTemperatureInput",
+            "Value": 12.3
+        },
+        {
+            "Param": "channel1.deltaRoomTemperatureInput",
+            "Value": -0.5
+        },
+        {
+            "Param": "channel2.externalHeatDemand",
+            "Value": 55
+        },
+        {
+            "Param": "channel2.circuitEnabled",
+            "Value": "ENABLED"
+        }
+    ]
+}
+
+- Temperatures and deltaRoomTemperatureInput in degC, with 2 decimals. Ranges:
+  outsideTemperatureInput and dewpointTemperatureInput -40 to 60, deltaRoomTemperatureInput -50 to
+  50, externalHeatDemand 0 to 100.
+- deltaRoomTemperatureInput is the room setpoint minus the room temperature. With the thermostat
+  enabled, the device also takes it from the thermostat (room setpoint and room temperature).
+  externalHeatDemand is the setpoint of the EXTERNAL_HEAT_DEMAND strategy (0 is no demand: the
+  boiler gets the default setpoint and configurationAlarm reads EXTERNAL_HEAT_DEMAND_MISSING).
+- The inputs are not saved. An input never written, cleared, or not written again within 15
+  minutes is missing: it reads null, and configurationAlarm names it in the strategies that need
+  it.
+- "Value": null clears an input at once:
+
+{
+    "fPort": 50,
+    "Type": "Config",
+    "Config": [
+        {
+            "Param": "channel2.externalHeatDemand",
+            "Value": null
+        }
+    ]
+}
+
+- heatingCurveValue (read only) reads the curve with the dewpoint floor (strategies 3 to 5),
+  without the room compensation, null in the other strategies, while an input is missing or with
+  the circuit disabled. calculatedBoilerSetpoint (read only) reads the setpoint sent to the boiler
+  (0 to 100 degC, the default setpoint while an input is missing), null in passthrough mode or
+  with the circuit disabled.
+- circuitEnabled: 0 = DISABLED, 1 = ENABLED (factory value). A disabled circuit sends no OpenTherm
+  frames and does not answer its thermostat; its alarms read NORMAL, its Data-IDs UNAVAILABLE and
+  its results null. Enabled again, it starts as at power up.
+
+
+10. Watchdogs and alarms (fPort 50)
+
+{
+    "fPort": 50,
+    "Type": "Config",
+    "Config": [
+        {
+            "Param": "channel1.thermostatWatchdogTimeout",
+            "Value": 1800
+        },
+        {
+            "Param": "channel1.boilerWatchdogTimeout",
+            "Value": 1800
+        }
+    ]
+}
+
+- Seconds, 60 to 65535 (factory value 900, 15 minutes). boilerCommunicationAlarm and
+  thermostatCommunicationAlarm read ALARM when the boiler or the thermostat did not answer for the
+  timeout. The thermostat watchdog runs in passthrough mode with the thermostat enabled only.
+- Each change of an alarm or warning is sent as an alarm uplink on fPort 11, OTC1 first, in the
+  circuit objects:
+  configurationAlarm (always NORMAL in passthrough mode): NORMAL, OUTSIDE_TEMPERATURE_MISSING,
+  DEWPOINT_TEMPERATURE_MISSING, DELTA_ROOM_TEMPERATURE_MISSING, EXTERNAL_HEAT_DEMAND_MISSING
+  (missing, or not above 0, in the EXTERNAL_HEAT_DEMAND strategy);
+  boilerCommunicationAlarm, thermostatCommunicationAlarm, boilerFaultAlarm: NORMAL, ALARM;
+  thermostatSourceWarning: NORMAL, WARNING.
+- boilerFaultAlarm reads ALARM while the boiler reports a fault (fault indication of
+  masterSlaveStatus). The alarm uplink of a raised boiler fault also carries applicationFaults
+  (Data-ID 5) of the circuit, the fault flags and the OEM fault code of the boiler:
+
+{
+    "dataloggerTimestamp": 1767225600,
+    "channel1": {
+        "boilerFaultAlarm": "ALARM",
+        "applicationFaults": {
+            "status": "REFRESHED",
+            "value": {
+                "applicationSpecificFaultFlags": {
+                    "serviceRequest": "NOT_REQUIRED",
+                    "remoteReset": "DISABLED",
+                    "lowWaterPressure": "FAULT",
+                    "gasOrFlameFault": "NO_FAULT",
+                    "airPressureFault": "NO_FAULT",
+                    "waterOverTemperature": "NO_FAULT"
+                },
+                "oemFaultCode": 5
+            }
+        }
+    }
+}
+
+
+11. Modbus settings of the RS485 port (fPort 50)
+
+{
+    "fPort": 50,
+    "Type": "Config",
+    "Config": [
+        {
+            "Param": "modbusBaudRate",
+            "Value": 9600
+        },
+        {
+            "Param": "modbusParity",
+            "Value": "EVEN"
+        },
+        {
+            "Param": "modbusStopBits",
+            "Value": 1
+        },
+        {
+            "Param": "modbusAddress",
+            "Value": 10
+        }
+    ]
+}
+
+- The Modbus settings are device-wide: one set for the BC, named without a circuit prefix.
+- modbusMode: 0 = Modbus server (factory value), the BC answers a Modbus master on its RS485 port.
+  1 to 247 = slave ID of the device polled by a Modbus client. This firmware has no Modbus client:
+  a slave ID stops the Modbus server (it answers no request and leaves the bus free) until
+  modbusMode 0 is written again over LoRaWAN or BLE.
+- modbusBaudRate: the baud rate itself, 1200, 2400, 4800, 9600, 19200 (factory value), 38400, 57600
+  or 115200. Any other value is refused.
+- modbusParity: 0 = NONE (factory value), 1 = ODD, 2 = EVEN.
+- modbusStopBits: 1 (factory value) or 2, always 8 data bits.
+- modbusAddress: address of the BC as a Modbus server, 1 to 247 (factory value 100).
+- A new value applies once the Modbus server has answered the Modbus request in progress.
+- Read the Modbus settings (answer on fPort 100):
+
+{
+    "fPort": 100,
+    "Type": "Reading",
+    "Reading": [
+        "modbusMode",
+        "modbusBaudRate",
+        "modbusParity",
+        "modbusStopBits",
+        "modbusAddress"
+    ]
+}
+
+- Stop the Modbus server, or start it again with "Value": 0:
+
+{
+    "fPort": 50,
+    "Type": "Config",
+    "Config": [
+        {
+            "Param": "modbusMode",
+            "Value": 1
+        }
+    ]
+}
+
+
+******************  List of registers ********************
+(R) readable, (W) writable, (RW) both. Circuit registers exist as channel1.<name> (OTC1) and
+channel2.<name> (OTC2). Other OpenTherm Data-IDs: channel1.dataId<Data-ID>,
+channel2.dataId<Data-ID> (R).
+
+Generic registers:
+buildingName (RW)
+buildingRoom (RW)
+deviceName (RW)
+deviceStatus (R)
+manufacturer (R)
+originalEquipmentManufacturer (R)
+deviceModel (R)
+deviceSerialNumber (R)
+firmwareVersion (R)
+hardwareVersion (R)
+externalPowerStatus (R)
+batteryVoltage (R)
+batteryPercentage (R)
+rebootDevice (W)
+internalCircuitTemperatureAlarm (R)
+internalCircuitTemperatureNumberOfAlarms (R)
+internalCircuitTemperature (R)
+internalCircuitHumidity (R)
+ambientTemperature (R)
+ambientHumidity (R)
+restartLoRaWAN (W)
+joinStatus (R)
+radioModule (R)
+lorawanRegion (R)
+lorawanVersion (R)
+applicationPort (R)
+joinType (R)
+deviceClass (RW)
+adr (RW)
+sf (RW)
+adrProfile (RW)
+radioMode (RW)
+numberOfJoinAttempts (RW)
+linkCheckTimeframe (RW)
+dataRetransmission (RW)
+lorawanWatchdogAlarm (R)
+
+Modbus settings (device-wide):
+modbusMode (RW)
+modbusBaudRate (RW)
+modbusParity (RW)
+modbusStopBits (RW)
+modbusAddress (RW)
+
+Circuit registers (channel1.<name> and channel2.<name>):
+controlStrategy (RW)
+fixedSetpoint (RW)
+outsideTemperatureInput (RW)
+dewpointTemperatureInput (RW)
+dewpointOffset (RW)
+deltaRoomTemperatureInput (RW)
+externalHeatDemand (RW)
+defaultBoilerSetpoint (RW)
+heatingCurveMaximumTemperature (RW)
+heatingCurveMinimumTemperature (RW)
+heatingCurveOutsideTemperature1 (RW)
+heatingCurveSupplyTemperature1 (RW)
+heatingCurveOutsideTemperature2 (RW)
+heatingCurveSupplyTemperature2 (RW)
+compensationFactorHigh (RW)
+compensationFactorLow (RW)
+compensationMinimum (RW)
+compensationMaximum (RW)
+heatingCurveValue (R)
+calculatedBoilerSetpoint (R)
+operationMode (RW)
+circuitEnabled (RW)
+thermostatWatchdogTimeout (RW)
+boilerWatchdogTimeout (RW)
+thermostatEnabled (RW)
+boilerCentralHeating (RW)
+boilerDomesticHotWater (RW)
+boilerCooling (RW)
+boilerOutsideTemperatureCompensation (RW)
+boilerCentralHeating2 (RW)
+configurationAlarm (R)
+boilerCommunicationAlarm (R)
+thermostatCommunicationAlarm (R)
+boilerFaultAlarm (R)
+thermostatSourceWarning (R)
+masterSlaveStatus (R)
+controlSetpoint (R)
+masterConfiguration (R)
+slaveConfiguration (R)
+remoteCommand (R)
+applicationFaults (R)
+remoteParameterFlags (R)
+coolingControlSignal (R)
+controlSetpoint2 (R)
+remoteOverrideRoomSetpoint (R)
+transparentSlaveParameterCount (R)
+transparentSlaveParameter (R)
+faultHistoryBufferSize (R)
+faultHistoryBufferEntry (R)
+maximumRelativeModulationLevel (R)
+boilerCapacityAndModulation (R)
+roomSetpoint (R)
+relativeModulationLevel (R)
+centralHeatingWaterPressure (R)
+domesticHotWaterFlowRate (R)
+dayOfWeekAndTime (R)
+calendarDate (R)
+calendarYear (R)
+roomSetpoint2 (R)
+roomTemperature (R)
+boilerFlowWaterTemperature (R)
+domesticHotWaterTemperature (R)
+outsideTemperature (R)
+returnWaterTemperature (R)
+solarStorageTemperature (R)
+solarCollectorTemperature (R)
+flowWaterTemperature2 (R)
+domesticHotWaterTemperature2 (R)
+boilerExhaustTemperature (R)
+domesticHotWaterSetpointBounds (R)
+maximumCentralHeatingSetpointBounds (R)
+heatCurveRatioBounds (R)
+domesticHotWaterSetpoint (R)
+maximumCentralHeatingSetpoint (R)
+heatCurveRatio (R)
+remoteOverrideFunction (R)
+oemDiagnosticCode (R)
+burnerStarts (R)
+centralHeatingPumpStarts (R)
+domesticHotWaterPumpStarts (R)
+domesticHotWaterBurnerStarts (R)
+burnerOperationHours (R)
+centralHeatingPumpOperationHours (R)
+domesticHotWaterPumpOperationHours (R)
+domesticHotWaterBurnerOperationHours (R)
+masterOpenThermVersion (R)
+slaveOpenThermVersion (R)
+masterProductVersion (R)
+slaveProductVersion (R)

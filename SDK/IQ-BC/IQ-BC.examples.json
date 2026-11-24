@@ -1,0 +1,6420 @@
+{
+  "codec": "IQ-BC.js",
+  "codecVersion": "1.0.0",
+  "uplinkCommon": {
+    "codecVersion": "1.0.0",
+    "genericModel": "IQ BC",
+    "productCode": "P1002004",
+    "manufacturer": "YOBIIQ B.V."
+  },
+  "uplinks": [
+    {
+      "name": "join uplink (fPort 50): class C, mains powered",
+      "fPort": 50,
+      "payload": "FF6A 0100 FF69 0100 FF68 00BC614E FF9F 02 FF6B 01 FF6C 00 FF67 0B42432D4F54322D304F3049",
+      "payloadHex": "FF6A0100FF690100FF6800BC614EFF9F02FF6B01FF6C00FF670B42432D4F54322D304F3049",
+      "expected": {
+        "data": {
+          "hardwareVersion": "v1.0",
+          "firmwareVersion": "v1.0",
+          "deviceSerialNumber": "00BC614E",
+          "deviceClass": "CLASS_C",
+          "externalPowerStatus": "MAINS_POWER",
+          "batteryVoltage": 0,
+          "deviceModel": "BC-OT2-0O0I"
+        }
+      }
+    },
+    {
+      "name": "read response: two digit minor versions",
+      "fPort": 100,
+      "payload": "FF69 010A FF6A 020F",
+      "payloadHex": "FF69010AFF6A020F",
+      "expected": {
+        "data": {
+          "firmwareVersion": "v1.10",
+          "hardwareVersion": "v2.15"
+        }
+      }
+    },
+    {
+      "name": "read response: device manufacturer is kept",
+      "fPort": 100,
+      "payload": "FF65 06594F42494951 FF66 0441434D45",
+      "payloadHex": "FF6506594F42494951FF660441434D45",
+      "expected": {
+        "data": {
+          "manufacturer": "YOBIIQ",
+          "originalEquipmentManufacturer": "ACME"
+        }
+      }
+    },
+    {
+      "name": "read response: LoRaWAN settings",
+      "fPort": 100,
+      "payload": "FF9F 02 FFA0 01 FFA1 05 FFA3 02 FFA4 0A FFA5 05A0 FFA6 01 FFA7 00 FF96 01 FF9D 32 FF9E 01",
+      "payloadHex": "FF9F02FFA001FFA105FFA302FFA40AFFA505A0FFA601FFA700FF9601FF9D32FF9E01",
+      "expected": {
+        "data": {
+          "deviceClass": "CLASS_C",
+          "adr": "ENABLED",
+          "sf": "SF7BW125",
+          "radioMode": "LORAWAN_AND_IQ_D2D",
+          "numberOfJoinAttempts": 10,
+          "linkCheckTimeframe": 1440,
+          "dataRetransmission": "ENABLED",
+          "lorawanWatchdogAlarm": "NORMAL",
+          "joinStatus": "ONLINE",
+          "applicationPort": 50,
+          "joinType": "OTAA"
+        }
+      }
+    },
+    {
+      "name": "read response: ADR profile and SF12",
+      "fPort": 100,
+      "payload": "FFA2 01 FFA1 00",
+      "payloadHex": "FFA201FFA100",
+      "expected": {
+        "data": {
+          "adrProfile": "MOBILE_LONG_RANGE",
+          "sf": "SF12BW125"
+        }
+      }
+    },
+    {
+      "name": "read response: radio information",
+      "fPort": 100,
+      "payload": "FF97 064C5231313130 FF98 01 FF99 010004",
+      "payloadHex": "FF97064C5231313130FF9801FF99010004",
+      "expected": {
+        "data": {
+          "radioModule": "LR1110",
+          "lorawanRegion": "EU868",
+          "lorawanVersion": "v1.0.4"
+        }
+      }
+    },
+    {
+      "name": "read response: labels and empty string",
+      "fPort": 100,
+      "payload": "FF32 0A4275696C64696E672041 FF33 07526F6F6D203132 FF34 00",
+      "payloadHex": "FF320A4275696C64696E672041FF3307526F6F6D203132FF3400",
+      "expected": {
+        "data": {
+          "buildingName": "Building A",
+          "buildingRoom": "Room 12",
+          "deviceName": ""
+        }
+      }
+    },
+    {
+      "name": "read response: sensors and battery",
+      "fPort": 100,
+      "payload": "FF7A FF38 FF7B 37 FF82 0992 FF83 28 FF78 00 FF79 00000003 FF6B 00 FF6C 24 FF6D 64",
+      "payloadHex": "FF7AFF38FF7B37FF820992FF8328FF7800FF7900000003FF6B00FF6C24FF6D64",
+      "expected": {
+        "data": {
+          "internalCircuitTemperature": -2,
+          "internalCircuitHumidity": 55,
+          "ambientTemperature": 24.5,
+          "ambientHumidity": 40,
+          "internalCircuitTemperatureAlarm": "NORMAL",
+          "internalCircuitTemperatureNumberOfAlarms": 3,
+          "externalPowerStatus": "BATTERY_POWER",
+          "batteryVoltage": 3.6,
+          "batteryPercentage": 100
+        }
+      }
+    },
+    {
+      "name": "read response: special mode and unknown enum values",
+      "fPort": 100,
+      "payload": "FF64 01 FF98 0E FF9E 02",
+      "payloadHex": "FF6401FF980EFF9E02",
+      "expected": {
+        "data": {
+          "deviceStatus": "SPECIAL_MODE",
+          "lorawanRegion": "UNKNOWN (14)",
+          "joinType": "UNKNOWN (2)"
+        }
+      }
+    },
+    {
+      "name": "periodic: generic sensors (fPort 1)",
+      "fPort": 1,
+      "payload": "FF01 6955B900 FF7A 0929 FF7B 30 FF82 FBE6",
+      "payloadHex": "FF016955B900FF7A0929FF7B30FF82FBE6",
+      "expected": {
+        "data": {
+          "dataloggerTimestamp": 1767225600,
+          "internalCircuitTemperature": 23.45,
+          "internalCircuitHumidity": 48,
+          "ambientTemperature": -10.5
+        }
+      }
+    },
+    {
+      "name": "unknown register stops decoding (reserved group 0)",
+      "fPort": 100,
+      "payload": "FF6A 0100 0123 00",
+      "payloadHex": "FF6A0100012300",
+      "expected": {
+        "data": {
+          "hardwareVersion": "v1.0",
+          "error": "Unknown register 0x0123 at index 4"
+        },
+        "errors": [
+          "Unknown register 0x0123 at index 4"
+        ]
+      }
+    },
+    {
+      "name": "read response: serial number reads as 8 hexadecimal digits, leading zeros kept",
+      "fPort": 100,
+      "payload": "FF68 00007563",
+      "payloadHex": "FF6800007563",
+      "expected": {
+        "data": {
+          "deviceSerialNumber": "00007563"
+        }
+      }
+    },
+    {
+      "name": "read response: serial number with the top bit set reads as unsigned hexadecimal",
+      "fPort": 100,
+      "payload": "FF68 956600E6",
+      "payloadHex": "FF68956600E6",
+      "expected": {
+        "data": {
+          "deviceSerialNumber": "956600E6"
+        }
+      }
+    },
+    {
+      "name": "truncated value is an error",
+      "fPort": 100,
+      "payload": "FF68 0001",
+      "payloadHex": "FF680001",
+      "expected": {
+        "data": {
+          "error": "Payload too short for register 0xFF68 at index 0"
+        },
+        "errors": [
+          "Payload too short for register 0xFF68 at index 0"
+        ]
+      }
+    },
+    {
+      "name": "truncated string is an error",
+      "fPort": 100,
+      "payload": "FF34 05 4142",
+      "payloadHex": "FF34054142",
+      "expected": {
+        "data": {
+          "error": "Payload too short for register 0xFF34 at index 0"
+        },
+        "errors": [
+          "Payload too short for register 0xFF34 at index 0"
+        ]
+      }
+    },
+    {
+      "name": "truncated address is an error",
+      "fPort": 100,
+      "payload": "FF6A 0100 12",
+      "payloadHex": "FF6A010012",
+      "expected": {
+        "data": {
+          "hardwareVersion": "v1.0",
+          "error": "Incomplete register address at index 4"
+        },
+        "errors": [
+          "Incomplete register address at index 4"
+        ]
+      }
+    },
+    {
+      "name": "status byte: command succeeded (fPort 50)",
+      "fPort": 50,
+      "payload": "00",
+      "payloadHex": "00",
+      "expected": {
+        "data": {
+          "info": "DOWNLINK COMMAND SUCCEEDED"
+        }
+      }
+    },
+    {
+      "name": "status byte: command failed (fPort 100)",
+      "fPort": 100,
+      "payload": "01",
+      "payloadHex": "01",
+      "expected": {
+        "data": {
+          "warning": "DOWNLINK COMMAND FAILED"
+        },
+        "warnings": [
+          "DOWNLINK COMMAND FAILED"
+        ]
+      }
+    },
+    {
+      "name": "status byte: rejected configuration command (fPort 50)",
+      "fPort": 50,
+      "payload": "01",
+      "payloadHex": "01",
+      "expected": {
+        "data": {
+          "warning": "DOWNLINK COMMAND FAILED"
+        },
+        "warnings": [
+          "DOWNLINK COMMAND FAILED"
+        ]
+      }
+    },
+    {
+      "name": "status byte: uplink configuration accepted (fPort 3)",
+      "fPort": 3,
+      "payload": "00",
+      "payloadHex": "00",
+      "expected": {
+        "data": {
+          "info": "DOWNLINK COMMAND SUCCEEDED"
+        }
+      }
+    },
+    {
+      "name": "MAC commands (fPort 0)",
+      "fPort": 0,
+      "payload": "0302",
+      "payloadHex": "0302",
+      "expected": {
+        "data": {
+          "mac": "MAC COMMAND RECEIVED",
+          "fPort": 0
+        }
+      }
+    },
+    {
+      "name": "FUOTA fragment (fPort 201)",
+      "fPort": 201,
+      "payload": "08 0001 AABBCCDD",
+      "payloadHex": "080001AABBCCDD",
+      "expected": {
+        "data": {
+          "info": "FUOTA DATA RECEIVED"
+        }
+      }
+    },
+    {
+      "name": "FMP: device version (fPort 203)",
+      "fPort": 203,
+      "payload": "01 03000201 00000001",
+      "payloadHex": "010300020100000001",
+      "expected": {
+        "data": {
+          "fmpDevVersionAns": {
+            "firmware": {
+              "major": 1,
+              "minor": 2,
+              "revision": 3,
+              "version": "v1.2.3"
+            },
+            "hardware": {
+              "major": 1,
+              "minor": 0,
+              "revision": 0,
+              "version": "v1.0.0"
+            }
+          },
+          "info": "FIRMWARE MANAGEMENT DATA RECEIVED"
+        }
+      }
+    },
+    {
+      "name": "FMP: upgrade image valid (fPort 203)",
+      "fPort": 203,
+      "payload": "04 03 03000201",
+      "payloadHex": "040303000201",
+      "expected": {
+        "data": {
+          "fmpDevUpgradeImageAns": {
+            "major": 1,
+            "minor": 2,
+            "revision": 3,
+            "version": "v1.2.3",
+            "status": "FIRMWARE_UPGRADE_IMAGE_VALID"
+          },
+          "info": "FIRMWARE MANAGEMENT DATA RECEIVED"
+        }
+      }
+    },
+    {
+      "name": "FMP: upgrade image invalid (fPort 203)",
+      "fPort": 203,
+      "payload": "04 01",
+      "payloadHex": "0401",
+      "expected": {
+        "data": {
+          "fmpDevUpgradeImageAns": {
+            "status": "FIRMWARE_UPGRADE_IMAGE_INVALID"
+          },
+          "info": "FIRMWARE MANAGEMENT DATA RECEIVED"
+        }
+      }
+    },
+    {
+      "name": "unsupported fPort",
+      "fPort": 150,
+      "payload": "0102",
+      "payloadHex": "0102",
+      "expected": {
+        "data": {
+          "fPort": 150,
+          "error": "Incorrect fPort"
+        },
+        "errors": [
+          "Incorrect fPort"
+        ]
+      }
+    },
+    {
+      "name": "max demand fPort 20 is not used",
+      "fPort": 20,
+      "payload": "FF01 6955B900 FF7A 0064",
+      "payloadHex": "FF016955B900FF7A0064",
+      "expected": {
+        "data": {
+          "fPort": 20,
+          "error": "Incorrect fPort"
+        },
+        "errors": [
+          "Incorrect fPort"
+        ]
+      }
+    },
+    {
+      "name": "periodic: configured status uplink (fPort 3, OTC1)",
+      "fPort": 3,
+      "payload": "FF01 6955B900 5100 AA 030A 5101 AA 3740 5102 AB 0005 5103 AA 091D 5104 00 0000 5105 AA 0423 5106 AA 0301 5109 AA 0000",
+      "payloadHex": "FF016955B9005100AA030A5101AA37405102AB00055103AA091D51040000005105AA04235106AA03015109AA0000",
+      "expected": {
+        "data": {
+          "dataloggerTimestamp": 1767225600,
+          "channel1": {
+            "masterSlaveStatus": {
+              "status": "REFRESHED",
+              "value": {
+                "masterStatus": {
+                  "centralHeating": "ENABLED",
+                  "domesticHotWater": "ENABLED",
+                  "cooling": "DISABLED",
+                  "outsideTemperatureCompensation": "DISABLED",
+                  "centralHeating2": "DISABLED"
+                },
+                "slaveStatus": {
+                  "faultIndication": "NO_FAULT",
+                  "centralHeatingMode": "ACTIVE",
+                  "domesticHotWaterMode": "INACTIVE",
+                  "flame": "ON",
+                  "coolingMode": "INACTIVE",
+                  "centralHeating2Mode": "INACTIVE",
+                  "diagnosticIndication": "NO_DIAGNOSTICS"
+                }
+              }
+            },
+            "controlSetpoint": {
+              "status": "REFRESHED",
+              "value": 55.25
+            },
+            "masterConfiguration": {
+              "status": "NOT_REFRESHED",
+              "value": {
+                "masterConfigurationFlags": 0,
+                "masterMemberId": 5
+              }
+            },
+            "slaveConfiguration": {
+              "status": "REFRESHED",
+              "value": {
+                "slaveConfigurationFlags": {
+                  "domesticHotWater": "PRESENT",
+                  "controlType": "MODULATING",
+                  "cooling": "NOT_SUPPORTED",
+                  "domesticHotWaterConfiguration": "STORAGE_TANK",
+                  "masterLowOffAndPumpControl": "ALLOWED",
+                  "centralHeating2": "NOT_PRESENT"
+                },
+                "slaveMemberId": 29
+              }
+            },
+            "remoteCommand": {
+              "status": "UNAVAILABLE",
+              "value": null
+            },
+            "applicationFaults": {
+              "status": "REFRESHED",
+              "value": {
+                "applicationSpecificFaultFlags": {
+                  "serviceRequest": "NOT_REQUIRED",
+                  "remoteReset": "DISABLED",
+                  "lowWaterPressure": "FAULT",
+                  "gasOrFlameFault": "NO_FAULT",
+                  "airPressureFault": "NO_FAULT",
+                  "waterOverTemperature": "NO_FAULT"
+                },
+                "oemFaultCode": 35
+              }
+            },
+            "remoteParameterFlags": {
+              "status": "REFRESHED",
+              "value": {
+                "transferEnable": {
+                  "domesticHotWaterSetpoint": "ENABLED",
+                  "maximumCentralHeatingSetpoint": "ENABLED"
+                },
+                "readWrite": {
+                  "domesticHotWaterSetpoint": "READ_WRITE",
+                  "maximumCentralHeatingSetpoint": "READ_ONLY"
+                }
+              }
+            },
+            "remoteOverrideRoomSetpoint": {
+              "status": "REFRESHED",
+              "value": 0
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "periodic: factory uplink with a negative outside temperature (fPort 1, OTC1)",
+      "fPort": 1,
+      "payload": "FF01 6955B900 5110 AA 1580 5111 AA 2D00 5112 AA 019A 5118 AB 14C0 5119 AA 3C00 511A AA 3700 511B AA FAC0 511C AA 2880",
+      "payloadHex": "FF016955B9005110AA15805111AA2D005112AA019A5118AB14C05119AA3C00511AAA3700511BAAFAC0511CAA2880",
+      "expected": {
+        "data": {
+          "dataloggerTimestamp": 1767225600,
+          "channel1": {
+            "roomSetpoint": {
+              "status": "REFRESHED",
+              "value": 21.5
+            },
+            "relativeModulationLevel": {
+              "status": "REFRESHED",
+              "value": 45
+            },
+            "centralHeatingWaterPressure": {
+              "status": "REFRESHED",
+              "value": 1.6
+            },
+            "roomTemperature": {
+              "status": "NOT_REFRESHED",
+              "value": 20.75
+            },
+            "boilerFlowWaterTemperature": {
+              "status": "REFRESHED",
+              "value": 60
+            },
+            "domesticHotWaterTemperature": {
+              "status": "REFRESHED",
+              "value": 55
+            },
+            "outsideTemperature": {
+              "status": "REFRESHED",
+              "value": -5.25
+            },
+            "returnWaterTemperature": {
+              "status": "REFRESHED",
+              "value": 40.5
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "periodic: factory uplink with a negative outside temperature (fPort 2, OTC2)",
+      "fPort": 2,
+      "payload": "FF01 6955B900 5210 AA 1580 5211 AA 2D00 5212 AA 019A 5218 AB 14C0 5219 AA 3C00 521A AA 3700 521B AA FAC0 521C AA 2880",
+      "payloadHex": "FF016955B9005210AA15805211AA2D005212AA019A5218AB14C05219AA3C00521AAA3700521BAAFAC0521CAA2880",
+      "expected": {
+        "data": {
+          "dataloggerTimestamp": 1767225600,
+          "channel2": {
+            "roomSetpoint": {
+              "status": "REFRESHED",
+              "value": 21.5
+            },
+            "relativeModulationLevel": {
+              "status": "REFRESHED",
+              "value": 45
+            },
+            "centralHeatingWaterPressure": {
+              "status": "REFRESHED",
+              "value": 1.6
+            },
+            "roomTemperature": {
+              "status": "NOT_REFRESHED",
+              "value": 20.75
+            },
+            "boilerFlowWaterTemperature": {
+              "status": "REFRESHED",
+              "value": 60
+            },
+            "domesticHotWaterTemperature": {
+              "status": "REFRESHED",
+              "value": 55
+            },
+            "outsideTemperature": {
+              "status": "REFRESHED",
+              "value": -5.25
+            },
+            "returnWaterTemperature": {
+              "status": "REFRESHED",
+              "value": 40.5
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "periodic: unavailable Data-IDs between available ones (fPort 2, OTC2): 00 0000 is unavailable",
+      "fPort": 2,
+      "payload": "FF01 6955B900 5210 AA 1580 5211 00 0000 5212 00 0000 5218 00 0000 521B AB FE80",
+      "payloadHex": "FF016955B9005210AA1580521100000052120000005218000000521BABFE80",
+      "expected": {
+        "data": {
+          "dataloggerTimestamp": 1767225600,
+          "channel2": {
+            "roomSetpoint": {
+              "status": "REFRESHED",
+              "value": 21.5
+            },
+            "relativeModulationLevel": {
+              "status": "UNAVAILABLE",
+              "value": null
+            },
+            "centralHeatingWaterPressure": {
+              "status": "UNAVAILABLE",
+              "value": null
+            },
+            "roomTemperature": {
+              "status": "UNAVAILABLE",
+              "value": null
+            },
+            "outsideTemperature": {
+              "status": "NOT_REFRESHED",
+              "value": -1.5
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "read response: f8.8 values below zero, fraction of 1/256 rounded to 2 decimals",
+      "fPort": 100,
+      "payload": "511B AA D780 5118 AA FF80 511C AA 1501 5119 AA 8000 511A AA 7FFF",
+      "payloadHex": "511BAAD7805118AAFF80511CAA15015119AA8000511AAA7FFF",
+      "expected": {
+        "data": {
+          "channel1": {
+            "outsideTemperature": {
+              "status": "REFRESHED",
+              "value": -40.5
+            },
+            "roomTemperature": {
+              "status": "REFRESHED",
+              "value": -0.5
+            },
+            "returnWaterTemperature": {
+              "status": "REFRESHED",
+              "value": 21
+            },
+            "boilerFlowWaterTemperature": {
+              "status": "REFRESHED",
+              "value": -128
+            },
+            "domesticHotWaterTemperature": {
+              "status": "REFRESHED",
+              "value": 128
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "read response: master and slave status, every flag set",
+      "fPort": 100,
+      "payload": "5100 AA 1F7F",
+      "payloadHex": "5100AA1F7F",
+      "expected": {
+        "data": {
+          "channel1": {
+            "masterSlaveStatus": {
+              "status": "REFRESHED",
+              "value": {
+                "masterStatus": {
+                  "centralHeating": "ENABLED",
+                  "domesticHotWater": "ENABLED",
+                  "cooling": "ENABLED",
+                  "outsideTemperatureCompensation": "ENABLED",
+                  "centralHeating2": "ENABLED"
+                },
+                "slaveStatus": {
+                  "faultIndication": "FAULT",
+                  "centralHeatingMode": "ACTIVE",
+                  "domesticHotWaterMode": "ACTIVE",
+                  "flame": "ON",
+                  "coolingMode": "ACTIVE",
+                  "centralHeating2Mode": "ACTIVE",
+                  "diagnosticIndication": "DIAGNOSTIC_EVENT"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "read response: master and slave status, no flag set",
+      "fPort": 100,
+      "payload": "5100 AB 0000",
+      "payloadHex": "5100AB0000",
+      "expected": {
+        "data": {
+          "channel1": {
+            "masterSlaveStatus": {
+              "status": "NOT_REFRESHED",
+              "value": {
+                "masterStatus": {
+                  "centralHeating": "DISABLED",
+                  "domesticHotWater": "DISABLED",
+                  "cooling": "DISABLED",
+                  "outsideTemperatureCompensation": "DISABLED",
+                  "centralHeating2": "DISABLED"
+                },
+                "slaveStatus": {
+                  "faultIndication": "NO_FAULT",
+                  "centralHeatingMode": "INACTIVE",
+                  "domesticHotWaterMode": "INACTIVE",
+                  "flame": "OFF",
+                  "coolingMode": "INACTIVE",
+                  "centralHeating2Mode": "INACTIVE",
+                  "diagnosticIndication": "NO_DIAGNOSTICS"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "read response: slave configuration and application faults, every flag set",
+      "fPort": 100,
+      "payload": "5103 AA 3E00 5105 AA 3F2A",
+      "payloadHex": "5103AA3E005105AA3F2A",
+      "expected": {
+        "data": {
+          "channel1": {
+            "slaveConfiguration": {
+              "status": "REFRESHED",
+              "value": {
+                "slaveConfigurationFlags": {
+                  "domesticHotWater": "NOT_PRESENT",
+                  "controlType": "ON_OFF",
+                  "cooling": "SUPPORTED",
+                  "domesticHotWaterConfiguration": "STORAGE_TANK",
+                  "masterLowOffAndPumpControl": "NOT_ALLOWED",
+                  "centralHeating2": "PRESENT"
+                },
+                "slaveMemberId": 0
+              }
+            },
+            "applicationFaults": {
+              "status": "REFRESHED",
+              "value": {
+                "applicationSpecificFaultFlags": {
+                  "serviceRequest": "REQUIRED",
+                  "remoteReset": "ENABLED",
+                  "lowWaterPressure": "FAULT",
+                  "gasOrFlameFault": "FAULT",
+                  "airPressureFault": "FAULT",
+                  "waterOverTemperature": "FAULT"
+                },
+                "oemFaultCode": 42
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "read response: remote parameter flags and remote override function",
+      "fPort": 100,
+      "payload": "5106 AA 0002 5164 AA 0003",
+      "payloadHex": "5106AA00025164AA0003",
+      "expected": {
+        "data": {
+          "channel1": {
+            "remoteParameterFlags": {
+              "status": "REFRESHED",
+              "value": {
+                "transferEnable": {
+                  "domesticHotWaterSetpoint": "DISABLED",
+                  "maximumCentralHeatingSetpoint": "DISABLED"
+                },
+                "readWrite": {
+                  "domesticHotWaterSetpoint": "READ_ONLY",
+                  "maximumCentralHeatingSetpoint": "READ_WRITE"
+                }
+              }
+            },
+            "remoteOverrideFunction": {
+              "status": "REFRESHED",
+              "value": {
+                "reserved": 0,
+                "remoteOverrideFlags": {
+                  "manualChangePriority": "ENABLED",
+                  "programChangePriority": "ENABLED"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "read response: remote override function, manual change priority only",
+      "fPort": 100,
+      "payload": "5164 AB 0001",
+      "payloadHex": "5164AB0001",
+      "expected": {
+        "data": {
+          "channel1": {
+            "remoteOverrideFunction": {
+              "status": "NOT_REFRESHED",
+              "value": {
+                "reserved": 0,
+                "remoteOverrideFlags": {
+                  "manualChangePriority": "ENABLED",
+                  "programChangePriority": "DISABLED"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "read response: remote override function, program change priority, reserved byte kept raw, reserved bits 2-7 ignored",
+      "fPort": 100,
+      "payload": "5164 AA 05FE",
+      "payloadHex": "5164AA05FE",
+      "expected": {
+        "data": {
+          "channel1": {
+            "remoteOverrideFunction": {
+              "status": "REFRESHED",
+              "value": {
+                "reserved": 5,
+                "remoteOverrideFlags": {
+                  "manualChangePriority": "DISABLED",
+                  "programChangePriority": "ENABLED"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "read response: remote override function, flags in the high byte are ignored",
+      "fPort": 100,
+      "payload": "5164 AA 0300",
+      "payloadHex": "5164AA0300",
+      "expected": {
+        "data": {
+          "channel1": {
+            "remoteOverrideFunction": {
+              "status": "REFRESHED",
+              "value": {
+                "reserved": 3,
+                "remoteOverrideFlags": {
+                  "manualChangePriority": "DISABLED",
+                  "programChangePriority": "DISABLED"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "read response: remote commands",
+      "fPort": 100,
+      "payload": "5104 AA 0180",
+      "payloadHex": "5104AA0180",
+      "expected": {
+        "data": {
+          "channel1": {
+            "remoteCommand": {
+              "status": "REFRESHED",
+              "value": {
+                "command": "BOILER_LOCKOUT_RESET",
+                "response": "COMPLETED",
+                "responseCode": 128
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "read response: remote command failed",
+      "fPort": 100,
+      "payload": "5104 AB 0205",
+      "payloadHex": "5104AB0205",
+      "expected": {
+        "data": {
+          "channel1": {
+            "remoteCommand": {
+              "status": "NOT_REFRESHED",
+              "value": {
+                "command": "CENTRAL_HEATING_WATER_FILLING",
+                "response": "FAILED",
+                "responseCode": 5
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "read response: unknown remote command",
+      "fPort": 100,
+      "payload": "5104 AA 09FF",
+      "payloadHex": "5104AA09FF",
+      "expected": {
+        "data": {
+          "channel1": {
+            "remoteCommand": {
+              "status": "REFRESHED",
+              "value": {
+                "command": "UNKNOWN (9)",
+                "response": "COMPLETED",
+                "responseCode": 255
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "read response: day of week, time, date and year (OTC2)",
+      "fPort": 100,
+      "payload": "5214 AA 6E1E 5215 AA 0B07 5216 AA 07EA",
+      "payloadHex": "5214AA6E1E5215AA0B075216AA07EA",
+      "expected": {
+        "data": {
+          "channel2": {
+            "dayOfWeekAndTime": {
+              "status": "REFRESHED",
+              "value": {
+                "dayOfWeek": "WEDNESDAY",
+                "hours": 14,
+                "minutes": 30
+              }
+            },
+            "calendarDate": {
+              "status": "REFRESHED",
+              "value": {
+                "month": 11,
+                "dayOfMonth": 7
+              }
+            },
+            "calendarYear": {
+              "status": "REFRESHED",
+              "value": 2026
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "read response: the last of a repeated Data-ID wins, Sunday at midnight",
+      "fPort": 100,
+      "payload": "5114 AA 0A05 5114 AB E000",
+      "payloadHex": "5114AA0A055114ABE000",
+      "expected": {
+        "data": {
+          "channel1": {
+            "dayOfWeekAndTime": {
+              "status": "NOT_REFRESHED",
+              "value": {
+                "dayOfWeek": "SUNDAY",
+                "hours": 0,
+                "minutes": 0
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "read response: time without day of week",
+      "fPort": 100,
+      "payload": "5114 AA 0A05",
+      "payloadHex": "5114AA0A05",
+      "expected": {
+        "data": {
+          "channel1": {
+            "dayOfWeekAndTime": {
+              "status": "REFRESHED",
+              "value": {
+                "dayOfWeek": "NOT_AVAILABLE",
+                "hours": 10,
+                "minutes": 5
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "read response: setpoint bounds, negative lower bound",
+      "fPort": 100,
+      "payload": "5130 AA 4128 5131 AA 5A14 5132 AA 28F6",
+      "payloadHex": "5130AA41285131AA5A145132AA28F6",
+      "expected": {
+        "data": {
+          "channel1": {
+            "domesticHotWaterSetpointBounds": {
+              "status": "REFRESHED",
+              "value": {
+                "upperBound": 65,
+                "lowerBound": 40
+              }
+            },
+            "maximumCentralHeatingSetpointBounds": {
+              "status": "REFRESHED",
+              "value": {
+                "upperBound": 90,
+                "lowerBound": 20
+              }
+            },
+            "heatCurveRatioBounds": {
+              "status": "REFRESHED",
+              "value": {
+                "upperBound": 40,
+                "lowerBound": -10
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "read response: remote parameters",
+      "fPort": 100,
+      "payload": "5138 AA 3C00 5139 AA 5000 513A AA 0F80",
+      "payloadHex": "5138AA3C005139AA5000513AAA0F80",
+      "expected": {
+        "data": {
+          "channel1": {
+            "domesticHotWaterSetpoint": {
+              "status": "REFRESHED",
+              "value": 60
+            },
+            "maximumCentralHeatingSetpoint": {
+              "status": "REFRESHED",
+              "value": 80
+            },
+            "heatCurveRatio": {
+              "status": "REFRESHED",
+              "value": 15.5
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "read response: boiler capacity, transparent slave parameters, fault history buffer",
+      "fPort": 100,
+      "payload": "510F AA 1814 510A AA 0300 510B AA 0207 510C AA 0800 510D AB 0103",
+      "payloadHex": "510FAA1814510AAA0300510BAA0207510CAA0800510DAB0103",
+      "expected": {
+        "data": {
+          "channel1": {
+            "boilerCapacityAndModulation": {
+              "status": "REFRESHED",
+              "value": {
+                "maximumBoilerCapacity": 24,
+                "minimumModulationLevel": 20
+              }
+            },
+            "transparentSlaveParameterCount": {
+              "status": "REFRESHED",
+              "value": 3
+            },
+            "transparentSlaveParameter": {
+              "status": "REFRESHED",
+              "value": {
+                "index": 2,
+                "value": 7
+              }
+            },
+            "faultHistoryBufferSize": {
+              "status": "REFRESHED",
+              "value": 8
+            },
+            "faultHistoryBufferEntry": {
+              "status": "NOT_REFRESHED",
+              "value": {
+                "index": 1,
+                "value": 3
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "read response: cooling, second circuit, flow rate and solar values (OTC2)",
+      "fPort": 100,
+      "payload": "5207 AA 3200 5208 AA 2800 5217 AA 1200 5213 AA 0C40 521D AA 2D80 521E AA 4B00 521F AA 3A00 5220 AA 2F00",
+      "payloadHex": "5207AA32005208AA28005217AA12005213AA0C40521DAA2D80521EAA4B00521FAA3A005220AA2F00",
+      "expected": {
+        "data": {
+          "channel2": {
+            "coolingControlSignal": {
+              "status": "REFRESHED",
+              "value": 50
+            },
+            "controlSetpoint2": {
+              "status": "REFRESHED",
+              "value": 40
+            },
+            "roomSetpoint2": {
+              "status": "REFRESHED",
+              "value": 18
+            },
+            "domesticHotWaterFlowRate": {
+              "status": "REFRESHED",
+              "value": 12.25
+            },
+            "solarStorageTemperature": {
+              "status": "REFRESHED",
+              "value": 45.5
+            },
+            "solarCollectorTemperature": {
+              "status": "REFRESHED",
+              "value": 75
+            },
+            "flowWaterTemperature2": {
+              "status": "REFRESHED",
+              "value": 58
+            },
+            "domesticHotWaterTemperature2": {
+              "status": "REFRESHED",
+              "value": 47
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "read response: exhaust temperature is a signed integer",
+      "fPort": 100,
+      "payload": "5121 AA FF9C",
+      "payloadHex": "5121AAFF9C",
+      "expected": {
+        "data": {
+          "channel1": {
+            "boilerExhaustTemperature": {
+              "status": "REFRESHED",
+              "value": -100
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "read response: exhaust temperature above 255",
+      "fPort": 100,
+      "payload": "5121 AB 012C",
+      "payloadHex": "5121AB012C",
+      "expected": {
+        "data": {
+          "channel1": {
+            "boilerExhaustTemperature": {
+              "status": "NOT_REFRESHED",
+              "value": 300
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "read response: counters are unsigned 16 bit",
+      "fPort": 100,
+      "payload": "5173 AA 00C8 5174 AA 1234 5175 AA 0001 5176 AA 0002 5177 AA 0003 5178 AA FFFF 5179 AA 8000 517A AA 0100 517B AB 00FF",
+      "payloadHex": "5173AA00C85174AA12345175AA00015176AA00025177AA00035178AAFFFF5179AA8000517AAA0100517BAB00FF",
+      "expected": {
+        "data": {
+          "channel1": {
+            "oemDiagnosticCode": {
+              "status": "REFRESHED",
+              "value": 200
+            },
+            "burnerStarts": {
+              "status": "REFRESHED",
+              "value": 4660
+            },
+            "centralHeatingPumpStarts": {
+              "status": "REFRESHED",
+              "value": 1
+            },
+            "domesticHotWaterPumpStarts": {
+              "status": "REFRESHED",
+              "value": 2
+            },
+            "domesticHotWaterBurnerStarts": {
+              "status": "REFRESHED",
+              "value": 3
+            },
+            "burnerOperationHours": {
+              "status": "REFRESHED",
+              "value": 65535
+            },
+            "centralHeatingPumpOperationHours": {
+              "status": "REFRESHED",
+              "value": 32768
+            },
+            "domesticHotWaterPumpOperationHours": {
+              "status": "REFRESHED",
+              "value": 256
+            },
+            "domesticHotWaterBurnerOperationHours": {
+              "status": "NOT_REFRESHED",
+              "value": 255
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "read response: OpenTherm versions and product versions",
+      "fPort": 100,
+      "payload": "517C AA 0233 517D AA 0200 517E AA 0A14 517F AA 0102",
+      "payloadHex": "517CAA0233517DAA0200517EAA0A14517FAA0102",
+      "expected": {
+        "data": {
+          "channel1": {
+            "masterOpenThermVersion": {
+              "status": "REFRESHED",
+              "value": 2.2
+            },
+            "slaveOpenThermVersion": {
+              "status": "REFRESHED",
+              "value": 2
+            },
+            "masterProductVersion": {
+              "status": "REFRESHED",
+              "value": {
+                "productType": 10,
+                "productVersion": 20
+              }
+            },
+            "slaveProductVersion": {
+              "status": "REFRESHED",
+              "value": {
+                "productType": 1,
+                "productVersion": 2
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "read response: Data-ID without a name decodes in hexadecimal (OTC2)",
+      "fPort": 100,
+      "payload": "5222 AA 1234 5246 00 0000 525A AB 00FF",
+      "payloadHex": "5222AA12345246000000525AAB00FF",
+      "expected": {
+        "data": {
+          "channel2": {
+            "dataId34": {
+              "status": "REFRESHED",
+              "value": "1234"
+            },
+            "dataId70": {
+              "status": "UNAVAILABLE",
+              "value": null
+            },
+            "dataId90": {
+              "status": "NOT_REFRESHED",
+              "value": "00FF"
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "read response: every Data-ID unavailable",
+      "fPort": 100,
+      "payload": "5100 00 0000 5101 00 0000 5102 00 0000 5103 00 0000 5104 00 0000 5105 00 0000 5106 00 0000 5114 00 0000 5115 00 0000 5130 00 0000 5164 00 0000 517E 00 0000",
+      "payloadHex": "51000000005101000000510200000051030000005104000000510500000051060000005114000000511500000051300000005164000000517E000000",
+      "expected": {
+        "data": {
+          "channel1": {
+            "masterSlaveStatus": {
+              "status": "UNAVAILABLE",
+              "value": null
+            },
+            "controlSetpoint": {
+              "status": "UNAVAILABLE",
+              "value": null
+            },
+            "masterConfiguration": {
+              "status": "UNAVAILABLE",
+              "value": null
+            },
+            "slaveConfiguration": {
+              "status": "UNAVAILABLE",
+              "value": null
+            },
+            "remoteCommand": {
+              "status": "UNAVAILABLE",
+              "value": null
+            },
+            "applicationFaults": {
+              "status": "UNAVAILABLE",
+              "value": null
+            },
+            "remoteParameterFlags": {
+              "status": "UNAVAILABLE",
+              "value": null
+            },
+            "dayOfWeekAndTime": {
+              "status": "UNAVAILABLE",
+              "value": null
+            },
+            "calendarDate": {
+              "status": "UNAVAILABLE",
+              "value": null
+            },
+            "domesticHotWaterSetpointBounds": {
+              "status": "UNAVAILABLE",
+              "value": null
+            },
+            "remoteOverrideFunction": {
+              "status": "UNAVAILABLE",
+              "value": null
+            },
+            "masterProductVersion": {
+              "status": "UNAVAILABLE",
+              "value": null
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "periodic: configured status uplink (fPort 4, OTC2), boiler fault and flags",
+      "fPort": 4,
+      "payload": "FF01 6955B900 5200 AA 0109 5201 AA 3200 5202 AB 0000 5203 AA 0100 5204 00 0000 5205 AA 0412 5206 AA 0000 5209 00 0000",
+      "payloadHex": "FF016955B9005200AA01095201AA32005202AB00005203AA010052040000005205AA04125206AA00005209000000",
+      "expected": {
+        "data": {
+          "dataloggerTimestamp": 1767225600,
+          "channel2": {
+            "masterSlaveStatus": {
+              "status": "REFRESHED",
+              "value": {
+                "masterStatus": {
+                  "centralHeating": "ENABLED",
+                  "domesticHotWater": "DISABLED",
+                  "cooling": "DISABLED",
+                  "outsideTemperatureCompensation": "DISABLED",
+                  "centralHeating2": "DISABLED"
+                },
+                "slaveStatus": {
+                  "faultIndication": "FAULT",
+                  "centralHeatingMode": "INACTIVE",
+                  "domesticHotWaterMode": "INACTIVE",
+                  "flame": "ON",
+                  "coolingMode": "INACTIVE",
+                  "centralHeating2Mode": "INACTIVE",
+                  "diagnosticIndication": "NO_DIAGNOSTICS"
+                }
+              }
+            },
+            "controlSetpoint": {
+              "status": "REFRESHED",
+              "value": 50
+            },
+            "masterConfiguration": {
+              "status": "NOT_REFRESHED",
+              "value": {
+                "masterConfigurationFlags": 0,
+                "masterMemberId": 0
+              }
+            },
+            "slaveConfiguration": {
+              "status": "REFRESHED",
+              "value": {
+                "slaveConfigurationFlags": {
+                  "domesticHotWater": "PRESENT",
+                  "controlType": "MODULATING",
+                  "cooling": "NOT_SUPPORTED",
+                  "domesticHotWaterConfiguration": "INSTANTANEOUS_OR_NOT_SPECIFIED",
+                  "masterLowOffAndPumpControl": "ALLOWED",
+                  "centralHeating2": "NOT_PRESENT"
+                },
+                "slaveMemberId": 0
+              }
+            },
+            "remoteCommand": {
+              "status": "UNAVAILABLE",
+              "value": null
+            },
+            "applicationFaults": {
+              "status": "REFRESHED",
+              "value": {
+                "applicationSpecificFaultFlags": {
+                  "serviceRequest": "NOT_REQUIRED",
+                  "remoteReset": "DISABLED",
+                  "lowWaterPressure": "FAULT",
+                  "gasOrFlameFault": "NO_FAULT",
+                  "airPressureFault": "NO_FAULT",
+                  "waterOverTemperature": "NO_FAULT"
+                },
+                "oemFaultCode": 18
+              }
+            },
+            "remoteParameterFlags": {
+              "status": "REFRESHED",
+              "value": {
+                "transferEnable": {
+                  "domesticHotWaterSetpoint": "DISABLED",
+                  "maximumCentralHeatingSetpoint": "DISABLED"
+                },
+                "readWrite": {
+                  "domesticHotWaterSetpoint": "READ_ONLY",
+                  "maximumCentralHeatingSetpoint": "READ_ONLY"
+                }
+              }
+            },
+            "remoteOverrideRoomSetpoint": {
+              "status": "UNAVAILABLE",
+              "value": null
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "periodic: both circuits in one uplink (fPort 5)",
+      "fPort": 5,
+      "payload": "FF01 6955B900 5119 AA 2D80 5219 AB 3C40 5118 00 0000 5218 AA 1480",
+      "payloadHex": "FF016955B9005119AA2D805219AB3C4051180000005218AA1480",
+      "expected": {
+        "data": {
+          "dataloggerTimestamp": 1767225600,
+          "channel1": {
+            "boilerFlowWaterTemperature": {
+              "status": "REFRESHED",
+              "value": 45.5
+            },
+            "roomTemperature": {
+              "status": "UNAVAILABLE",
+              "value": null
+            }
+          },
+          "channel2": {
+            "boilerFlowWaterTemperature": {
+              "status": "NOT_REFRESHED",
+              "value": 60.25
+            },
+            "roomTemperature": {
+              "status": "REFRESHED",
+              "value": 20.5
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "read response: Data-ID 0 to 127 limits on both circuits",
+      "fPort": 100,
+      "payload": "5100 AB 0000 527F AA 0102",
+      "payloadHex": "5100AB0000527FAA0102",
+      "expected": {
+        "data": {
+          "channel1": {
+            "masterSlaveStatus": {
+              "status": "NOT_REFRESHED",
+              "value": {
+                "masterStatus": {
+                  "centralHeating": "DISABLED",
+                  "domesticHotWater": "DISABLED",
+                  "cooling": "DISABLED",
+                  "outsideTemperatureCompensation": "DISABLED",
+                  "centralHeating2": "DISABLED"
+                },
+                "slaveStatus": {
+                  "faultIndication": "NO_FAULT",
+                  "centralHeatingMode": "INACTIVE",
+                  "domesticHotWaterMode": "INACTIVE",
+                  "flame": "OFF",
+                  "coolingMode": "INACTIVE",
+                  "centralHeating2Mode": "INACTIVE",
+                  "diagnosticIndication": "NO_DIAGNOSTICS"
+                }
+              }
+            }
+          },
+          "channel2": {
+            "slaveProductVersion": {
+              "status": "REFRESHED",
+              "value": {
+                "productType": 1,
+                "productVersion": 2
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "invalid Data-ID status is an error",
+      "fPort": 100,
+      "payload": "5110 AA 1580 5118 55 1234",
+      "payloadHex": "5110AA15805118551234",
+      "expected": {
+        "data": {
+          "channel1": {
+            "roomSetpoint": {
+              "status": "REFRESHED",
+              "value": 21.5
+            }
+          },
+          "error": "Invalid Data-ID status 0x55 for register 0x5118 at index 5"
+        },
+        "errors": [
+          "Invalid Data-ID status 0x55 for register 0x5118 at index 5"
+        ]
+      }
+    },
+    {
+      "name": "truncated Data-ID is an error",
+      "fPort": 100,
+      "payload": "5118 AA 15",
+      "payloadHex": "5118AA15",
+      "expected": {
+        "data": {
+          "error": "Payload too short for register 0x5118 at index 0"
+        },
+        "errors": [
+          "Payload too short for register 0x5118 at index 0"
+        ]
+      }
+    },
+    {
+      "name": "Data-ID without status byte is an error",
+      "fPort": 100,
+      "payload": "5110 AA 1580 5218",
+      "payloadHex": "5110AA15805218",
+      "expected": {
+        "data": {
+          "channel1": {
+            "roomSetpoint": {
+              "status": "REFRESHED",
+              "value": 21.5
+            }
+          },
+          "error": "Payload too short for register 0x5218 at index 5"
+        },
+        "errors": [
+          "Payload too short for register 0x5218 at index 5"
+        ]
+      }
+    },
+    {
+      "name": "one byte unavailable Data-ID of the previous firmware is truncated",
+      "fPort": 100,
+      "payload": "5104 00",
+      "payloadHex": "510400",
+      "expected": {
+        "data": {
+          "error": "Payload too short for register 0x5104 at index 0"
+        },
+        "errors": [
+          "Payload too short for register 0x5104 at index 0"
+        ]
+      }
+    },
+    {
+      "name": "Data-ID 128 is unknown",
+      "fPort": 100,
+      "payload": "5180 AA 1580",
+      "payloadHex": "5180AA1580",
+      "expected": {
+        "data": {
+          "error": "Unknown register 0x5180 at index 0"
+        },
+        "errors": [
+          "Unknown register 0x5180 at index 0"
+        ]
+      }
+    },
+    {
+      "name": "OTC2 Data-ID 128 is unknown",
+      "fPort": 100,
+      "payload": "5280 00 0000",
+      "payloadHex": "5280000000",
+      "expected": {
+        "data": {
+          "error": "Unknown register 0x5280 at index 0"
+        },
+        "errors": [
+          "Unknown register 0x5280 at index 0"
+        ]
+      }
+    },
+    {
+      "name": "read response: factory boiler control settings (OTC1)",
+      "fPort": 100,
+      "payload": "1120 02 1121 1770 1124 012C 1127 0FA0 1130 1F40 1131 03E8 1132 FC18 1133 1770 1134 07D0 1135 07D0",
+      "payloadHex": "112002112117701124012C11270FA011301F40113103E81132FC1811331770113407D0113507D0",
+      "expected": {
+        "data": {
+          "channel1": {
+            "controlStrategy": "OPENTHERM_MASTER",
+            "fixedSetpoint": 60,
+            "dewpointOffset": 3,
+            "defaultBoilerSetpoint": 40,
+            "heatingCurveMaximumTemperature": 80,
+            "heatingCurveMinimumTemperature": 10,
+            "heatingCurveOutsideTemperature1": -10,
+            "heatingCurveSupplyTemperature1": 60,
+            "heatingCurveOutsideTemperature2": 20,
+            "heatingCurveSupplyTemperature2": 20
+          }
+        }
+      }
+    },
+    {
+      "name": "read response: factory compensation, inputs never written, no results in passthrough mode (OTC2)",
+      "fPort": 100,
+      "payload": "1240 01F4 1241 01F4 1242 FED4 1243 012C 1222 8000 1223 8000 1225 8000 1226 8000 1250 8000 1251 8000",
+      "payloadHex": "124001F4124101F41242FED41243012C122280001223800012258000122680001250800012518000",
+      "expected": {
+        "data": {
+          "channel2": {
+            "compensationFactorHigh": 5,
+            "compensationFactorLow": 5,
+            "compensationMinimum": -3,
+            "compensationMaximum": 3,
+            "outsideTemperatureInput": null,
+            "dewpointTemperatureInput": null,
+            "deltaRoomTemperatureInput": null,
+            "externalHeatDemand": null,
+            "heatingCurveValue": null,
+            "calculatedBoilerSetpoint": null
+          }
+        }
+      }
+    },
+    {
+      "name": "read response: factory OpenTherm settings and controller mode flags (OTC1)",
+      "fPort": 100,
+      "payload": "3100 00 3101 01 3110 0384 3111 0384 4100 01 4130 01 4131 01 4132 00 4133 00 4134 00",
+      "payloadHex": "3100003101013110038431110384410001413001413101413200413300413400",
+      "expected": {
+        "data": {
+          "channel1": {
+            "operationMode": "PASSTHROUGH",
+            "circuitEnabled": "ENABLED",
+            "thermostatWatchdogTimeout": 900,
+            "boilerWatchdogTimeout": 900,
+            "thermostatEnabled": "ENABLED",
+            "boilerCentralHeating": "ENABLED",
+            "boilerDomesticHotWater": "ENABLED",
+            "boilerCooling": "DISABLED",
+            "boilerOutsideTemperatureCompensation": "DISABLED",
+            "boilerCentralHeating2": "DISABLED"
+          }
+        }
+      }
+    },
+    {
+      "name": "read response: factory alarms of both circuits",
+      "fPort": 100,
+      "payload": "E100 00 E101 00 E102 00 E103 00 E105 00 E200 00 E201 00 E202 00 E203 00 E205 00",
+      "payloadHex": "E10000E10100E10200E10300E10500E20000E20100E20200E20300E20500",
+      "expected": {
+        "data": {
+          "channel1": {
+            "configurationAlarm": "NORMAL",
+            "boilerCommunicationAlarm": "NORMAL",
+            "thermostatCommunicationAlarm": "NORMAL",
+            "boilerFaultAlarm": "NORMAL",
+            "thermostatSourceWarning": "NORMAL"
+          },
+          "channel2": {
+            "configurationAlarm": "NORMAL",
+            "boilerCommunicationAlarm": "NORMAL",
+            "thermostatCommunicationAlarm": "NORMAL",
+            "boilerFaultAlarm": "NORMAL",
+            "thermostatSourceWarning": "NORMAL"
+          }
+        }
+      }
+    },
+    {
+      "name": "read response: same register on both circuits",
+      "fPort": 100,
+      "payload": "1120 03 1220 05 3100 01 3200 00",
+      "payloadHex": "112003122005310001320000",
+      "expected": {
+        "data": {
+          "channel1": {
+            "controlStrategy": "HEATING_CURVE",
+            "operationMode": "CONTROLLER"
+          },
+          "channel2": {
+            "controlStrategy": "HEATING_CURVE_DEWPOINT_FLOOR",
+            "operationMode": "PASSTHROUGH"
+          }
+        }
+      }
+    },
+    {
+      "name": "read response: room compensation strategy, curve 50 degC, deltaR -1.2 degC, compensation limited to -3 degC (OTC1)",
+      "fPort": 100,
+      "payload": "3100 01 1120 04 1122 FF06 1125 FF88 1141 01F4 1142 FED4 1150 1388 1151 125C E100 00",
+      "payloadHex": "3100011120041122FF061125FF88114101F41142FED4115013881151125CE10000",
+      "expected": {
+        "data": {
+          "channel1": {
+            "operationMode": "CONTROLLER",
+            "controlStrategy": "HEATING_CURVE_ROOM_COMPENSATION",
+            "outsideTemperatureInput": -2.5,
+            "deltaRoomTemperatureInput": -1.2,
+            "compensationFactorLow": 5,
+            "compensationMinimum": -3,
+            "heatingCurveValue": 50,
+            "calculatedBoilerSetpoint": 47,
+            "configurationAlarm": "NORMAL"
+          }
+        }
+      }
+    },
+    {
+      "name": "read response: dewpoint floor strategy, dewpoint 18 degC plus offset 3 degC above the curve (OTC2)",
+      "fPort": 100,
+      "payload": "3200 01 1220 05 1222 07D0 1223 0708 1224 012C 1250 0834 1251 0834",
+      "payloadHex": "320001122005122207D0122307081224012C1250083412510834",
+      "expected": {
+        "data": {
+          "channel2": {
+            "operationMode": "CONTROLLER",
+            "controlStrategy": "HEATING_CURVE_DEWPOINT_FLOOR",
+            "outsideTemperatureInput": 20,
+            "dewpointTemperatureInput": 18,
+            "dewpointOffset": 3,
+            "heatingCurveValue": 21,
+            "calculatedBoilerSetpoint": 21
+          }
+        }
+      }
+    },
+    {
+      "name": "read response: external heat demand strategy without a demand, default setpoint and configuration alarm 6 (OTC1)",
+      "fPort": 100,
+      "payload": "1120 06 1126 8000 1150 8000 1151 0FA0 E100 06",
+      "payloadHex": "112006112680001150800011510FA0E10006",
+      "expected": {
+        "data": {
+          "channel1": {
+            "controlStrategy": "EXTERNAL_HEAT_DEMAND",
+            "externalHeatDemand": null,
+            "heatingCurveValue": null,
+            "calculatedBoilerSetpoint": 40,
+            "configurationAlarm": "EXTERNAL_HEAT_DEMAND_MISSING"
+          }
+        }
+      }
+    },
+    {
+      "name": "read response: external heat demand 55.5 degC sent to the boiler (OTC2)",
+      "fPort": 100,
+      "payload": "1220 06 1226 15AE 1251 15AE",
+      "payloadHex": "122006122615AE125115AE",
+      "expected": {
+        "data": {
+          "channel2": {
+            "controlStrategy": "EXTERNAL_HEAT_DEMAND",
+            "externalHeatDemand": 55.5,
+            "calculatedBoilerSetpoint": 55.5
+          }
+        }
+      }
+    },
+    {
+      "name": "read response: OpenTherm master strategy with the thermostat disabled, thermostat source warning (OTC1)",
+      "fPort": 100,
+      "payload": "3100 01 1120 02 4100 00 1151 0FA0 E100 00 E105 01",
+      "payloadHex": "31000111200241000011510FA0E10000E10501",
+      "expected": {
+        "data": {
+          "channel1": {
+            "operationMode": "CONTROLLER",
+            "controlStrategy": "OPENTHERM_MASTER",
+            "thermostatEnabled": "DISABLED",
+            "calculatedBoilerSetpoint": 40,
+            "configurationAlarm": "NORMAL",
+            "thermostatSourceWarning": "WARNING"
+          }
+        }
+      }
+    },
+    {
+      "name": "read response: fixed setpoint strategy (OTC2)",
+      "fPort": 100,
+      "payload": "1220 01 1221 15AE 1251 15AE",
+      "payloadHex": "122001122115AE125115AE",
+      "expected": {
+        "data": {
+          "channel2": {
+            "controlStrategy": "FIXED_SETPOINT",
+            "fixedSetpoint": 55.5,
+            "calculatedBoilerSetpoint": 55.5
+          }
+        }
+      }
+    },
+    {
+      "name": "read response: disabled circuit, no results, Data-IDs unavailable, alarms normal (OTC2)",
+      "fPort": 100,
+      "payload": "3201 00 1250 8000 1251 8000 5200 00 0000 5219 00 0000 E201 00 E202 00",
+      "payloadHex": "320100125080001251800052000000005219000000E20100E20200",
+      "expected": {
+        "data": {
+          "channel2": {
+            "circuitEnabled": "DISABLED",
+            "heatingCurveValue": null,
+            "calculatedBoilerSetpoint": null,
+            "masterSlaveStatus": {
+              "status": "UNAVAILABLE",
+              "value": null
+            },
+            "boilerFlowWaterTemperature": {
+              "status": "UNAVAILABLE",
+              "value": null
+            },
+            "boilerCommunicationAlarm": "NORMAL",
+            "thermostatCommunicationAlarm": "NORMAL"
+          }
+        }
+      }
+    },
+    {
+      "name": "read response: range limits of the circuit registers",
+      "fPort": 100,
+      "payload": "1132 F060 1134 1770 1121 2710 1125 EC78 1225 1388 1142 D8F0 1143 2710 1140 FE0C 1141 FFCE 3110 003C 3111 FFFF 1127 0001 1224 07D0",
+      "payloadHex": "1132F06011341770112127101125EC78122513881142D8F0114327101140FE0C1141FFCE3110003C3111FFFF11270001122407D0",
+      "expected": {
+        "data": {
+          "channel1": {
+            "heatingCurveOutsideTemperature1": -40,
+            "heatingCurveOutsideTemperature2": 60,
+            "fixedSetpoint": 100,
+            "deltaRoomTemperatureInput": -50,
+            "compensationMinimum": -100,
+            "compensationMaximum": 100,
+            "compensationFactorHigh": -5,
+            "compensationFactorLow": -0.5,
+            "thermostatWatchdogTimeout": 60,
+            "boilerWatchdogTimeout": 65535,
+            "defaultBoilerSetpoint": 0.01
+          },
+          "channel2": {
+            "deltaRoomTemperatureInput": 50,
+            "dewpointOffset": 20
+          }
+        }
+      }
+    },
+    {
+      "name": "read response: negative value with hundredths, -0.01 is a value and not no value",
+      "fPort": 100,
+      "payload": "1122 FFFF 1123 FF9C 1125 FFFF",
+      "payloadHex": "1122FFFF1123FF9C1125FFFF",
+      "expected": {
+        "data": {
+          "channel1": {
+            "outsideTemperatureInput": -0.01,
+            "dewpointTemperatureInput": -1,
+            "deltaRoomTemperatureInput": -0.01
+          }
+        }
+      }
+    },
+    {
+      "name": "read response: unknown enum values",
+      "fPort": 100,
+      "payload": "1120 07 1220 00 3100 02 E100 03 E101 02 E205 02 4100 02",
+      "payloadHex": "112007122000310002E10003E10102E20502410002",
+      "expected": {
+        "data": {
+          "channel1": {
+            "controlStrategy": "UNKNOWN (7)",
+            "operationMode": "UNKNOWN (2)",
+            "configurationAlarm": "UNKNOWN (3)",
+            "boilerCommunicationAlarm": "UNKNOWN (2)",
+            "thermostatEnabled": "UNKNOWN (2)"
+          },
+          "channel2": {
+            "controlStrategy": "UNKNOWN (0)",
+            "thermostatSourceWarning": "UNKNOWN (2)"
+          }
+        }
+      }
+    },
+    {
+      "name": "read response: configuration alarm value 1 has no label (the device never sends it)",
+      "fPort": 100,
+      "payload": "E100 01",
+      "payloadHex": "E10001",
+      "expected": {
+        "data": {
+          "channel1": {
+            "configurationAlarm": "UNKNOWN (1)"
+          }
+        }
+      }
+    },
+    {
+      "name": "read response: device and circuit registers together",
+      "fPort": 100,
+      "payload": "FF69 0100 1120 03 FFA0 01 5219 AA 2D80",
+      "payloadHex": "FF690100112003FFA0015219AA2D80",
+      "expected": {
+        "data": {
+          "firmwareVersion": "v1.0",
+          "adr": "ENABLED",
+          "channel1": {
+            "controlStrategy": "HEATING_CURVE"
+          },
+          "channel2": {
+            "boilerFlowWaterTemperature": {
+              "status": "REFRESHED",
+              "value": 45.5
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "alarm: outside temperature missing (fPort 11, OTC1)",
+      "fPort": 11,
+      "payload": "FF01 6955B900 E100 02",
+      "payloadHex": "FF016955B900E10002",
+      "expected": {
+        "data": {
+          "dataloggerTimestamp": 1767225600,
+          "channel1": {
+            "configurationAlarm": "OUTSIDE_TEMPERATURE_MISSING"
+          }
+        }
+      }
+    },
+    {
+      "name": "alarm: dewpoint temperature missing (fPort 11, OTC2)",
+      "fPort": 11,
+      "payload": "FF01 6955B900 E200 04",
+      "payloadHex": "FF016955B900E20004",
+      "expected": {
+        "data": {
+          "dataloggerTimestamp": 1767225600,
+          "channel2": {
+            "configurationAlarm": "DEWPOINT_TEMPERATURE_MISSING"
+          }
+        }
+      }
+    },
+    {
+      "name": "alarm: delta room temperature missing (fPort 11, OTC1)",
+      "fPort": 11,
+      "payload": "FF01 6955B900 E100 05",
+      "payloadHex": "FF016955B900E10005",
+      "expected": {
+        "data": {
+          "dataloggerTimestamp": 1767225600,
+          "channel1": {
+            "configurationAlarm": "DELTA_ROOM_TEMPERATURE_MISSING"
+          }
+        }
+      }
+    },
+    {
+      "name": "alarm: external heat demand missing (fPort 11, OTC2)",
+      "fPort": 11,
+      "payload": "FF01 6955B900 E200 06",
+      "payloadHex": "FF016955B900E20006",
+      "expected": {
+        "data": {
+          "dataloggerTimestamp": 1767225600,
+          "channel2": {
+            "configurationAlarm": "EXTERNAL_HEAT_DEMAND_MISSING"
+          }
+        }
+      }
+    },
+    {
+      "name": "alarm: communication alarms of both circuits, OTC1 first (fPort 11)",
+      "fPort": 11,
+      "payload": "FF01 6955B900 E101 01 E102 01 E201 01 E202 00",
+      "payloadHex": "FF016955B900E10101E10201E20101E20200",
+      "expected": {
+        "data": {
+          "dataloggerTimestamp": 1767225600,
+          "channel1": {
+            "boilerCommunicationAlarm": "ALARM",
+            "thermostatCommunicationAlarm": "ALARM"
+          },
+          "channel2": {
+            "boilerCommunicationAlarm": "ALARM",
+            "thermostatCommunicationAlarm": "NORMAL"
+          }
+        }
+      }
+    },
+    {
+      "name": "alarm: boiler fault raised with its fault flags, low water pressure (fPort 11, OTC1)",
+      "fPort": 11,
+      "payload": "FF01 6955B900 E103 01 5105 AA 0405",
+      "payloadHex": "FF016955B900E103015105AA0405",
+      "expected": {
+        "data": {
+          "dataloggerTimestamp": 1767225600,
+          "channel1": {
+            "boilerFaultAlarm": "ALARM",
+            "applicationFaults": {
+              "status": "REFRESHED",
+              "value": {
+                "applicationSpecificFaultFlags": {
+                  "serviceRequest": "NOT_REQUIRED",
+                  "remoteReset": "DISABLED",
+                  "lowWaterPressure": "FAULT",
+                  "gasOrFlameFault": "NO_FAULT",
+                  "airPressureFault": "NO_FAULT",
+                  "waterOverTemperature": "NO_FAULT"
+                },
+                "oemFaultCode": 5
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "alarm: boiler fault raised, fault flags unavailable (fPort 11, OTC2)",
+      "fPort": 11,
+      "payload": "FF01 6955B900 E203 01 5205 00 0000",
+      "payloadHex": "FF016955B900E203015205000000",
+      "expected": {
+        "data": {
+          "dataloggerTimestamp": 1767225600,
+          "channel2": {
+            "boilerFaultAlarm": "ALARM",
+            "applicationFaults": {
+              "status": "UNAVAILABLE",
+              "value": null
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "alarm: boiler fault raised, older fault flags, then the thermostat source warning (fPort 11, OTC1)",
+      "fPort": 11,
+      "payload": "FF01 6955B900 E103 01 5105 AB 2A03 E105 01",
+      "payloadHex": "FF016955B900E103015105AB2A03E10501",
+      "expected": {
+        "data": {
+          "dataloggerTimestamp": 1767225600,
+          "channel1": {
+            "boilerFaultAlarm": "ALARM",
+            "applicationFaults": {
+              "status": "NOT_REFRESHED",
+              "value": {
+                "applicationSpecificFaultFlags": {
+                  "serviceRequest": "NOT_REQUIRED",
+                  "remoteReset": "ENABLED",
+                  "lowWaterPressure": "NO_FAULT",
+                  "gasOrFlameFault": "FAULT",
+                  "airPressureFault": "NO_FAULT",
+                  "waterOverTemperature": "FAULT"
+                },
+                "oemFaultCode": 3
+              }
+            },
+            "thermostatSourceWarning": "WARNING"
+          }
+        }
+      }
+    },
+    {
+      "name": "alarm: boiler fault cleared, no fault flags record (fPort 11, OTC2)",
+      "fPort": 11,
+      "payload": "FF01 6955B900 E203 00",
+      "payloadHex": "FF016955B900E20300",
+      "expected": {
+        "data": {
+          "dataloggerTimestamp": 1767225600,
+          "channel2": {
+            "boilerFaultAlarm": "NORMAL"
+          }
+        }
+      }
+    },
+    {
+      "name": "alarm: thermostat source warning cleared (fPort 11, OTC2)",
+      "fPort": 11,
+      "payload": "FF01 6955B900 E205 00",
+      "payloadHex": "FF016955B900E20500",
+      "expected": {
+        "data": {
+          "dataloggerTimestamp": 1767225600,
+          "channel2": {
+            "thermostatSourceWarning": "NORMAL"
+          }
+        }
+      }
+    },
+    {
+      "name": "alarm: largest alarm uplink, every alarm of both circuits, 46 bytes (fPort 11)",
+      "fPort": 11,
+      "payload": "FF01 6955B900 E100 02 E101 01 E102 01 E103 01 5105 AA 0405 E105 01 E200 04 E201 01 E202 00 E203 01 5205 AB 1000 E205 01",
+      "payloadHex": "FF016955B900E10002E10101E10201E103015105AA0405E10501E20004E20101E20200E203015205AB1000E20501",
+      "expected": {
+        "data": {
+          "dataloggerTimestamp": 1767225600,
+          "channel1": {
+            "configurationAlarm": "OUTSIDE_TEMPERATURE_MISSING",
+            "boilerCommunicationAlarm": "ALARM",
+            "thermostatCommunicationAlarm": "ALARM",
+            "boilerFaultAlarm": "ALARM",
+            "applicationFaults": {
+              "status": "REFRESHED",
+              "value": {
+                "applicationSpecificFaultFlags": {
+                  "serviceRequest": "NOT_REQUIRED",
+                  "remoteReset": "DISABLED",
+                  "lowWaterPressure": "FAULT",
+                  "gasOrFlameFault": "NO_FAULT",
+                  "airPressureFault": "NO_FAULT",
+                  "waterOverTemperature": "NO_FAULT"
+                },
+                "oemFaultCode": 5
+              }
+            },
+            "thermostatSourceWarning": "WARNING"
+          },
+          "channel2": {
+            "configurationAlarm": "DEWPOINT_TEMPERATURE_MISSING",
+            "boilerCommunicationAlarm": "ALARM",
+            "thermostatCommunicationAlarm": "NORMAL",
+            "boilerFaultAlarm": "ALARM",
+            "applicationFaults": {
+              "status": "NOT_REFRESHED",
+              "value": {
+                "applicationSpecificFaultFlags": {
+                  "serviceRequest": "NOT_REQUIRED",
+                  "remoteReset": "DISABLED",
+                  "lowWaterPressure": "NO_FAULT",
+                  "gasOrFlameFault": "NO_FAULT",
+                  "airPressureFault": "FAULT",
+                  "waterOverTemperature": "NO_FAULT"
+                },
+                "oemFaultCode": 0
+              }
+            },
+            "thermostatSourceWarning": "WARNING"
+          }
+        }
+      }
+    },
+    {
+      "name": "alarm: every alarm of OTC1 cleared (fPort 11)",
+      "fPort": 11,
+      "payload": "FF01 6955B900 E100 00 E101 00 E102 00 E103 00 E105 00",
+      "payloadHex": "FF016955B900E10000E10100E10200E10300E10500",
+      "expected": {
+        "data": {
+          "dataloggerTimestamp": 1767225600,
+          "channel1": {
+            "configurationAlarm": "NORMAL",
+            "boilerCommunicationAlarm": "NORMAL",
+            "thermostatCommunicationAlarm": "NORMAL",
+            "boilerFaultAlarm": "NORMAL",
+            "thermostatSourceWarning": "NORMAL"
+          }
+        }
+      }
+    },
+    {
+      "name": "alarm: clock program warning 0xE104 is unknown (planned)",
+      "fPort": 11,
+      "payload": "FF01 6955B900 E104 01",
+      "payloadHex": "FF016955B900E10401",
+      "expected": {
+        "data": {
+          "dataloggerTimestamp": 1767225600,
+          "error": "Unknown register 0xE104 at index 6"
+        },
+        "errors": [
+          "Unknown register 0xE104 at index 6"
+        ]
+      }
+    },
+    {
+      "name": "alarm: alarm register of the previous firmware is unknown",
+      "fPort": 11,
+      "payload": "FF01 6955B900 AA00 02",
+      "payloadHex": "FF016955B900AA0002",
+      "expected": {
+        "data": {
+          "dataloggerTimestamp": 1767225600,
+          "error": "Unknown register 0xAA00 at index 6"
+        },
+        "errors": [
+          "Unknown register 0xAA00 at index 6"
+        ]
+      }
+    },
+    {
+      "name": "register of the previous firmware is unknown (0x0164)",
+      "fPort": 100,
+      "payload": "0164 000F",
+      "payloadHex": "0164000F",
+      "expected": {
+        "data": {
+          "error": "Unknown register 0x0164 at index 0"
+        },
+        "errors": [
+          "Unknown register 0x0164 at index 0"
+        ]
+      }
+    },
+    {
+      "name": "Data-ID of the previous firmware is unknown (0xDD19)",
+      "fPort": 100,
+      "payload": "DD19 AA 2D80",
+      "payloadHex": "DD19AA2D80",
+      "expected": {
+        "data": {
+          "error": "Unknown register 0xDD19 at index 0"
+        },
+        "errors": [
+          "Unknown register 0xDD19 at index 0"
+        ]
+      }
+    },
+    {
+      "name": "circuit digit 0 is unknown (0x1020)",
+      "fPort": 100,
+      "payload": "1020 02",
+      "payloadHex": "102002",
+      "expected": {
+        "data": {
+          "error": "Unknown register 0x1020 at index 0"
+        },
+        "errors": [
+          "Unknown register 0x1020 at index 0"
+        ]
+      }
+    },
+    {
+      "name": "circuit 3 is unknown (0x1320)",
+      "fPort": 100,
+      "payload": "1320 02",
+      "payloadHex": "132002",
+      "expected": {
+        "data": {
+          "error": "Unknown register 0x1320 at index 0"
+        },
+        "errors": [
+          "Unknown register 0x1320 at index 0"
+        ]
+      }
+    },
+    {
+      "name": "circuit 15 is unknown (0xEF00)",
+      "fPort": 100,
+      "payload": "EF00 00",
+      "payloadHex": "EF0000",
+      "expected": {
+        "data": {
+          "error": "Unknown register 0xEF00 at index 0"
+        },
+        "errors": [
+          "Unknown register 0xEF00 at index 0"
+        ]
+      }
+    },
+    {
+      "name": "planned register is unknown (0x1100 control mode)",
+      "fPort": 100,
+      "payload": "1100 01",
+      "payloadHex": "110001",
+      "expected": {
+        "data": {
+          "error": "Unknown register 0x1100 at index 0"
+        },
+        "errors": [
+          "Unknown register 0x1100 at index 0"
+        ]
+      }
+    },
+    {
+      "name": "unassigned register between the setpoints and the heating curve is unknown (0x1128)",
+      "fPort": 100,
+      "payload": "1128 0000",
+      "payloadHex": "11280000",
+      "expected": {
+        "data": {
+          "error": "Unknown register 0x1128 at index 0"
+        },
+        "errors": [
+          "Unknown register 0x1128 at index 0"
+        ]
+      }
+    },
+    {
+      "name": "planned clock program register is unknown (0x2100)",
+      "fPort": 100,
+      "payload": "2100 00",
+      "payloadHex": "210000",
+      "expected": {
+        "data": {
+          "error": "Unknown register 0x2100 at index 0"
+        },
+        "errors": [
+          "Unknown register 0x2100 at index 0"
+        ]
+      }
+    },
+    {
+      "name": "read response: factory Modbus settings, server, 19200 baud 8N1, address 100",
+      "fPort": 100,
+      "payload": "A000 00 A001 00004B00 A002 00 A003 01 A004 64",
+      "payloadHex": "A00000A00100004B00A00200A00301A00464",
+      "expected": {
+        "data": {
+          "modbusMode": 0,
+          "modbusBaudRate": 19200,
+          "modbusParity": "NONE",
+          "modbusStopBits": 1,
+          "modbusAddress": 100
+        }
+      }
+    },
+    {
+      "name": "read response: Modbus client slave ID 247, 115200 baud, even parity, 2 stop bits, address 247",
+      "fPort": 100,
+      "payload": "A000 F7 A001 0001C200 A002 02 A003 02 A004 F7",
+      "payloadHex": "A000F7A0010001C200A00202A00302A004F7",
+      "expected": {
+        "data": {
+          "modbusMode": 247,
+          "modbusBaudRate": 115200,
+          "modbusParity": "EVEN",
+          "modbusStopBits": 2,
+          "modbusAddress": 247
+        }
+      }
+    },
+    {
+      "name": "read response: Modbus slave ID 1, 1200 baud, odd parity, address 1",
+      "fPort": 100,
+      "payload": "A000 01 A001 000004B0 A002 01 A004 01",
+      "payloadHex": "A00001A001000004B0A00201A00401",
+      "expected": {
+        "data": {
+          "modbusMode": 1,
+          "modbusBaudRate": 1200,
+          "modbusParity": "ODD",
+          "modbusAddress": 1
+        }
+      }
+    },
+    {
+      "name": "read response: Modbus baud rate 1200 is a u32 value",
+      "fPort": 100,
+      "payload": "A001 000004B0",
+      "payloadHex": "A001000004B0",
+      "expected": {
+        "data": {
+          "modbusBaudRate": 1200
+        }
+      }
+    },
+    {
+      "name": "read response: Modbus baud rate 2400 is a u32 value",
+      "fPort": 100,
+      "payload": "A001 00000960",
+      "payloadHex": "A00100000960",
+      "expected": {
+        "data": {
+          "modbusBaudRate": 2400
+        }
+      }
+    },
+    {
+      "name": "read response: Modbus baud rate 4800 is a u32 value",
+      "fPort": 100,
+      "payload": "A001 000012C0",
+      "payloadHex": "A001000012C0",
+      "expected": {
+        "data": {
+          "modbusBaudRate": 4800
+        }
+      }
+    },
+    {
+      "name": "read response: Modbus baud rate 9600 is a u32 value",
+      "fPort": 100,
+      "payload": "A001 00002580",
+      "payloadHex": "A00100002580",
+      "expected": {
+        "data": {
+          "modbusBaudRate": 9600
+        }
+      }
+    },
+    {
+      "name": "read response: Modbus baud rate 19200 is a u32 value",
+      "fPort": 100,
+      "payload": "A001 00004B00",
+      "payloadHex": "A00100004B00",
+      "expected": {
+        "data": {
+          "modbusBaudRate": 19200
+        }
+      }
+    },
+    {
+      "name": "read response: Modbus baud rate 38400 is a u32 value",
+      "fPort": 100,
+      "payload": "A001 00009600",
+      "payloadHex": "A00100009600",
+      "expected": {
+        "data": {
+          "modbusBaudRate": 38400
+        }
+      }
+    },
+    {
+      "name": "read response: Modbus baud rate 57600 is a u32 value",
+      "fPort": 100,
+      "payload": "A001 0000E100",
+      "payloadHex": "A0010000E100",
+      "expected": {
+        "data": {
+          "modbusBaudRate": 57600
+        }
+      }
+    },
+    {
+      "name": "read response: Modbus baud rate 115200 is a u32 value",
+      "fPort": 100,
+      "payload": "A001 0001C200",
+      "payloadHex": "A0010001C200",
+      "expected": {
+        "data": {
+          "modbusBaudRate": 115200
+        }
+      }
+    },
+    {
+      "name": "read response: unknown Modbus parity value",
+      "fPort": 100,
+      "payload": "A002 03",
+      "payloadHex": "A00203",
+      "expected": {
+        "data": {
+          "modbusParity": "UNKNOWN (3)"
+        }
+      }
+    },
+    {
+      "name": "periodic: Modbus settings with a Data-ID (fPort 3)",
+      "fPort": 3,
+      "payload": "FF01 6955B900 A000 00 A001 00002580 A004 0A 5119 AA 2D80",
+      "payloadHex": "FF016955B900A00000A00100002580A0040A5119AA2D80",
+      "expected": {
+        "data": {
+          "dataloggerTimestamp": 1767225600,
+          "modbusMode": 0,
+          "modbusBaudRate": 9600,
+          "modbusAddress": 10,
+          "channel1": {
+            "boilerFlowWaterTemperature": {
+              "status": "REFRESHED",
+              "value": 45.5
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "truncated Modbus baud rate is an error",
+      "fPort": 100,
+      "payload": "A004 64 A001 4B00",
+      "payloadHex": "A00464A0014B00",
+      "expected": {
+        "data": {
+          "modbusAddress": 100,
+          "error": "Payload too short for register 0xA001 at index 3"
+        },
+        "errors": [
+          "Payload too short for register 0xA001 at index 3"
+        ]
+      }
+    },
+    {
+      "name": "register after the Modbus settings is unknown (0xA005)",
+      "fPort": 100,
+      "payload": "A005 00",
+      "payloadHex": "A00500",
+      "expected": {
+        "data": {
+          "error": "Unknown register 0xA005 at index 0"
+        },
+        "errors": [
+          "Unknown register 0xA005 at index 0"
+        ]
+      }
+    },
+    {
+      "name": "Modbus settings are device-wide: circuit address 0xA100 is unknown",
+      "fPort": 100,
+      "payload": "A100 00",
+      "payloadHex": "A10000",
+      "expected": {
+        "data": {
+          "error": "Unknown register 0xA100 at index 0"
+        },
+        "errors": [
+          "Unknown register 0xA100 at index 0"
+        ]
+      }
+    },
+    {
+      "name": "Modbus settings are device-wide: circuit address 0xA201 is unknown",
+      "fPort": 100,
+      "payload": "A201 00004B00",
+      "payloadHex": "A20100004B00",
+      "expected": {
+        "data": {
+          "error": "Unknown register 0xA201 at index 0"
+        },
+        "errors": [
+          "Unknown register 0xA201 at index 0"
+        ]
+      }
+    }
+  ],
+  "downlinks": [
+    {
+      "name": "config: restart LoRaWAN",
+      "input": {
+        "fPort": 50,
+        "Type": "Config",
+        "Config": [
+          {
+            "Param": "restartLoRaWAN",
+            "Value": 1
+          }
+        ]
+      },
+      "expected": {
+        "fPort": 50,
+        "bytes": "FF9501"
+      }
+    },
+    {
+      "name": "config: reboot device",
+      "input": {
+        "fPort": 50,
+        "Type": "Config",
+        "Config": [
+          {
+            "Param": "rebootDevice",
+            "Value": 1
+          }
+        ]
+      },
+      "expected": {
+        "fPort": 50,
+        "bytes": "FF6F01"
+      }
+    },
+    {
+      "name": "config: reboot value other than 1 rejected",
+      "input": {
+        "fPort": 50,
+        "Type": "Config",
+        "Config": [
+          {
+            "Param": "rebootDevice",
+            "Value": 0
+          }
+        ]
+      },
+      "expected": {
+        "fPort": 50,
+        "bytes": "",
+        "errors": [
+          "Invalid data in the command: please check rebootDevice in the command"
+        ]
+      }
+    },
+    {
+      "name": "config: default fPort is 50",
+      "input": {
+        "Type": "Config",
+        "Config": [
+          {
+            "Param": "adr",
+            "Value": 1
+          }
+        ]
+      },
+      "expected": {
+        "fPort": 50,
+        "bytes": "FFA001"
+      }
+    },
+    {
+      "name": "config: ADR off and SF9",
+      "input": {
+        "fPort": 50,
+        "Type": "Config",
+        "Config": [
+          {
+            "Param": "adr",
+            "Value": 0
+          },
+          {
+            "Param": "sf",
+            "Value": 3
+          }
+        ]
+      },
+      "expected": {
+        "fPort": 50,
+        "bytes": "FFA000 FFA103"
+      }
+    },
+    {
+      "name": "config: enum value by label",
+      "input": {
+        "fPort": 50,
+        "Type": "Config",
+        "Config": [
+          {
+            "Param": "adr",
+            "Value": "ENABLED"
+          },
+          {
+            "Param": "deviceClass",
+            "Value": "CLASS_A"
+          },
+          {
+            "Param": "radioMode",
+            "Value": "IQ_D2D"
+          }
+        ]
+      },
+      "expected": {
+        "fPort": 50,
+        "bytes": "FFA001 FF9F00 FFA301"
+      }
+    },
+    {
+      "name": "config: device class C",
+      "input": {
+        "fPort": 50,
+        "Type": "Config",
+        "Config": [
+          {
+            "Param": "deviceClass",
+            "Value": 2
+          }
+        ]
+      },
+      "expected": {
+        "fPort": 50,
+        "bytes": "FF9F02"
+      }
+    },
+    {
+      "name": "config: ADR profile",
+      "input": {
+        "fPort": 50,
+        "Type": "Config",
+        "Config": [
+          {
+            "Param": "adrProfile",
+            "Value": "MOBILE_LOW_POWER"
+          }
+        ]
+      },
+      "expected": {
+        "fPort": 50,
+        "bytes": "FFA202"
+      }
+    },
+    {
+      "name": "config: radio mode and join attempts",
+      "input": {
+        "fPort": 50,
+        "Type": "Config",
+        "Config": [
+          {
+            "Param": "radioMode",
+            "Value": 0
+          },
+          {
+            "Param": "numberOfJoinAttempts",
+            "Value": 0
+          },
+          {
+            "Param": "numberOfJoinAttempts",
+            "Value": 255
+          }
+        ]
+      },
+      "expected": {
+        "fPort": 50,
+        "bytes": "FFA300 FFA400 FFA4FF"
+      }
+    },
+    {
+      "name": "config: building name string",
+      "input": {
+        "fPort": 50,
+        "Type": "Config",
+        "Config": [
+          {
+            "Param": "buildingName",
+            "Value": "Office 12"
+          }
+        ]
+      },
+      "expected": {
+        "fPort": 50,
+        "bytes": "FF32 094F6666696365203132"
+      }
+    },
+    {
+      "name": "config: empty device name",
+      "input": {
+        "fPort": 50,
+        "Type": "Config",
+        "Config": [
+          {
+            "Param": "deviceName",
+            "Value": ""
+          }
+        ]
+      },
+      "expected": {
+        "fPort": 50,
+        "bytes": "FF34 00"
+      }
+    },
+    {
+      "name": "config: link check timeframe (u16)",
+      "input": {
+        "fPort": 50,
+        "Type": "Config",
+        "Config": [
+          {
+            "Param": "linkCheckTimeframe",
+            "Value": 1440
+          }
+        ]
+      },
+      "expected": {
+        "fPort": 50,
+        "bytes": "FFA5 05A0"
+      }
+    },
+    {
+      "name": "config: string longer than 15 characters rejected",
+      "input": {
+        "fPort": 50,
+        "Type": "Config",
+        "Config": [
+          {
+            "Param": "buildingName",
+            "Value": "A very long building"
+          }
+        ]
+      },
+      "expected": {
+        "fPort": 50,
+        "bytes": "",
+        "errors": [
+          "Invalid data in the command: please check buildingName in the command"
+        ]
+      }
+    },
+    {
+      "name": "config: non ASCII string rejected",
+      "input": {
+        "fPort": 50,
+        "Type": "Config",
+        "Config": [
+          {
+            "Param": "deviceName",
+            "Value": "Café"
+          }
+        ]
+      },
+      "expected": {
+        "fPort": 50,
+        "bytes": "",
+        "errors": [
+          "Invalid data in the command: please check deviceName in the command"
+        ]
+      }
+    },
+    {
+      "name": "config: value below minimum rejected",
+      "input": {
+        "fPort": 50,
+        "Type": "Config",
+        "Config": [
+          {
+            "Param": "linkCheckTimeframe",
+            "Value": 0
+          }
+        ]
+      },
+      "expected": {
+        "fPort": 50,
+        "bytes": "",
+        "errors": [
+          "Invalid data in the command: please check linkCheckTimeframe in the command"
+        ]
+      }
+    },
+    {
+      "name": "config: value above the register size rejected",
+      "input": {
+        "fPort": 50,
+        "Type": "Config",
+        "Config": [
+          {
+            "Param": "numberOfJoinAttempts",
+            "Value": 256
+          }
+        ]
+      },
+      "expected": {
+        "fPort": 50,
+        "bytes": "",
+        "errors": [
+          "Invalid data in the command: please check numberOfJoinAttempts in the command"
+        ]
+      }
+    },
+    {
+      "name": "config: fractional value rejected",
+      "input": {
+        "fPort": 50,
+        "Type": "Config",
+        "Config": [
+          {
+            "Param": "numberOfJoinAttempts",
+            "Value": 1.5
+          }
+        ]
+      },
+      "expected": {
+        "fPort": 50,
+        "bytes": "",
+        "errors": [
+          "Invalid data in the command: please check numberOfJoinAttempts in the command"
+        ]
+      }
+    },
+    {
+      "name": "config: string value for a number rejected",
+      "input": {
+        "fPort": 50,
+        "Type": "Config",
+        "Config": [
+          {
+            "Param": "numberOfJoinAttempts",
+            "Value": "5"
+          }
+        ]
+      },
+      "expected": {
+        "fPort": 50,
+        "bytes": "",
+        "errors": [
+          "Invalid data in the command: please check numberOfJoinAttempts in the command"
+        ]
+      }
+    },
+    {
+      "name": "config: unknown enum value rejected",
+      "input": {
+        "fPort": 50,
+        "Type": "Config",
+        "Config": [
+          {
+            "Param": "adr",
+            "Value": 2
+          }
+        ]
+      },
+      "expected": {
+        "fPort": 50,
+        "bytes": "",
+        "errors": [
+          "Invalid data in the command: please check adr in the command"
+        ]
+      }
+    },
+    {
+      "name": "config: unknown enum label rejected",
+      "input": {
+        "fPort": 50,
+        "Type": "Config",
+        "Config": [
+          {
+            "Param": "sf",
+            "Value": "SF6BW125"
+          }
+        ]
+      },
+      "expected": {
+        "fPort": 50,
+        "bytes": "",
+        "errors": [
+          "Invalid data in the command: please check sf in the command"
+        ]
+      }
+    },
+    {
+      "name": "config: read-only register rejected",
+      "input": {
+        "fPort": 50,
+        "Type": "Config",
+        "Config": [
+          {
+            "Param": "applicationPort",
+            "Value": 60
+          }
+        ]
+      },
+      "expected": {
+        "fPort": 50,
+        "bytes": "",
+        "errors": [
+          "Register not writable: please check applicationPort in the command"
+        ]
+      }
+    },
+    {
+      "name": "config: LoRaWAN region is read-only",
+      "input": {
+        "fPort": 50,
+        "Type": "Config",
+        "Config": [
+          {
+            "Param": "lorawanRegion",
+            "Value": 1
+          }
+        ]
+      },
+      "expected": {
+        "fPort": 50,
+        "bytes": "",
+        "errors": [
+          "Register not writable: please check lorawanRegion in the command"
+        ]
+      }
+    },
+    {
+      "name": "config: unknown parameter rejected",
+      "input": {
+        "fPort": 50,
+        "Type": "Config",
+        "Config": [
+          {
+            "Param": "foo",
+            "Value": 1
+          }
+        ]
+      },
+      "expected": {
+        "fPort": 50,
+        "bytes": "",
+        "errors": [
+          "Register not found in the device registers: please check foo in the command"
+        ]
+      }
+    },
+    {
+      "name": "config: Param without Value rejected",
+      "input": {
+        "fPort": 50,
+        "Type": "Config",
+        "Config": [
+          {
+            "Param": "adr"
+          }
+        ]
+      },
+      "expected": {
+        "fPort": 50,
+        "bytes": "",
+        "errors": [
+          "Invalid command: please add Param and Value to each object in the Config array"
+        ]
+      }
+    },
+    {
+      "name": "config: Config must be an array",
+      "input": {
+        "fPort": 50,
+        "Type": "Config",
+        "Config": {
+          "Param": "adr",
+          "Value": 1
+        }
+      },
+      "expected": {
+        "fPort": 50,
+        "bytes": "",
+        "errors": [
+          "Invalid number of registers: please check Config in the command"
+        ]
+      }
+    },
+    {
+      "name": "config: wrong fPort rejected",
+      "input": {
+        "fPort": 3,
+        "Type": "Config",
+        "Config": [
+          {
+            "Param": "adr",
+            "Value": 1
+          }
+        ]
+      },
+      "expected": {
+        "fPort": 3,
+        "bytes": "",
+        "errors": [
+          "Invalid fPort in the command"
+        ]
+      }
+    },
+    {
+      "name": "config: more than 10 parameters rejected",
+      "input": {
+        "fPort": 50,
+        "Type": "Config",
+        "Config": [
+          {
+            "Param": "adr",
+            "Value": 1
+          },
+          {
+            "Param": "adr",
+            "Value": 1
+          },
+          {
+            "Param": "adr",
+            "Value": 1
+          },
+          {
+            "Param": "adr",
+            "Value": 1
+          },
+          {
+            "Param": "adr",
+            "Value": 1
+          },
+          {
+            "Param": "adr",
+            "Value": 1
+          },
+          {
+            "Param": "adr",
+            "Value": 1
+          },
+          {
+            "Param": "adr",
+            "Value": 1
+          },
+          {
+            "Param": "adr",
+            "Value": 1
+          },
+          {
+            "Param": "adr",
+            "Value": 1
+          },
+          {
+            "Param": "adr",
+            "Value": 1
+          }
+        ]
+      },
+      "expected": {
+        "fPort": 50,
+        "bytes": "",
+        "errors": [
+          "Invalid number of registers: please check Config in the command"
+        ]
+      }
+    },
+    {
+      "name": "config: command over 64 bytes rejected",
+      "input": {
+        "fPort": 50,
+        "Type": "Config",
+        "Config": [
+          {
+            "Param": "buildingName",
+            "Value": "ABCDEFGHIJKLMNO"
+          },
+          {
+            "Param": "buildingRoom",
+            "Value": "ABCDEFGHIJKLMNO"
+          },
+          {
+            "Param": "deviceName",
+            "Value": "ABCDEFGHIJKLMNO"
+          },
+          {
+            "Param": "adr",
+            "Value": 1
+          },
+          {
+            "Param": "sf",
+            "Value": 5
+          },
+          {
+            "Param": "deviceClass",
+            "Value": 0
+          },
+          {
+            "Param": "linkCheckTimeframe",
+            "Value": 60
+          }
+        ]
+      },
+      "expected": {
+        "fPort": 50,
+        "bytes": "",
+        "errors": [
+          "Command too long: 67 bytes, the device accepts at most 64"
+        ]
+      }
+    },
+    {
+      "name": "command without Type rejected",
+      "input": {
+        "fPort": 50,
+        "Config": [
+          {
+            "Param": "adr",
+            "Value": 1
+          }
+        ]
+      },
+      "expected": {
+        "fPort": 50,
+        "bytes": "",
+        "errors": [
+          "Invalid command: please add Type to the command"
+        ]
+      }
+    },
+    {
+      "name": "unknown command Type rejected",
+      "input": {
+        "fPort": 50,
+        "Type": "Foo"
+      },
+      "expected": {
+        "fPort": 50,
+        "bytes": "",
+        "errors": [
+          "Invalid command: please check Foo in the command"
+        ]
+      }
+    },
+    {
+      "name": "reading: LoRaWAN settings",
+      "input": {
+        "fPort": 100,
+        "Type": "Reading",
+        "Reading": [
+          "adr",
+          "sf",
+          "linkCheckTimeframe"
+        ]
+      },
+      "expected": {
+        "fPort": 100,
+        "bytes": "FFCC FFA0 FFA1 FFA5"
+      }
+    },
+    {
+      "name": "reading: default fPort is 100",
+      "input": {
+        "Type": "Reading",
+        "Reading": [
+          "firmwareVersion"
+        ]
+      },
+      "expected": {
+        "fPort": 100,
+        "bytes": "FFCC FF69"
+      }
+    },
+    {
+      "name": "reading: ADR profile",
+      "input": {
+        "fPort": 100,
+        "Type": "Reading",
+        "Reading": [
+          "adrProfile"
+        ]
+      },
+      "expected": {
+        "fPort": 100,
+        "bytes": "FFCC FFA2"
+      }
+    },
+    {
+      "name": "reading: write-only register rejected",
+      "input": {
+        "fPort": 100,
+        "Type": "Reading",
+        "Reading": [
+          "rebootDevice"
+        ]
+      },
+      "expected": {
+        "fPort": 100,
+        "bytes": "",
+        "errors": [
+          "Register not readable: please check rebootDevice in the command"
+        ]
+      }
+    },
+    {
+      "name": "reading: uplink header is not a register",
+      "input": {
+        "fPort": 100,
+        "Type": "Reading",
+        "Reading": [
+          "dataloggerTimestamp"
+        ]
+      },
+      "expected": {
+        "fPort": 100,
+        "bytes": "",
+        "errors": [
+          "Register not readable: please check dataloggerTimestamp in the command"
+        ]
+      }
+    },
+    {
+      "name": "reading: wrong fPort rejected",
+      "input": {
+        "fPort": 50,
+        "Type": "Reading",
+        "Reading": [
+          "adr"
+        ]
+      },
+      "expected": {
+        "fPort": 50,
+        "bytes": "",
+        "errors": [
+          "Invalid fPort in the command"
+        ]
+      }
+    },
+    {
+      "name": "reading: more than 10 registers rejected",
+      "input": {
+        "fPort": 100,
+        "Type": "Reading",
+        "Reading": [
+          "adr",
+          "adr",
+          "adr",
+          "adr",
+          "adr",
+          "adr",
+          "adr",
+          "adr",
+          "adr",
+          "adr",
+          "adr"
+        ]
+      },
+      "expected": {
+        "fPort": 100,
+        "bytes": "",
+        "errors": [
+          "Invalid number of registers: please check Reading in the command"
+        ]
+      }
+    },
+    {
+      "name": "reading: empty list rejected",
+      "input": {
+        "fPort": 100,
+        "Type": "Reading",
+        "Reading": []
+      },
+      "expected": {
+        "fPort": 100,
+        "bytes": "",
+        "errors": [
+          "Invalid number of registers: please check Reading in the command"
+        ]
+      }
+    },
+    {
+      "name": "periodic: 15 min unconfirmed uplink on fPort 1 (factory OTC1 list)",
+      "input": {
+        "fPort": 1,
+        "Type": "Periodic",
+        "Periodic": {
+          "UplinkInterval": 15,
+          "Mode": 0,
+          "Status": 1,
+          "Registers": [
+            "channel1.roomSetpoint",
+            "channel1.relativeModulationLevel",
+            "channel1.centralHeatingWaterPressure",
+            "channel1.roomTemperature",
+            "channel1.boilerFlowWaterTemperature",
+            "channel1.domesticHotWaterTemperature",
+            "channel1.outsideTemperature",
+            "channel1.returnWaterTemperature"
+          ]
+        }
+      },
+      "expected": {
+        "fPort": 1,
+        "bytes": "FF14000F FF1500 FF1601 FF1710 5110 5111 5112 5118 5119 511A 511B 511C"
+      }
+    },
+    {
+      "name": "periodic: interval only",
+      "input": {
+        "fPort": 3,
+        "Type": "Periodic",
+        "Periodic": {
+          "UplinkInterval": 60
+        }
+      },
+      "expected": {
+        "fPort": 3,
+        "bytes": "FF14003C"
+      }
+    },
+    {
+      "name": "periodic: confirmed and disabled",
+      "input": {
+        "fPort": 10,
+        "Type": "Periodic",
+        "Periodic": {
+          "Mode": 1,
+          "Status": 0
+        }
+      },
+      "expected": {
+        "fPort": 10,
+        "bytes": "FF1501 FF1600"
+      }
+    },
+    {
+      "name": "periodic: maximum interval",
+      "input": {
+        "fPort": 1,
+        "Type": "Periodic",
+        "Periodic": {
+          "UplinkInterval": 65535
+        }
+      },
+      "expected": {
+        "fPort": 1,
+        "bytes": "FF14FFFF"
+      }
+    },
+    {
+      "name": "periodic: zero interval rejected",
+      "input": {
+        "fPort": 1,
+        "Type": "Periodic",
+        "Periodic": {
+          "UplinkInterval": 0,
+          "Mode": 0,
+          "Status": 1
+        }
+      },
+      "expected": {
+        "fPort": 1,
+        "bytes": "",
+        "errors": [
+          "Invalid data in the command: please check UplinkInterval in the command"
+        ]
+      }
+    },
+    {
+      "name": "periodic: interval above 65535 rejected",
+      "input": {
+        "fPort": 1,
+        "Type": "Periodic",
+        "Periodic": {
+          "UplinkInterval": 65536
+        }
+      },
+      "expected": {
+        "fPort": 1,
+        "bytes": "",
+        "errors": [
+          "Invalid data in the command: please check UplinkInterval in the command"
+        ]
+      }
+    },
+    {
+      "name": "periodic: invalid mode rejected",
+      "input": {
+        "fPort": 1,
+        "Type": "Periodic",
+        "Periodic": {
+          "Mode": 2
+        }
+      },
+      "expected": {
+        "fPort": 1,
+        "bytes": "",
+        "errors": [
+          "Invalid data in the command: please check Mode in the command"
+        ]
+      }
+    },
+    {
+      "name": "periodic: invalid status rejected",
+      "input": {
+        "fPort": 1,
+        "Type": "Periodic",
+        "Periodic": {
+          "Status": "1"
+        }
+      },
+      "expected": {
+        "fPort": 1,
+        "bytes": "",
+        "errors": [
+          "Invalid data in the command: please check Status in the command"
+        ]
+      }
+    },
+    {
+      "name": "periodic: more than 10 registers rejected",
+      "input": {
+        "fPort": 1,
+        "Type": "Periodic",
+        "Periodic": {
+          "Registers": [
+            "channel1.roomTemperature",
+            "channel1.roomTemperature",
+            "channel1.roomTemperature",
+            "channel1.roomTemperature",
+            "channel1.roomTemperature",
+            "channel1.roomTemperature",
+            "channel1.roomTemperature",
+            "channel1.roomTemperature",
+            "channel1.roomTemperature",
+            "channel1.roomTemperature",
+            "channel1.roomTemperature"
+          ]
+        }
+      },
+      "expected": {
+        "fPort": 1,
+        "bytes": "",
+        "errors": [
+          "Invalid number of registers: please check Registers in the command"
+        ]
+      }
+    },
+    {
+      "name": "periodic: write-only register rejected",
+      "input": {
+        "fPort": 1,
+        "Type": "Periodic",
+        "Periodic": {
+          "Registers": [
+            "restartLoRaWAN"
+          ]
+        }
+      },
+      "expected": {
+        "fPort": 1,
+        "bytes": "",
+        "errors": [
+          "Register not readable: please check restartLoRaWAN in the command"
+        ]
+      }
+    },
+    {
+      "name": "periodic: empty configuration rejected",
+      "input": {
+        "fPort": 1,
+        "Type": "Periodic",
+        "Periodic": {}
+      },
+      "expected": {
+        "fPort": 1,
+        "bytes": "",
+        "errors": [
+          "Invalid command: please add UplinkInterval, Mode, Status or Registers"
+        ]
+      }
+    },
+    {
+      "name": "periodic: fPort outside 1-10 rejected",
+      "input": {
+        "fPort": 11,
+        "Type": "Periodic",
+        "Periodic": {
+          "UplinkInterval": 15
+        }
+      },
+      "expected": {
+        "fPort": 11,
+        "bytes": "",
+        "errors": [
+          "Invalid fPort in the command"
+        ]
+      }
+    },
+    {
+      "name": "max demand command is not supported",
+      "input": {
+        "fPort": 11,
+        "Type": "MaxDemand",
+        "MaxDemand": {
+          "Register": "adr",
+          "Mode": 0,
+          "Status": 1,
+          "DataloggerInterval": 5,
+          "UplinkInterval": 30
+        }
+      },
+      "expected": {
+        "fPort": 11,
+        "bytes": "",
+        "errors": [
+          "Invalid command: please check MaxDemand in the command"
+        ]
+      }
+    },
+    {
+      "name": "config: heating curve strategy on OTC1 by value",
+      "input": {
+        "fPort": 50,
+        "Type": "Config",
+        "Config": [
+          {
+            "Param": "channel1.controlStrategy",
+            "Value": 3
+          }
+        ]
+      },
+      "expected": {
+        "fPort": 50,
+        "bytes": "112003"
+      }
+    },
+    {
+      "name": "config: dewpoint floor strategy on OTC2 by label",
+      "input": {
+        "fPort": 50,
+        "Type": "Config",
+        "Config": [
+          {
+            "Param": "channel2.controlStrategy",
+            "Value": "HEATING_CURVE_DEWPOINT_FLOOR"
+          }
+        ]
+      },
+      "expected": {
+        "fPort": 50,
+        "bytes": "122005"
+      }
+    },
+    {
+      "name": "config: every control strategy by label",
+      "input": {
+        "fPort": 50,
+        "Type": "Config",
+        "Config": [
+          {
+            "Param": "channel1.controlStrategy",
+            "Value": "FIXED_SETPOINT"
+          },
+          {
+            "Param": "channel1.controlStrategy",
+            "Value": "OPENTHERM_MASTER"
+          },
+          {
+            "Param": "channel1.controlStrategy",
+            "Value": "HEATING_CURVE"
+          },
+          {
+            "Param": "channel1.controlStrategy",
+            "Value": "HEATING_CURVE_ROOM_COMPENSATION"
+          },
+          {
+            "Param": "channel1.controlStrategy",
+            "Value": "HEATING_CURVE_DEWPOINT_FLOOR"
+          },
+          {
+            "Param": "channel1.controlStrategy",
+            "Value": "EXTERNAL_HEAT_DEMAND"
+          }
+        ]
+      },
+      "expected": {
+        "fPort": 50,
+        "bytes": "112001112002112003112004112005112006"
+      }
+    },
+    {
+      "name": "config: control strategy 0 rejected",
+      "input": {
+        "fPort": 50,
+        "Type": "Config",
+        "Config": [
+          {
+            "Param": "channel1.controlStrategy",
+            "Value": 0
+          }
+        ]
+      },
+      "expected": {
+        "fPort": 50,
+        "bytes": "",
+        "errors": [
+          "Invalid data in the command: please check channel1.controlStrategy in the command"
+        ]
+      }
+    },
+    {
+      "name": "config: control strategy 7 rejected",
+      "input": {
+        "fPort": 50,
+        "Type": "Config",
+        "Config": [
+          {
+            "Param": "channel2.controlStrategy",
+            "Value": 7
+          }
+        ]
+      },
+      "expected": {
+        "fPort": 50,
+        "bytes": "",
+        "errors": [
+          "Invalid data in the command: please check channel2.controlStrategy in the command"
+        ]
+      }
+    },
+    {
+      "name": "config: controller mode on OTC1, passthrough on OTC2",
+      "input": {
+        "fPort": 50,
+        "Type": "Config",
+        "Config": [
+          {
+            "Param": "channel1.operationMode",
+            "Value": "CONTROLLER"
+          },
+          {
+            "Param": "channel2.operationMode",
+            "Value": 0
+          }
+        ]
+      },
+      "expected": {
+        "fPort": 50,
+        "bytes": "310001320000"
+      }
+    },
+    {
+      "name": "config: controller mode with the heating curve (mode and strategy written together)",
+      "input": {
+        "fPort": 50,
+        "Type": "Config",
+        "Config": [
+          {
+            "Param": "channel1.operationMode",
+            "Value": 1
+          },
+          {
+            "Param": "channel1.controlStrategy",
+            "Value": "HEATING_CURVE"
+          }
+        ]
+      },
+      "expected": {
+        "fPort": 50,
+        "bytes": "310001112003"
+      }
+    },
+    {
+      "name": "config: operation mode 2 rejected",
+      "input": {
+        "fPort": 50,
+        "Type": "Config",
+        "Config": [
+          {
+            "Param": "channel1.operationMode",
+            "Value": 2
+          }
+        ]
+      },
+      "expected": {
+        "fPort": 50,
+        "bytes": "",
+        "errors": [
+          "Invalid data in the command: please check channel1.operationMode in the command"
+        ]
+      }
+    },
+    {
+      "name": "config: gateway label of the previous firmware rejected",
+      "input": {
+        "fPort": 50,
+        "Type": "Config",
+        "Config": [
+          {
+            "Param": "channel1.operationMode",
+            "Value": "GATEWAY"
+          }
+        ]
+      },
+      "expected": {
+        "fPort": 50,
+        "bytes": "",
+        "errors": [
+          "Invalid data in the command: please check channel1.operationMode in the command"
+        ]
+      }
+    },
+    {
+      "name": "config: unused OTC2 disabled",
+      "input": {
+        "fPort": 50,
+        "Type": "Config",
+        "Config": [
+          {
+            "Param": "channel2.circuitEnabled",
+            "Value": "DISABLED"
+          }
+        ]
+      },
+      "expected": {
+        "fPort": 50,
+        "bytes": "320100"
+      }
+    },
+    {
+      "name": "config: OTC2 enabled by value",
+      "input": {
+        "fPort": 50,
+        "Type": "Config",
+        "Config": [
+          {
+            "Param": "channel2.circuitEnabled",
+            "Value": 1
+          }
+        ]
+      },
+      "expected": {
+        "fPort": 50,
+        "bytes": "320101"
+      }
+    },
+    {
+      "name": "config: circuit enabled 2 rejected",
+      "input": {
+        "fPort": 50,
+        "Type": "Config",
+        "Config": [
+          {
+            "Param": "channel1.circuitEnabled",
+            "Value": 2
+          }
+        ]
+      },
+      "expected": {
+        "fPort": 50,
+        "bytes": "",
+        "errors": [
+          "Invalid data in the command: please check channel1.circuitEnabled in the command"
+        ]
+      }
+    },
+    {
+      "name": "config: watchdog timeouts 15 minutes, in seconds",
+      "input": {
+        "fPort": 50,
+        "Type": "Config",
+        "Config": [
+          {
+            "Param": "channel1.thermostatWatchdogTimeout",
+            "Value": 900
+          },
+          {
+            "Param": "channel2.boilerWatchdogTimeout",
+            "Value": 900
+          }
+        ]
+      },
+      "expected": {
+        "fPort": 50,
+        "bytes": "3110038432110384"
+      }
+    },
+    {
+      "name": "config: watchdog timeouts at 60 and 65535 s",
+      "input": {
+        "fPort": 50,
+        "Type": "Config",
+        "Config": [
+          {
+            "Param": "channel1.boilerWatchdogTimeout",
+            "Value": 60
+          },
+          {
+            "Param": "channel2.thermostatWatchdogTimeout",
+            "Value": 65535
+          }
+        ]
+      },
+      "expected": {
+        "fPort": 50,
+        "bytes": "3111003C3210FFFF"
+      }
+    },
+    {
+      "name": "config: watchdog timeout 59 s rejected",
+      "input": {
+        "fPort": 50,
+        "Type": "Config",
+        "Config": [
+          {
+            "Param": "channel1.boilerWatchdogTimeout",
+            "Value": 59
+          }
+        ]
+      },
+      "expected": {
+        "fPort": 50,
+        "bytes": "",
+        "errors": [
+          "Invalid data in the command: please check channel1.boilerWatchdogTimeout in the command"
+        ]
+      }
+    },
+    {
+      "name": "config: watchdog timeout above 65535 s rejected",
+      "input": {
+        "fPort": 50,
+        "Type": "Config",
+        "Config": [
+          {
+            "Param": "channel1.thermostatWatchdogTimeout",
+            "Value": 65536
+          }
+        ]
+      },
+      "expected": {
+        "fPort": 50,
+        "bytes": "",
+        "errors": [
+          "Invalid data in the command: please check channel1.thermostatWatchdogTimeout in the command"
+        ]
+      }
+    },
+    {
+      "name": "config: thermostat disabled on OTC1",
+      "input": {
+        "fPort": 50,
+        "Type": "Config",
+        "Config": [
+          {
+            "Param": "channel1.thermostatEnabled",
+            "Value": "DISABLED"
+          }
+        ]
+      },
+      "expected": {
+        "fPort": 50,
+        "bytes": "410000"
+      }
+    },
+    {
+      "name": "config: thermostat enabled on OTC2 by value",
+      "input": {
+        "fPort": 50,
+        "Type": "Config",
+        "Config": [
+          {
+            "Param": "channel2.thermostatEnabled",
+            "Value": 1
+          }
+        ]
+      },
+      "expected": {
+        "fPort": 50,
+        "bytes": "420001"
+      }
+    },
+    {
+      "name": "config: boiler functions of the controller mode (OTC1)",
+      "input": {
+        "fPort": 50,
+        "Type": "Config",
+        "Config": [
+          {
+            "Param": "channel1.boilerCentralHeating",
+            "Value": "ENABLED"
+          },
+          {
+            "Param": "channel1.boilerDomesticHotWater",
+            "Value": 0
+          },
+          {
+            "Param": "channel1.boilerCooling",
+            "Value": 1
+          },
+          {
+            "Param": "channel1.boilerOutsideTemperatureCompensation",
+            "Value": "DISABLED"
+          },
+          {
+            "Param": "channel1.boilerCentralHeating2",
+            "Value": 1
+          }
+        ]
+      },
+      "expected": {
+        "fPort": 50,
+        "bytes": "413001413100413201413300413401"
+      }
+    },
+    {
+      "name": "config: boiler functions of the controller mode (OTC2)",
+      "input": {
+        "fPort": 50,
+        "Type": "Config",
+        "Config": [
+          {
+            "Param": "channel2.boilerCentralHeating",
+            "Value": 0
+          },
+          {
+            "Param": "channel2.boilerCentralHeating2",
+            "Value": "ENABLED"
+          }
+        ]
+      },
+      "expected": {
+        "fPort": 50,
+        "bytes": "423000423401"
+      }
+    },
+    {
+      "name": "config: boiler function 2 rejected",
+      "input": {
+        "fPort": 50,
+        "Type": "Config",
+        "Config": [
+          {
+            "Param": "channel2.boilerCooling",
+            "Value": 2
+          }
+        ]
+      },
+      "expected": {
+        "fPort": 50,
+        "bytes": "",
+        "errors": [
+          "Invalid data in the command: please check channel2.boilerCooling in the command"
+        ]
+      }
+    },
+    {
+      "name": "config: heating curve of OTC1",
+      "input": {
+        "fPort": 50,
+        "Type": "Config",
+        "Config": [
+          {
+            "Param": "channel1.heatingCurveMaximumTemperature",
+            "Value": 75
+          },
+          {
+            "Param": "channel1.heatingCurveMinimumTemperature",
+            "Value": 15
+          },
+          {
+            "Param": "channel1.heatingCurveOutsideTemperature1",
+            "Value": -12
+          },
+          {
+            "Param": "channel1.heatingCurveSupplyTemperature1",
+            "Value": 65
+          },
+          {
+            "Param": "channel1.heatingCurveOutsideTemperature2",
+            "Value": 18
+          },
+          {
+            "Param": "channel1.heatingCurveSupplyTemperature2",
+            "Value": 25
+          }
+        ]
+      },
+      "expected": {
+        "fPort": 50,
+        "bytes": "11301D4C113105DC1132FB501133196411340708113509C4"
+      }
+    },
+    {
+      "name": "config: heating curve and compensation of OTC2 in one command (10 registers, 40 bytes)",
+      "input": {
+        "fPort": 50,
+        "Type": "Config",
+        "Config": [
+          {
+            "Param": "channel2.heatingCurveMaximumTemperature",
+            "Value": 80
+          },
+          {
+            "Param": "channel2.heatingCurveMinimumTemperature",
+            "Value": 10
+          },
+          {
+            "Param": "channel2.heatingCurveOutsideTemperature1",
+            "Value": -10
+          },
+          {
+            "Param": "channel2.heatingCurveSupplyTemperature1",
+            "Value": 60
+          },
+          {
+            "Param": "channel2.heatingCurveOutsideTemperature2",
+            "Value": 20
+          },
+          {
+            "Param": "channel2.heatingCurveSupplyTemperature2",
+            "Value": 20
+          },
+          {
+            "Param": "channel2.compensationFactorHigh",
+            "Value": 5
+          },
+          {
+            "Param": "channel2.compensationFactorLow",
+            "Value": 5
+          },
+          {
+            "Param": "channel2.compensationMinimum",
+            "Value": -3
+          },
+          {
+            "Param": "channel2.compensationMaximum",
+            "Value": 3
+          }
+        ]
+      },
+      "expected": {
+        "fPort": 50,
+        "bytes": "12301F40123103E81232FC1812331770123407D0123507D0124001F4124101F41242FED41243012C"
+      }
+    },
+    {
+      "name": "config: fixed setpoint 55.5 degC",
+      "input": {
+        "fPort": 50,
+        "Type": "Config",
+        "Config": [
+          {
+            "Param": "channel1.fixedSetpoint",
+            "Value": 55.5
+          }
+        ]
+      },
+      "expected": {
+        "fPort": 50,
+        "bytes": "112115AE"
+      }
+    },
+    {
+      "name": "config: supply temperatures at 0 and 100 degC",
+      "input": {
+        "fPort": 50,
+        "Type": "Config",
+        "Config": [
+          {
+            "Param": "channel1.fixedSetpoint",
+            "Value": 0
+          },
+          {
+            "Param": "channel2.heatingCurveMaximumTemperature",
+            "Value": 100
+          }
+        ]
+      },
+      "expected": {
+        "fPort": 50,
+        "bytes": "1121000012302710"
+      }
+    },
+    {
+      "name": "config: outside temperatures at -40 and 60 degC",
+      "input": {
+        "fPort": 50,
+        "Type": "Config",
+        "Config": [
+          {
+            "Param": "channel1.heatingCurveOutsideTemperature1",
+            "Value": -40
+          },
+          {
+            "Param": "channel2.outsideTemperatureInput",
+            "Value": 60
+          },
+          {
+            "Param": "channel1.dewpointTemperatureInput",
+            "Value": -40
+          }
+        ]
+      },
+      "expected": {
+        "fPort": 50,
+        "bytes": "1132F060122217701123F060"
+      }
+    },
+    {
+      "name": "config: default boiler setpoint at 0.01 and 100 degC",
+      "input": {
+        "fPort": 50,
+        "Type": "Config",
+        "Config": [
+          {
+            "Param": "channel1.defaultBoilerSetpoint",
+            "Value": 0.01
+          },
+          {
+            "Param": "channel2.defaultBoilerSetpoint",
+            "Value": 100
+          }
+        ]
+      },
+      "expected": {
+        "fPort": 50,
+        "bytes": "1127000112272710"
+      }
+    },
+    {
+      "name": "config: default boiler setpoint 0 rejected",
+      "input": {
+        "fPort": 50,
+        "Type": "Config",
+        "Config": [
+          {
+            "Param": "channel1.defaultBoilerSetpoint",
+            "Value": 0
+          }
+        ]
+      },
+      "expected": {
+        "fPort": 50,
+        "bytes": "",
+        "errors": [
+          "Invalid data in the command: please check channel1.defaultBoilerSetpoint in the command"
+        ]
+      }
+    },
+    {
+      "name": "config: default boiler setpoint above 100 degC rejected",
+      "input": {
+        "fPort": 50,
+        "Type": "Config",
+        "Config": [
+          {
+            "Param": "channel2.defaultBoilerSetpoint",
+            "Value": 100.01
+          }
+        ]
+      },
+      "expected": {
+        "fPort": 50,
+        "bytes": "",
+        "errors": [
+          "Invalid data in the command: please check channel2.defaultBoilerSetpoint in the command"
+        ]
+      }
+    },
+    {
+      "name": "config: fixed setpoint above 100 degC rejected",
+      "input": {
+        "fPort": 50,
+        "Type": "Config",
+        "Config": [
+          {
+            "Param": "channel1.fixedSetpoint",
+            "Value": 100.01
+          }
+        ]
+      },
+      "expected": {
+        "fPort": 50,
+        "bytes": "",
+        "errors": [
+          "Invalid data in the command: please check channel1.fixedSetpoint in the command"
+        ]
+      }
+    },
+    {
+      "name": "config: heating curve minimum below 0 degC rejected",
+      "input": {
+        "fPort": 50,
+        "Type": "Config",
+        "Config": [
+          {
+            "Param": "channel1.heatingCurveMinimumTemperature",
+            "Value": -0.01
+          }
+        ]
+      },
+      "expected": {
+        "fPort": 50,
+        "bytes": "",
+        "errors": [
+          "Invalid data in the command: please check channel1.heatingCurveMinimumTemperature in the command"
+        ]
+      }
+    },
+    {
+      "name": "config: curve supply temperature above 100 degC rejected",
+      "input": {
+        "fPort": 50,
+        "Type": "Config",
+        "Config": [
+          {
+            "Param": "channel2.heatingCurveSupplyTemperature2",
+            "Value": 101
+          }
+        ]
+      },
+      "expected": {
+        "fPort": 50,
+        "bytes": "",
+        "errors": [
+          "Invalid data in the command: please check channel2.heatingCurveSupplyTemperature2 in the command"
+        ]
+      }
+    },
+    {
+      "name": "config: curve outside temperature below -40 degC rejected",
+      "input": {
+        "fPort": 50,
+        "Type": "Config",
+        "Config": [
+          {
+            "Param": "channel1.heatingCurveOutsideTemperature2",
+            "Value": -40.01
+          }
+        ]
+      },
+      "expected": {
+        "fPort": 50,
+        "bytes": "",
+        "errors": [
+          "Invalid data in the command: please check channel1.heatingCurveOutsideTemperature2 in the command"
+        ]
+      }
+    },
+    {
+      "name": "config: dewpoint offset 3.5 degC and 20 degC",
+      "input": {
+        "fPort": 50,
+        "Type": "Config",
+        "Config": [
+          {
+            "Param": "channel1.dewpointOffset",
+            "Value": 3.5
+          },
+          {
+            "Param": "channel2.dewpointOffset",
+            "Value": 20
+          }
+        ]
+      },
+      "expected": {
+        "fPort": 50,
+        "bytes": "1124015E122407D0"
+      }
+    },
+    {
+      "name": "config: dewpoint offset 0 degC",
+      "input": {
+        "fPort": 50,
+        "Type": "Config",
+        "Config": [
+          {
+            "Param": "channel1.dewpointOffset",
+            "Value": 0
+          }
+        ]
+      },
+      "expected": {
+        "fPort": 50,
+        "bytes": "11240000"
+      }
+    },
+    {
+      "name": "config: negative dewpoint offset rejected",
+      "input": {
+        "fPort": 50,
+        "Type": "Config",
+        "Config": [
+          {
+            "Param": "channel1.dewpointOffset",
+            "Value": -0.01
+          }
+        ]
+      },
+      "expected": {
+        "fPort": 50,
+        "bytes": "",
+        "errors": [
+          "Invalid data in the command: please check channel1.dewpointOffset in the command"
+        ]
+      }
+    },
+    {
+      "name": "config: dewpoint offset above 20 degC rejected",
+      "input": {
+        "fPort": 50,
+        "Type": "Config",
+        "Config": [
+          {
+            "Param": "channel2.dewpointOffset",
+            "Value": 20.01
+          }
+        ]
+      },
+      "expected": {
+        "fPort": 50,
+        "bytes": "",
+        "errors": [
+          "Invalid data in the command: please check channel2.dewpointOffset in the command"
+        ]
+      }
+    },
+    {
+      "name": "config: dewpoint offset is a setting, null rejected",
+      "input": {
+        "fPort": 50,
+        "Type": "Config",
+        "Config": [
+          {
+            "Param": "channel1.dewpointOffset",
+            "Value": null
+          }
+        ]
+      },
+      "expected": {
+        "fPort": 50,
+        "bytes": "",
+        "errors": [
+          "Invalid data in the command: please check channel1.dewpointOffset in the command"
+        ]
+      }
+    },
+    {
+      "name": "config: inputs with negative values",
+      "input": {
+        "fPort": 50,
+        "Type": "Config",
+        "Config": [
+          {
+            "Param": "channel1.outsideTemperatureInput",
+            "Value": -5.25
+          },
+          {
+            "Param": "channel1.dewpointTemperatureInput",
+            "Value": 12.3
+          },
+          {
+            "Param": "channel1.deltaRoomTemperatureInput",
+            "Value": -1.2
+          },
+          {
+            "Param": "channel2.externalHeatDemand",
+            "Value": 55
+          }
+        ]
+      },
+      "expected": {
+        "fPort": 50,
+        "bytes": "1122FDF3112304CE1125FF881226157C"
+      }
+    },
+    {
+      "name": "config: delta room temperature at -50 and 50 degC",
+      "input": {
+        "fPort": 50,
+        "Type": "Config",
+        "Config": [
+          {
+            "Param": "channel1.deltaRoomTemperatureInput",
+            "Value": -50
+          },
+          {
+            "Param": "channel2.deltaRoomTemperatureInput",
+            "Value": 50
+          }
+        ]
+      },
+      "expected": {
+        "fPort": 50,
+        "bytes": "1125EC7812251388"
+      }
+    },
+    {
+      "name": "config: input -0.01 is a value (no value is 0x8000)",
+      "input": {
+        "fPort": 50,
+        "Type": "Config",
+        "Config": [
+          {
+            "Param": "channel1.outsideTemperatureInput",
+            "Value": -0.01
+          },
+          {
+            "Param": "channel2.deltaRoomTemperatureInput",
+            "Value": -0.01
+          }
+        ]
+      },
+      "expected": {
+        "fPort": 50,
+        "bytes": "1122FFFF1225FFFF"
+      }
+    },
+    {
+      "name": "config: null clears the inputs",
+      "input": {
+        "fPort": 50,
+        "Type": "Config",
+        "Config": [
+          {
+            "Param": "channel1.outsideTemperatureInput",
+            "Value": null
+          },
+          {
+            "Param": "channel1.dewpointTemperatureInput",
+            "Value": null
+          },
+          {
+            "Param": "channel2.deltaRoomTemperatureInput",
+            "Value": null
+          },
+          {
+            "Param": "channel2.externalHeatDemand",
+            "Value": null
+          }
+        ]
+      },
+      "expected": {
+        "fPort": 50,
+        "bytes": "11228000112380001225800012268000"
+      }
+    },
+    {
+      "name": "config: outside temperature input above 60 degC rejected",
+      "input": {
+        "fPort": 50,
+        "Type": "Config",
+        "Config": [
+          {
+            "Param": "channel1.outsideTemperatureInput",
+            "Value": 60.01
+          }
+        ]
+      },
+      "expected": {
+        "fPort": 50,
+        "bytes": "",
+        "errors": [
+          "Invalid data in the command: please check channel1.outsideTemperatureInput in the command"
+        ]
+      }
+    },
+    {
+      "name": "config: dewpoint temperature below -40 degC rejected",
+      "input": {
+        "fPort": 50,
+        "Type": "Config",
+        "Config": [
+          {
+            "Param": "channel2.dewpointTemperatureInput",
+            "Value": -40.01
+          }
+        ]
+      },
+      "expected": {
+        "fPort": 50,
+        "bytes": "",
+        "errors": [
+          "Invalid data in the command: please check channel2.dewpointTemperatureInput in the command"
+        ]
+      }
+    },
+    {
+      "name": "config: delta room temperature above 50 degC rejected",
+      "input": {
+        "fPort": 50,
+        "Type": "Config",
+        "Config": [
+          {
+            "Param": "channel1.deltaRoomTemperatureInput",
+            "Value": 50.01
+          }
+        ]
+      },
+      "expected": {
+        "fPort": 50,
+        "bytes": "",
+        "errors": [
+          "Invalid data in the command: please check channel1.deltaRoomTemperatureInput in the command"
+        ]
+      }
+    },
+    {
+      "name": "config: negative external heat demand rejected",
+      "input": {
+        "fPort": 50,
+        "Type": "Config",
+        "Config": [
+          {
+            "Param": "channel2.externalHeatDemand",
+            "Value": -0.01
+          }
+        ]
+      },
+      "expected": {
+        "fPort": 50,
+        "bytes": "",
+        "errors": [
+          "Invalid data in the command: please check channel2.externalHeatDemand in the command"
+        ]
+      }
+    },
+    {
+      "name": "config: external heat demand above 100 degC rejected",
+      "input": {
+        "fPort": 50,
+        "Type": "Config",
+        "Config": [
+          {
+            "Param": "channel1.externalHeatDemand",
+            "Value": 100.01
+          }
+        ]
+      },
+      "expected": {
+        "fPort": 50,
+        "bytes": "",
+        "errors": [
+          "Invalid data in the command: please check channel1.externalHeatDemand in the command"
+        ]
+      }
+    },
+    {
+      "name": "config: no value as a number rejected",
+      "input": {
+        "fPort": 50,
+        "Type": "Config",
+        "Config": [
+          {
+            "Param": "channel1.outsideTemperatureInput",
+            "Value": -327.68
+          }
+        ]
+      },
+      "expected": {
+        "fPort": 50,
+        "bytes": "",
+        "errors": [
+          "Invalid data in the command: please check channel1.outsideTemperatureInput in the command"
+        ]
+      }
+    },
+    {
+      "name": "config: null rejected for a setting",
+      "input": {
+        "fPort": 50,
+        "Type": "Config",
+        "Config": [
+          {
+            "Param": "channel1.fixedSetpoint",
+            "Value": null
+          }
+        ]
+      },
+      "expected": {
+        "fPort": 50,
+        "bytes": "",
+        "errors": [
+          "Invalid data in the command: please check channel1.fixedSetpoint in the command"
+        ]
+      }
+    },
+    {
+      "name": "config: null rejected for an enum",
+      "input": {
+        "fPort": 50,
+        "Type": "Config",
+        "Config": [
+          {
+            "Param": "channel1.controlStrategy",
+            "Value": null
+          }
+        ]
+      },
+      "expected": {
+        "fPort": 50,
+        "bytes": "",
+        "errors": [
+          "Invalid data in the command: please check channel1.controlStrategy in the command"
+        ]
+      }
+    },
+    {
+      "name": "config: temperature as a string rejected",
+      "input": {
+        "fPort": 50,
+        "Type": "Config",
+        "Config": [
+          {
+            "Param": "channel1.fixedSetpoint",
+            "Value": "55"
+          }
+        ]
+      },
+      "expected": {
+        "fPort": 50,
+        "bytes": "",
+        "errors": [
+          "Invalid data in the command: please check channel1.fixedSetpoint in the command"
+        ]
+      }
+    },
+    {
+      "name": "config: compensation factors 2.5 and -0.5 degC/degC",
+      "input": {
+        "fPort": 50,
+        "Type": "Config",
+        "Config": [
+          {
+            "Param": "channel1.compensationFactorHigh",
+            "Value": 2.5
+          },
+          {
+            "Param": "channel1.compensationFactorLow",
+            "Value": -0.5
+          }
+        ]
+      },
+      "expected": {
+        "fPort": 50,
+        "bytes": "114000FA1141FFCE"
+      }
+    },
+    {
+      "name": "config: compensation factors at -5 and 5 degC/degC, and 0",
+      "input": {
+        "fPort": 50,
+        "Type": "Config",
+        "Config": [
+          {
+            "Param": "channel2.compensationFactorHigh",
+            "Value": -5
+          },
+          {
+            "Param": "channel2.compensationFactorLow",
+            "Value": 5
+          },
+          {
+            "Param": "channel1.compensationFactorHigh",
+            "Value": 0
+          }
+        ]
+      },
+      "expected": {
+        "fPort": 50,
+        "bytes": "1240FE0C124101F411400000"
+      }
+    },
+    {
+      "name": "config: compensation factor 0.25 rejected (steps of 0.5)",
+      "input": {
+        "fPort": 50,
+        "Type": "Config",
+        "Config": [
+          {
+            "Param": "channel1.compensationFactorHigh",
+            "Value": 0.25
+          }
+        ]
+      },
+      "expected": {
+        "fPort": 50,
+        "bytes": "",
+        "errors": [
+          "Invalid data in the command: please check channel1.compensationFactorHigh in the command"
+        ]
+      }
+    },
+    {
+      "name": "config: compensation factor -1.75 rejected (steps of 0.5)",
+      "input": {
+        "fPort": 50,
+        "Type": "Config",
+        "Config": [
+          {
+            "Param": "channel2.compensationFactorLow",
+            "Value": -1.75
+          }
+        ]
+      },
+      "expected": {
+        "fPort": 50,
+        "bytes": "",
+        "errors": [
+          "Invalid data in the command: please check channel2.compensationFactorLow in the command"
+        ]
+      }
+    },
+    {
+      "name": "config: compensation factor 5.5 rejected",
+      "input": {
+        "fPort": 50,
+        "Type": "Config",
+        "Config": [
+          {
+            "Param": "channel1.compensationFactorLow",
+            "Value": 5.5
+          }
+        ]
+      },
+      "expected": {
+        "fPort": 50,
+        "bytes": "",
+        "errors": [
+          "Invalid data in the command: please check channel1.compensationFactorLow in the command"
+        ]
+      }
+    },
+    {
+      "name": "config: compensation factor -5.5 rejected",
+      "input": {
+        "fPort": 50,
+        "Type": "Config",
+        "Config": [
+          {
+            "Param": "channel1.compensationFactorHigh",
+            "Value": -5.5
+          }
+        ]
+      },
+      "expected": {
+        "fPort": 50,
+        "bytes": "",
+        "errors": [
+          "Invalid data in the command: please check channel1.compensationFactorHigh in the command"
+        ]
+      }
+    },
+    {
+      "name": "config: compensation limits -3.5 and 3.5 degC",
+      "input": {
+        "fPort": 50,
+        "Type": "Config",
+        "Config": [
+          {
+            "Param": "channel1.compensationMinimum",
+            "Value": -3.5
+          },
+          {
+            "Param": "channel1.compensationMaximum",
+            "Value": 3.5
+          }
+        ]
+      },
+      "expected": {
+        "fPort": 50,
+        "bytes": "1142FEA21143015E"
+      }
+    },
+    {
+      "name": "config: compensation limits at -100 and 100 degC",
+      "input": {
+        "fPort": 50,
+        "Type": "Config",
+        "Config": [
+          {
+            "Param": "channel2.compensationMinimum",
+            "Value": -100
+          },
+          {
+            "Param": "channel2.compensationMaximum",
+            "Value": 100
+          }
+        ]
+      },
+      "expected": {
+        "fPort": 50,
+        "bytes": "1242D8F012432710"
+      }
+    },
+    {
+      "name": "config: compensation limit above 100 degC rejected",
+      "input": {
+        "fPort": 50,
+        "Type": "Config",
+        "Config": [
+          {
+            "Param": "channel1.compensationMaximum",
+            "Value": 100.01
+          }
+        ]
+      },
+      "expected": {
+        "fPort": 50,
+        "bytes": "",
+        "errors": [
+          "Invalid data in the command: please check channel1.compensationMaximum in the command"
+        ]
+      }
+    },
+    {
+      "name": "config: compensation limit below -100 degC rejected",
+      "input": {
+        "fPort": 50,
+        "Type": "Config",
+        "Config": [
+          {
+            "Param": "channel2.compensationMinimum",
+            "Value": -101
+          }
+        ]
+      },
+      "expected": {
+        "fPort": 50,
+        "bytes": "",
+        "errors": [
+          "Invalid data in the command: please check channel2.compensationMinimum in the command"
+        ]
+      }
+    },
+    {
+      "name": "config: compensation limit rounded to the 0.01 degC resolution",
+      "input": {
+        "fPort": 50,
+        "Type": "Config",
+        "Config": [
+          {
+            "Param": "channel1.compensationMinimum",
+            "Value": -3.004
+          }
+        ]
+      },
+      "expected": {
+        "fPort": 50,
+        "bytes": "1142FED4"
+      }
+    },
+    {
+      "name": "config: channel1.heatingCurveValue is read-only",
+      "input": {
+        "fPort": 50,
+        "Type": "Config",
+        "Config": [
+          {
+            "Param": "channel1.heatingCurveValue",
+            "Value": 1
+          }
+        ]
+      },
+      "expected": {
+        "fPort": 50,
+        "bytes": "",
+        "errors": [
+          "Register not writable: please check channel1.heatingCurveValue in the command"
+        ]
+      }
+    },
+    {
+      "name": "config: channel2.calculatedBoilerSetpoint is read-only",
+      "input": {
+        "fPort": 50,
+        "Type": "Config",
+        "Config": [
+          {
+            "Param": "channel2.calculatedBoilerSetpoint",
+            "Value": 1
+          }
+        ]
+      },
+      "expected": {
+        "fPort": 50,
+        "bytes": "",
+        "errors": [
+          "Register not writable: please check channel2.calculatedBoilerSetpoint in the command"
+        ]
+      }
+    },
+    {
+      "name": "config: channel1.configurationAlarm is read-only",
+      "input": {
+        "fPort": 50,
+        "Type": "Config",
+        "Config": [
+          {
+            "Param": "channel1.configurationAlarm",
+            "Value": 1
+          }
+        ]
+      },
+      "expected": {
+        "fPort": 50,
+        "bytes": "",
+        "errors": [
+          "Register not writable: please check channel1.configurationAlarm in the command"
+        ]
+      }
+    },
+    {
+      "name": "config: channel2.boilerCommunicationAlarm is read-only",
+      "input": {
+        "fPort": 50,
+        "Type": "Config",
+        "Config": [
+          {
+            "Param": "channel2.boilerCommunicationAlarm",
+            "Value": 1
+          }
+        ]
+      },
+      "expected": {
+        "fPort": 50,
+        "bytes": "",
+        "errors": [
+          "Register not writable: please check channel2.boilerCommunicationAlarm in the command"
+        ]
+      }
+    },
+    {
+      "name": "config: channel1.thermostatCommunicationAlarm is read-only",
+      "input": {
+        "fPort": 50,
+        "Type": "Config",
+        "Config": [
+          {
+            "Param": "channel1.thermostatCommunicationAlarm",
+            "Value": 1
+          }
+        ]
+      },
+      "expected": {
+        "fPort": 50,
+        "bytes": "",
+        "errors": [
+          "Register not writable: please check channel1.thermostatCommunicationAlarm in the command"
+        ]
+      }
+    },
+    {
+      "name": "config: channel2.boilerFaultAlarm is read-only",
+      "input": {
+        "fPort": 50,
+        "Type": "Config",
+        "Config": [
+          {
+            "Param": "channel2.boilerFaultAlarm",
+            "Value": 1
+          }
+        ]
+      },
+      "expected": {
+        "fPort": 50,
+        "bytes": "",
+        "errors": [
+          "Register not writable: please check channel2.boilerFaultAlarm in the command"
+        ]
+      }
+    },
+    {
+      "name": "config: channel1.thermostatSourceWarning is read-only",
+      "input": {
+        "fPort": 50,
+        "Type": "Config",
+        "Config": [
+          {
+            "Param": "channel1.thermostatSourceWarning",
+            "Value": 1
+          }
+        ]
+      },
+      "expected": {
+        "fPort": 50,
+        "bytes": "",
+        "errors": [
+          "Register not writable: please check channel1.thermostatSourceWarning in the command"
+        ]
+      }
+    },
+    {
+      "name": "config: channel1.boilerFlowWaterTemperature is read-only",
+      "input": {
+        "fPort": 50,
+        "Type": "Config",
+        "Config": [
+          {
+            "Param": "channel1.boilerFlowWaterTemperature",
+            "Value": 1
+          }
+        ]
+      },
+      "expected": {
+        "fPort": 50,
+        "bytes": "",
+        "errors": [
+          "Register not writable: please check channel1.boilerFlowWaterTemperature in the command"
+        ]
+      }
+    },
+    {
+      "name": "config: channel2.dataId34 is read-only",
+      "input": {
+        "fPort": 50,
+        "Type": "Config",
+        "Config": [
+          {
+            "Param": "channel2.dataId34",
+            "Value": 1
+          }
+        ]
+      },
+      "expected": {
+        "fPort": 50,
+        "bytes": "",
+        "errors": [
+          "Register not writable: please check channel2.dataId34 in the command"
+        ]
+      }
+    },
+    {
+      "name": "config: unknown name controlStrategy rejected",
+      "input": {
+        "fPort": 50,
+        "Type": "Config",
+        "Config": [
+          {
+            "Param": "controlStrategy",
+            "Value": 1
+          }
+        ]
+      },
+      "expected": {
+        "fPort": 50,
+        "bytes": "",
+        "errors": [
+          "Register not found in the device registers: please check controlStrategy in the command"
+        ]
+      }
+    },
+    {
+      "name": "config: unknown name channel3.controlStrategy rejected",
+      "input": {
+        "fPort": 50,
+        "Type": "Config",
+        "Config": [
+          {
+            "Param": "channel3.controlStrategy",
+            "Value": 1
+          }
+        ]
+      },
+      "expected": {
+        "fPort": 50,
+        "bytes": "",
+        "errors": [
+          "Register not found in the device registers: please check channel3.controlStrategy in the command"
+        ]
+      }
+    },
+    {
+      "name": "config: unknown name channel0.controlStrategy rejected",
+      "input": {
+        "fPort": 50,
+        "Type": "Config",
+        "Config": [
+          {
+            "Param": "channel0.controlStrategy",
+            "Value": 1
+          }
+        ]
+      },
+      "expected": {
+        "fPort": 50,
+        "bytes": "",
+        "errors": [
+          "Register not found in the device registers: please check channel0.controlStrategy in the command"
+        ]
+      }
+    },
+    {
+      "name": "config: unknown name channel1.adr rejected",
+      "input": {
+        "fPort": 50,
+        "Type": "Config",
+        "Config": [
+          {
+            "Param": "channel1.adr",
+            "Value": 1
+          }
+        ]
+      },
+      "expected": {
+        "fPort": 50,
+        "bytes": "",
+        "errors": [
+          "Register not found in the device registers: please check channel1.adr in the command"
+        ]
+      }
+    },
+    {
+      "name": "config: unknown name channel1. rejected",
+      "input": {
+        "fPort": 50,
+        "Type": "Config",
+        "Config": [
+          {
+            "Param": "channel1.",
+            "Value": 1
+          }
+        ]
+      },
+      "expected": {
+        "fPort": 50,
+        "bytes": "",
+        "errors": [
+          "Register not found in the device registers: please check channel1. in the command"
+        ]
+      }
+    },
+    {
+      "name": "config: unknown name channel1controlStrategy rejected",
+      "input": {
+        "fPort": 50,
+        "Type": "Config",
+        "Config": [
+          {
+            "Param": "channel1controlStrategy",
+            "Value": 1
+          }
+        ]
+      },
+      "expected": {
+        "fPort": 50,
+        "bytes": "",
+        "errors": [
+          "Register not found in the device registers: please check channel1controlStrategy in the command"
+        ]
+      }
+    },
+    {
+      "name": "config: unknown name otc1.controlStrategy rejected",
+      "input": {
+        "fPort": 50,
+        "Type": "Config",
+        "Config": [
+          {
+            "Param": "otc1.controlStrategy",
+            "Value": 1
+          }
+        ]
+      },
+      "expected": {
+        "fPort": 50,
+        "bytes": "",
+        "errors": [
+          "Register not found in the device registers: please check otc1.controlStrategy in the command"
+        ]
+      }
+    },
+    {
+      "name": "config: unknown name channel12.controlStrategy rejected",
+      "input": {
+        "fPort": 50,
+        "Type": "Config",
+        "Config": [
+          {
+            "Param": "channel12.controlStrategy",
+            "Value": 1
+          }
+        ]
+      },
+      "expected": {
+        "fPort": 50,
+        "bytes": "",
+        "errors": [
+          "Register not found in the device registers: please check channel12.controlStrategy in the command"
+        ]
+      }
+    },
+    {
+      "name": "config: unknown name Channel1.controlStrategy rejected",
+      "input": {
+        "fPort": 50,
+        "Type": "Config",
+        "Config": [
+          {
+            "Param": "Channel1.controlStrategy",
+            "Value": 1
+          }
+        ]
+      },
+      "expected": {
+        "fPort": 50,
+        "bytes": "",
+        "errors": [
+          "Register not found in the device registers: please check Channel1.controlStrategy in the command"
+        ]
+      }
+    },
+    {
+      "name": "config: unknown name channel1.boilerSetpointMode rejected",
+      "input": {
+        "fPort": 50,
+        "Type": "Config",
+        "Config": [
+          {
+            "Param": "channel1.boilerSetpointMode",
+            "Value": 1
+          }
+        ]
+      },
+      "expected": {
+        "fPort": 50,
+        "bytes": "",
+        "errors": [
+          "Register not found in the device registers: please check channel1.boilerSetpointMode in the command"
+        ]
+      }
+    },
+    {
+      "name": "config: unknown name realThermostat rejected",
+      "input": {
+        "fPort": 50,
+        "Type": "Config",
+        "Config": [
+          {
+            "Param": "realThermostat",
+            "Value": 1
+          }
+        ]
+      },
+      "expected": {
+        "fPort": 50,
+        "bytes": "",
+        "errors": [
+          "Register not found in the device registers: please check realThermostat in the command"
+        ]
+      }
+    },
+    {
+      "name": "config: unknown name channel1.dataId128 rejected",
+      "input": {
+        "fPort": 50,
+        "Type": "Config",
+        "Config": [
+          {
+            "Param": "channel1.dataId128",
+            "Value": 1
+          }
+        ]
+      },
+      "expected": {
+        "fPort": 50,
+        "bytes": "",
+        "errors": [
+          "Register not found in the device registers: please check channel1.dataId128 in the command"
+        ]
+      }
+    },
+    {
+      "name": "config: device and circuit registers in one command",
+      "input": {
+        "fPort": 50,
+        "Type": "Config",
+        "Config": [
+          {
+            "Param": "adr",
+            "Value": 1
+          },
+          {
+            "Param": "channel1.controlStrategy",
+            "Value": 3
+          },
+          {
+            "Param": "channel2.operationMode",
+            "Value": 1
+          }
+        ]
+      },
+      "expected": {
+        "fPort": 50,
+        "bytes": "FFA001112003320001"
+      }
+    },
+    {
+      "name": "reading: circuit registers of both circuits",
+      "input": {
+        "fPort": 100,
+        "Type": "Reading",
+        "Reading": [
+          "channel1.controlStrategy",
+          "channel2.controlStrategy",
+          "channel1.boilerFlowWaterTemperature",
+          "channel2.dataId34",
+          "adr"
+        ]
+      },
+      "expected": {
+        "fPort": 100,
+        "bytes": "FFCC1120122051195222FFA0"
+      }
+    },
+    {
+      "name": "reading: Data-IDs by number, 0 and 127",
+      "input": {
+        "fPort": 100,
+        "Type": "Reading",
+        "Reading": [
+          "channel1.dataId0",
+          "channel2.dataId127",
+          "channel1.dataId25"
+        ]
+      },
+      "expected": {
+        "fPort": 100,
+        "bytes": "FFCC5100527F5119"
+      }
+    },
+    {
+      "name": "reading: channel1.dataId128 rejected",
+      "input": {
+        "fPort": 100,
+        "Type": "Reading",
+        "Reading": [
+          "channel1.dataId128"
+        ]
+      },
+      "expected": {
+        "fPort": 100,
+        "bytes": "",
+        "errors": [
+          "Register not found in the device registers: please check channel1.dataId128 in the command"
+        ]
+      }
+    },
+    {
+      "name": "reading: channel1.dataId05 rejected",
+      "input": {
+        "fPort": 100,
+        "Type": "Reading",
+        "Reading": [
+          "channel1.dataId05"
+        ]
+      },
+      "expected": {
+        "fPort": 100,
+        "bytes": "",
+        "errors": [
+          "Register not found in the device registers: please check channel1.dataId05 in the command"
+        ]
+      }
+    },
+    {
+      "name": "reading: channel1.dataId rejected",
+      "input": {
+        "fPort": 100,
+        "Type": "Reading",
+        "Reading": [
+          "channel1.dataId"
+        ]
+      },
+      "expected": {
+        "fPort": 100,
+        "bytes": "",
+        "errors": [
+          "Register not found in the device registers: please check channel1.dataId in the command"
+        ]
+      }
+    },
+    {
+      "name": "reading: channel2.dataId-1 rejected",
+      "input": {
+        "fPort": 100,
+        "Type": "Reading",
+        "Reading": [
+          "channel2.dataId-1"
+        ]
+      },
+      "expected": {
+        "fPort": 100,
+        "bytes": "",
+        "errors": [
+          "Register not found in the device registers: please check channel2.dataId-1 in the command"
+        ]
+      }
+    },
+    {
+      "name": "reading: channel1.dataIdA rejected",
+      "input": {
+        "fPort": 100,
+        "Type": "Reading",
+        "Reading": [
+          "channel1.dataIdA"
+        ]
+      },
+      "expected": {
+        "fPort": 100,
+        "bytes": "",
+        "errors": [
+          "Register not found in the device registers: please check channel1.dataIdA in the command"
+        ]
+      }
+    },
+    {
+      "name": "reading: dataId25 rejected",
+      "input": {
+        "fPort": 100,
+        "Type": "Reading",
+        "Reading": [
+          "dataId25"
+        ]
+      },
+      "expected": {
+        "fPort": 100,
+        "bytes": "",
+        "errors": [
+          "Register not found in the device registers: please check dataId25 in the command"
+        ]
+      }
+    },
+    {
+      "name": "reading: channel1.boilerTemperature rejected",
+      "input": {
+        "fPort": 100,
+        "Type": "Reading",
+        "Reading": [
+          "channel1.boilerTemperature"
+        ]
+      },
+      "expected": {
+        "fPort": 100,
+        "bytes": "",
+        "errors": [
+          "Register not found in the device registers: please check channel1.boilerTemperature in the command"
+        ]
+      }
+    },
+    {
+      "name": "reading: alarms of both circuits (10 registers)",
+      "input": {
+        "fPort": 100,
+        "Type": "Reading",
+        "Reading": [
+          "channel1.configurationAlarm",
+          "channel1.boilerCommunicationAlarm",
+          "channel1.thermostatCommunicationAlarm",
+          "channel1.boilerFaultAlarm",
+          "channel1.thermostatSourceWarning",
+          "channel2.configurationAlarm",
+          "channel2.boilerCommunicationAlarm",
+          "channel2.thermostatCommunicationAlarm",
+          "channel2.boilerFaultAlarm",
+          "channel2.thermostatSourceWarning"
+        ]
+      },
+      "expected": {
+        "fPort": 100,
+        "bytes": "FFCCE100E101E102E103E105E200E201E202E203E205"
+      }
+    },
+    {
+      "name": "reading: results and inputs of OTC2",
+      "input": {
+        "fPort": 100,
+        "Type": "Reading",
+        "Reading": [
+          "channel2.heatingCurveValue",
+          "channel2.calculatedBoilerSetpoint",
+          "channel2.outsideTemperatureInput",
+          "channel2.dewpointTemperatureInput",
+          "channel2.deltaRoomTemperatureInput",
+          "channel2.externalHeatDemand"
+        ]
+      },
+      "expected": {
+        "fPort": 100,
+        "bytes": "FFCC125012511222122312251226"
+      }
+    },
+    {
+      "name": "reading: OpenTherm settings and controller mode of OTC1",
+      "input": {
+        "fPort": 100,
+        "Type": "Reading",
+        "Reading": [
+          "channel1.operationMode",
+          "channel1.circuitEnabled",
+          "channel1.thermostatWatchdogTimeout",
+          "channel1.boilerWatchdogTimeout",
+          "channel1.thermostatEnabled",
+          "channel1.boilerCentralHeating",
+          "channel1.boilerDomesticHotWater",
+          "channel1.boilerCooling",
+          "channel1.boilerOutsideTemperatureCompensation",
+          "channel1.boilerCentralHeating2"
+        ]
+      },
+      "expected": {
+        "fPort": 100,
+        "bytes": "FFCC3100310131103111410041304131413241334134"
+      }
+    },
+    {
+      "name": "periodic: OTC1 status Data-IDs every 5 minutes on fPort 3",
+      "input": {
+        "fPort": 3,
+        "Type": "Periodic",
+        "Periodic": {
+          "UplinkInterval": 5,
+          "Mode": 0,
+          "Status": 1,
+          "Registers": [
+            "channel1.masterSlaveStatus",
+            "channel1.controlSetpoint",
+            "channel1.masterConfiguration",
+            "channel1.slaveConfiguration",
+            "channel1.remoteCommand",
+            "channel1.applicationFaults",
+            "channel1.remoteParameterFlags",
+            "channel1.remoteOverrideRoomSetpoint"
+          ]
+        }
+      },
+      "expected": {
+        "fPort": 3,
+        "bytes": "FF140005FF1500FF1601FF171051005101510251035104510551065109"
+      }
+    },
+    {
+      "name": "periodic: OTC2 status Data-IDs on fPort 4",
+      "input": {
+        "fPort": 4,
+        "Type": "Periodic",
+        "Periodic": {
+          "Registers": [
+            "channel2.masterSlaveStatus",
+            "channel2.controlSetpoint",
+            "channel2.masterConfiguration",
+            "channel2.slaveConfiguration",
+            "channel2.remoteCommand",
+            "channel2.applicationFaults",
+            "channel2.remoteParameterFlags",
+            "channel2.remoteOverrideRoomSetpoint"
+          ]
+        }
+      },
+      "expected": {
+        "fPort": 4,
+        "bytes": "FF171052005201520252035204520552065209"
+      }
+    },
+    {
+      "name": "periodic: factory OTC2 list on fPort 2, 5 min unconfirmed enabled",
+      "input": {
+        "fPort": 2,
+        "Type": "Periodic",
+        "Periodic": {
+          "UplinkInterval": 5,
+          "Mode": 0,
+          "Status": 1,
+          "Registers": [
+            "channel2.roomSetpoint",
+            "channel2.relativeModulationLevel",
+            "channel2.centralHeatingWaterPressure",
+            "channel2.roomTemperature",
+            "channel2.boilerFlowWaterTemperature",
+            "channel2.domesticHotWaterTemperature",
+            "channel2.outsideTemperature",
+            "channel2.returnWaterTemperature"
+          ]
+        }
+      },
+      "expected": {
+        "fPort": 2,
+        "bytes": "FF140005 FF1500 FF1601 FF1710 5210 5211 5212 5218 5219 521A 521B 521C"
+      }
+    },
+    {
+      "name": "periodic: factory OTC2 uplink on fPort 2 switched off for an unused circuit",
+      "input": {
+        "fPort": 2,
+        "Type": "Periodic",
+        "Periodic": {
+          "Status": 0
+        }
+      },
+      "expected": {
+        "fPort": 2,
+        "bytes": "FF1600"
+      }
+    },
+    {
+      "name": "periodic: setpoint, alarm and a Data-ID by number on fPort 5",
+      "input": {
+        "fPort": 5,
+        "Type": "Periodic",
+        "Periodic": {
+          "UplinkInterval": 15,
+          "Registers": [
+            "channel1.calculatedBoilerSetpoint",
+            "channel2.configurationAlarm",
+            "channel1.dataId34"
+          ]
+        }
+      },
+      "expected": {
+        "fPort": 5,
+        "bytes": "FF14000FFF17061151E2005122"
+      }
+    },
+    {
+      "name": "periodic: unknown Data-ID name rejected",
+      "input": {
+        "fPort": 1,
+        "Type": "Periodic",
+        "Periodic": {
+          "Registers": [
+            "channel1.boilerTemperature"
+          ]
+        }
+      },
+      "expected": {
+        "fPort": 1,
+        "bytes": "",
+        "errors": [
+          "Register not found in the device registers: please check channel1.boilerTemperature in the command"
+        ]
+      }
+    },
+    {
+      "name": "periodic: Data-ID name without its circuit rejected",
+      "input": {
+        "fPort": 2,
+        "Type": "Periodic",
+        "Periodic": {
+          "Registers": [
+            "roomTemperature"
+          ]
+        }
+      },
+      "expected": {
+        "fPort": 2,
+        "bytes": "",
+        "errors": [
+          "Register not found in the device registers: please check roomTemperature in the command"
+        ]
+      }
+    },
+    {
+      "name": "config: Modbus factory settings (5 registers)",
+      "input": {
+        "fPort": 50,
+        "Type": "Config",
+        "Config": [
+          {
+            "Param": "modbusMode",
+            "Value": 0
+          },
+          {
+            "Param": "modbusBaudRate",
+            "Value": 19200
+          },
+          {
+            "Param": "modbusParity",
+            "Value": "NONE"
+          },
+          {
+            "Param": "modbusStopBits",
+            "Value": 1
+          },
+          {
+            "Param": "modbusAddress",
+            "Value": 100
+          }
+        ]
+      },
+      "expected": {
+        "fPort": 50,
+        "bytes": "A00000 A00100004B00 A00200 A00301 A00464"
+      }
+    },
+    {
+      "name": "config: Modbus baud rate 1200",
+      "input": {
+        "fPort": 50,
+        "Type": "Config",
+        "Config": [
+          {
+            "Param": "modbusBaudRate",
+            "Value": 1200
+          }
+        ]
+      },
+      "expected": {
+        "fPort": 50,
+        "bytes": "A001000004B0"
+      }
+    },
+    {
+      "name": "config: Modbus baud rate 2400",
+      "input": {
+        "fPort": 50,
+        "Type": "Config",
+        "Config": [
+          {
+            "Param": "modbusBaudRate",
+            "Value": 2400
+          }
+        ]
+      },
+      "expected": {
+        "fPort": 50,
+        "bytes": "A00100000960"
+      }
+    },
+    {
+      "name": "config: Modbus baud rate 4800",
+      "input": {
+        "fPort": 50,
+        "Type": "Config",
+        "Config": [
+          {
+            "Param": "modbusBaudRate",
+            "Value": 4800
+          }
+        ]
+      },
+      "expected": {
+        "fPort": 50,
+        "bytes": "A001000012C0"
+      }
+    },
+    {
+      "name": "config: Modbus baud rate 9600",
+      "input": {
+        "fPort": 50,
+        "Type": "Config",
+        "Config": [
+          {
+            "Param": "modbusBaudRate",
+            "Value": 9600
+          }
+        ]
+      },
+      "expected": {
+        "fPort": 50,
+        "bytes": "A00100002580"
+      }
+    },
+    {
+      "name": "config: Modbus baud rate 19200",
+      "input": {
+        "fPort": 50,
+        "Type": "Config",
+        "Config": [
+          {
+            "Param": "modbusBaudRate",
+            "Value": 19200
+          }
+        ]
+      },
+      "expected": {
+        "fPort": 50,
+        "bytes": "A00100004B00"
+      }
+    },
+    {
+      "name": "config: Modbus baud rate 38400",
+      "input": {
+        "fPort": 50,
+        "Type": "Config",
+        "Config": [
+          {
+            "Param": "modbusBaudRate",
+            "Value": 38400
+          }
+        ]
+      },
+      "expected": {
+        "fPort": 50,
+        "bytes": "A00100009600"
+      }
+    },
+    {
+      "name": "config: Modbus baud rate 57600",
+      "input": {
+        "fPort": 50,
+        "Type": "Config",
+        "Config": [
+          {
+            "Param": "modbusBaudRate",
+            "Value": 57600
+          }
+        ]
+      },
+      "expected": {
+        "fPort": 50,
+        "bytes": "A0010000E100"
+      }
+    },
+    {
+      "name": "config: Modbus baud rate 115200",
+      "input": {
+        "fPort": 50,
+        "Type": "Config",
+        "Config": [
+          {
+            "Param": "modbusBaudRate",
+            "Value": 115200
+          }
+        ]
+      },
+      "expected": {
+        "fPort": 50,
+        "bytes": "A0010001C200"
+      }
+    },
+    {
+      "name": "config: Modbus baud rate 14400 rejected",
+      "input": {
+        "fPort": 50,
+        "Type": "Config",
+        "Config": [
+          {
+            "Param": "modbusBaudRate",
+            "Value": 14400
+          }
+        ]
+      },
+      "expected": {
+        "fPort": 50,
+        "bytes": "",
+        "errors": [
+          "Invalid data in the command: please check modbusBaudRate in the command"
+        ]
+      }
+    },
+    {
+      "name": "config: Modbus baud rate 0 rejected",
+      "input": {
+        "fPort": 50,
+        "Type": "Config",
+        "Config": [
+          {
+            "Param": "modbusBaudRate",
+            "Value": 0
+          }
+        ]
+      },
+      "expected": {
+        "fPort": 50,
+        "bytes": "",
+        "errors": [
+          "Invalid data in the command: please check modbusBaudRate in the command"
+        ]
+      }
+    },
+    {
+      "name": "config: Modbus baud rate 300 rejected",
+      "input": {
+        "fPort": 50,
+        "Type": "Config",
+        "Config": [
+          {
+            "Param": "modbusBaudRate",
+            "Value": 300
+          }
+        ]
+      },
+      "expected": {
+        "fPort": 50,
+        "bytes": "",
+        "errors": [
+          "Invalid data in the command: please check modbusBaudRate in the command"
+        ]
+      }
+    },
+    {
+      "name": "config: Modbus baud rate 230400 rejected",
+      "input": {
+        "fPort": 50,
+        "Type": "Config",
+        "Config": [
+          {
+            "Param": "modbusBaudRate",
+            "Value": 230400
+          }
+        ]
+      },
+      "expected": {
+        "fPort": 50,
+        "bytes": "",
+        "errors": [
+          "Invalid data in the command: please check modbusBaudRate in the command"
+        ]
+      }
+    },
+    {
+      "name": "config: Modbus baud rate 4294967295 rejected",
+      "input": {
+        "fPort": 50,
+        "Type": "Config",
+        "Config": [
+          {
+            "Param": "modbusBaudRate",
+            "Value": 4294967295
+          }
+        ]
+      },
+      "expected": {
+        "fPort": 50,
+        "bytes": "",
+        "errors": [
+          "Invalid data in the command: please check modbusBaudRate in the command"
+        ]
+      }
+    },
+    {
+      "name": "config: Modbus baud rate 19200.5 rejected",
+      "input": {
+        "fPort": 50,
+        "Type": "Config",
+        "Config": [
+          {
+            "Param": "modbusBaudRate",
+            "Value": 19200.5
+          }
+        ]
+      },
+      "expected": {
+        "fPort": 50,
+        "bytes": "",
+        "errors": [
+          "Invalid data in the command: please check modbusBaudRate in the command"
+        ]
+      }
+    },
+    {
+      "name": "config: Modbus baud rate as a string rejected",
+      "input": {
+        "fPort": 50,
+        "Type": "Config",
+        "Config": [
+          {
+            "Param": "modbusBaudRate",
+            "Value": "19200"
+          }
+        ]
+      },
+      "expected": {
+        "fPort": 50,
+        "bytes": "",
+        "errors": [
+          "Invalid data in the command: please check modbusBaudRate in the command"
+        ]
+      }
+    },
+    {
+      "name": "config: Modbus mode server (0)",
+      "input": {
+        "fPort": 50,
+        "Type": "Config",
+        "Config": [
+          {
+            "Param": "modbusMode",
+            "Value": 0
+          }
+        ]
+      },
+      "expected": {
+        "fPort": 50,
+        "bytes": "A00000"
+      }
+    },
+    {
+      "name": "config: Modbus mode slave IDs 1 and 247",
+      "input": {
+        "fPort": 50,
+        "Type": "Config",
+        "Config": [
+          {
+            "Param": "modbusMode",
+            "Value": 1
+          },
+          {
+            "Param": "modbusMode",
+            "Value": 247
+          }
+        ]
+      },
+      "expected": {
+        "fPort": 50,
+        "bytes": "A00001 A000F7"
+      }
+    },
+    {
+      "name": "config: Modbus mode 248 rejected",
+      "input": {
+        "fPort": 50,
+        "Type": "Config",
+        "Config": [
+          {
+            "Param": "modbusMode",
+            "Value": 248
+          }
+        ]
+      },
+      "expected": {
+        "fPort": 50,
+        "bytes": "",
+        "errors": [
+          "Invalid data in the command: please check modbusMode in the command"
+        ]
+      }
+    },
+    {
+      "name": "config: Modbus mode 255 rejected",
+      "input": {
+        "fPort": 50,
+        "Type": "Config",
+        "Config": [
+          {
+            "Param": "modbusMode",
+            "Value": 255
+          }
+        ]
+      },
+      "expected": {
+        "fPort": 50,
+        "bytes": "",
+        "errors": [
+          "Invalid data in the command: please check modbusMode in the command"
+        ]
+      }
+    },
+    {
+      "name": "config: Modbus mode -1 rejected",
+      "input": {
+        "fPort": 50,
+        "Type": "Config",
+        "Config": [
+          {
+            "Param": "modbusMode",
+            "Value": -1
+          }
+        ]
+      },
+      "expected": {
+        "fPort": 50,
+        "bytes": "",
+        "errors": [
+          "Invalid data in the command: please check modbusMode in the command"
+        ]
+      }
+    },
+    {
+      "name": "config: Modbus mode 1.5 rejected",
+      "input": {
+        "fPort": 50,
+        "Type": "Config",
+        "Config": [
+          {
+            "Param": "modbusMode",
+            "Value": 1.5
+          }
+        ]
+      },
+      "expected": {
+        "fPort": 50,
+        "bytes": "",
+        "errors": [
+          "Invalid data in the command: please check modbusMode in the command"
+        ]
+      }
+    },
+    {
+      "name": "config: Modbus parity by label, odd and even",
+      "input": {
+        "fPort": 50,
+        "Type": "Config",
+        "Config": [
+          {
+            "Param": "modbusParity",
+            "Value": "ODD"
+          },
+          {
+            "Param": "modbusParity",
+            "Value": "EVEN"
+          }
+        ]
+      },
+      "expected": {
+        "fPort": 50,
+        "bytes": "A00201 A00202"
+      }
+    },
+    {
+      "name": "config: Modbus parity none by value",
+      "input": {
+        "fPort": 50,
+        "Type": "Config",
+        "Config": [
+          {
+            "Param": "modbusParity",
+            "Value": 0
+          }
+        ]
+      },
+      "expected": {
+        "fPort": 50,
+        "bytes": "A00200"
+      }
+    },
+    {
+      "name": "config: Modbus parity 3 rejected",
+      "input": {
+        "fPort": 50,
+        "Type": "Config",
+        "Config": [
+          {
+            "Param": "modbusParity",
+            "Value": 3
+          }
+        ]
+      },
+      "expected": {
+        "fPort": 50,
+        "bytes": "",
+        "errors": [
+          "Invalid data in the command: please check modbusParity in the command"
+        ]
+      }
+    },
+    {
+      "name": "config: Modbus parity label MARK rejected",
+      "input": {
+        "fPort": 50,
+        "Type": "Config",
+        "Config": [
+          {
+            "Param": "modbusParity",
+            "Value": "MARK"
+          }
+        ]
+      },
+      "expected": {
+        "fPort": 50,
+        "bytes": "",
+        "errors": [
+          "Invalid data in the command: please check modbusParity in the command"
+        ]
+      }
+    },
+    {
+      "name": "config: Modbus stop bits 2",
+      "input": {
+        "fPort": 50,
+        "Type": "Config",
+        "Config": [
+          {
+            "Param": "modbusStopBits",
+            "Value": 2
+          }
+        ]
+      },
+      "expected": {
+        "fPort": 50,
+        "bytes": "A00302"
+      }
+    },
+    {
+      "name": "config: Modbus stop bits 0 rejected",
+      "input": {
+        "fPort": 50,
+        "Type": "Config",
+        "Config": [
+          {
+            "Param": "modbusStopBits",
+            "Value": 0
+          }
+        ]
+      },
+      "expected": {
+        "fPort": 50,
+        "bytes": "",
+        "errors": [
+          "Invalid data in the command: please check modbusStopBits in the command"
+        ]
+      }
+    },
+    {
+      "name": "config: Modbus stop bits 3 rejected",
+      "input": {
+        "fPort": 50,
+        "Type": "Config",
+        "Config": [
+          {
+            "Param": "modbusStopBits",
+            "Value": 3
+          }
+        ]
+      },
+      "expected": {
+        "fPort": 50,
+        "bytes": "",
+        "errors": [
+          "Invalid data in the command: please check modbusStopBits in the command"
+        ]
+      }
+    },
+    {
+      "name": "config: Modbus stop bits 1.5 rejected",
+      "input": {
+        "fPort": 50,
+        "Type": "Config",
+        "Config": [
+          {
+            "Param": "modbusStopBits",
+            "Value": 1.5
+          }
+        ]
+      },
+      "expected": {
+        "fPort": 50,
+        "bytes": "",
+        "errors": [
+          "Invalid data in the command: please check modbusStopBits in the command"
+        ]
+      }
+    },
+    {
+      "name": "config: Modbus addresses 1 and 247",
+      "input": {
+        "fPort": 50,
+        "Type": "Config",
+        "Config": [
+          {
+            "Param": "modbusAddress",
+            "Value": 1
+          },
+          {
+            "Param": "modbusAddress",
+            "Value": 247
+          }
+        ]
+      },
+      "expected": {
+        "fPort": 50,
+        "bytes": "A00401 A004F7"
+      }
+    },
+    {
+      "name": "config: Modbus address 0 rejected",
+      "input": {
+        "fPort": 50,
+        "Type": "Config",
+        "Config": [
+          {
+            "Param": "modbusAddress",
+            "Value": 0
+          }
+        ]
+      },
+      "expected": {
+        "fPort": 50,
+        "bytes": "",
+        "errors": [
+          "Invalid data in the command: please check modbusAddress in the command"
+        ]
+      }
+    },
+    {
+      "name": "config: Modbus address 248 rejected",
+      "input": {
+        "fPort": 50,
+        "Type": "Config",
+        "Config": [
+          {
+            "Param": "modbusAddress",
+            "Value": 248
+          }
+        ]
+      },
+      "expected": {
+        "fPort": 50,
+        "bytes": "",
+        "errors": [
+          "Invalid data in the command: please check modbusAddress in the command"
+        ]
+      }
+    },
+    {
+      "name": "config: Modbus settings are device-wide, channel1.modbusAddress rejected",
+      "input": {
+        "fPort": 50,
+        "Type": "Config",
+        "Config": [
+          {
+            "Param": "channel1.modbusAddress",
+            "Value": 10
+          }
+        ]
+      },
+      "expected": {
+        "fPort": 50,
+        "bytes": "",
+        "errors": [
+          "Register not found in the device registers: please check channel1.modbusAddress in the command"
+        ]
+      }
+    },
+    {
+      "name": "config: Modbus settings with a circuit setting in one command",
+      "input": {
+        "fPort": 50,
+        "Type": "Config",
+        "Config": [
+          {
+            "Param": "modbusBaudRate",
+            "Value": 9600
+          },
+          {
+            "Param": "modbusParity",
+            "Value": "EVEN"
+          },
+          {
+            "Param": "channel1.controlStrategy",
+            "Value": 3
+          }
+        ]
+      },
+      "expected": {
+        "fPort": 50,
+        "bytes": "A00100002580 A00202 112003"
+      }
+    },
+    {
+      "name": "reading: Modbus settings",
+      "input": {
+        "fPort": 100,
+        "Type": "Reading",
+        "Reading": [
+          "modbusMode",
+          "modbusBaudRate",
+          "modbusParity",
+          "modbusStopBits",
+          "modbusAddress"
+        ]
+      },
+      "expected": {
+        "fPort": 100,
+        "bytes": "FFCC A000 A001 A002 A003 A004"
+      }
+    },
+    {
+      "name": "periodic: Modbus settings every 60 minutes on fPort 6",
+      "input": {
+        "fPort": 6,
+        "Type": "Periodic",
+        "Periodic": {
+          "UplinkInterval": 60,
+          "Registers": [
+            "modbusMode",
+            "modbusBaudRate",
+            "modbusAddress"
+          ]
+        }
+      },
+      "expected": {
+        "fPort": 6,
+        "bytes": "FF14003C FF1706A000A001A004"
+      }
+    }
+  ]
+}
