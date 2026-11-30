@@ -17,7 +17,7 @@
  * @copyright   YOBIIQ B.V. | https://www.yobiiq.com
  *
  * @release     07-11-2026
- * @update      24-11-2026
+ * @update      30-11-2026
  *
  * @product     P1002004   IQ BC (Boiler Controller: OpenTherm gateway between a room thermostat
  *              and a boiler, with a controller mode that computes the boiler setpoint)
@@ -245,6 +245,13 @@ var REGISTERS = {
     "0xFFA6": {NAME: "dataRetransmission", TYPE: "ENUM", RW: "RW", VALUES: {0: "DISABLED", 1: "ENABLED"}},
     "0xFFA7": {NAME: "lorawanWatchdogAlarm", TYPE: "ENUM", RW: "R", VALUES: {0: "NORMAL", 1: "ALARM"}},
 
+    /* OpenTherm Port Pairing, device-wide (not per circuit): the thermostat port of each circuit. STRAIGHT
+       (factory): OTC1 on Thermostat Port 1 (THERM1 terminal), OTC2 on Thermostat Port 2 (THERM terminal).
+       CROSSED: OTC1 on Thermostat Port 2, OTC2 on Thermostat Port 1. A circuit keeps its boiler port, its
+       registers, alarms and Data-IDs. A change restarts both enabled circuits at once, without a device restart.
+       Two-circuit devices only: the BC-OT1-GBS has no such register */
+    "0x3050": {NAME: "openThermPortPairing", TYPE: "ENUM", RW: "RW", VALUES: {0: "STRAIGHT", 1: "CROSSED"}},
+
     /* Modbus RTU settings of the RS485 port, device-wide (not per circuit). A new value applies after the
        answer of the Modbus request in progress. Factory: Modbus server, 19200 baud, 8 data bits, no parity,
        1 stop bit, address 100 */
@@ -322,6 +329,10 @@ var CIRCUIT_REGISTERS = {
     "0x3001": {NAME: "circuitEnabled", TYPE: "ENUM", RW: "RW", VALUES: FUNCTION_VALUES},
     "0x3010": {NAME: "thermostatWatchdogTimeout", TYPE: "U16", RW: "RW", MIN: 60, MAX: 65535},
     "0x3011": {NAME: "boilerWatchdogTimeout", TYPE: "U16", RW: "RW", MIN: 60, MAX: 65535},
+    /* Thermostat presence, read only and not stored: PRESENT while OpenTherm frames come from the thermostat of
+       the circuit, in both operation modes; NOT_PRESENT after 10 s (firmware default) without one, after a restart
+       and while the circuit is disabled. Not the thermostat communication alarm */
+    "0x3012": {NAME: "thermostatPresent", TYPE: "ENUM", RW: "R", VALUES: {0: "NOT_PRESENT", 1: "PRESENT"}},
 
     /* Controller mode: thermostat, and the boiler functions requested from the boiler */
     "0x4000": {NAME: "thermostatEnabled", TYPE: "ENUM", RW: "RW", VALUES: FUNCTION_VALUES},

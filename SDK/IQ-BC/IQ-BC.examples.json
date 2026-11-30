@@ -2529,6 +2529,241 @@
           "Unknown register 0xA201 at index 0"
         ]
       }
+    },
+    {
+      "name": "read response: OpenTherm Port Pairing straight (factory)",
+      "fPort": 100,
+      "payload": "3050 00",
+      "payloadHex": "305000",
+      "expected": {
+        "data": {
+          "openThermPortPairing": "STRAIGHT"
+        }
+      }
+    },
+    {
+      "name": "read response: OpenTherm Port Pairing crossed",
+      "fPort": 100,
+      "payload": "3050 01",
+      "payloadHex": "305001",
+      "expected": {
+        "data": {
+          "openThermPortPairing": "CROSSED"
+        }
+      }
+    },
+    {
+      "name": "read response: unknown OpenTherm Port Pairing value",
+      "fPort": 100,
+      "payload": "3050 02",
+      "payloadHex": "305002",
+      "expected": {
+        "data": {
+          "openThermPortPairing": "UNKNOWN (2)"
+        }
+      }
+    },
+    {
+      "name": "read response: OpenTherm Port Pairing crossed with the OpenTherm settings of both circuits",
+      "fPort": 100,
+      "payload": "3050 01 3100 00 3101 01 3200 00 3201 01",
+      "payloadHex": "305001310000310101320000320101",
+      "expected": {
+        "data": {
+          "openThermPortPairing": "CROSSED",
+          "channel1": {
+            "operationMode": "PASSTHROUGH",
+            "circuitEnabled": "ENABLED"
+          },
+          "channel2": {
+            "operationMode": "PASSTHROUGH",
+            "circuitEnabled": "ENABLED"
+          }
+        }
+      }
+    },
+    {
+      "name": "periodic: OpenTherm Port Pairing with the room temperature of both circuits (fPort 3)",
+      "fPort": 3,
+      "payload": "FF01 6955B900 3050 01 5118 AA 1400 5218 AA 1380",
+      "payloadHex": "FF016955B9003050015118AA14005218AA1380",
+      "expected": {
+        "data": {
+          "dataloggerTimestamp": 1767225600,
+          "openThermPortPairing": "CROSSED",
+          "channel1": {
+            "roomTemperature": {
+              "status": "REFRESHED",
+              "value": 20
+            }
+          },
+          "channel2": {
+            "roomTemperature": {
+              "status": "REFRESHED",
+              "value": 19.5
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "truncated OpenTherm Port Pairing is an error",
+      "fPort": 100,
+      "payload": "3101 01 3050",
+      "payloadHex": "3101013050",
+      "expected": {
+        "data": {
+          "channel1": {
+            "circuitEnabled": "ENABLED"
+          },
+          "error": "Payload too short for register 0x3050 at index 3"
+        },
+        "errors": [
+          "Payload too short for register 0x3050 at index 3"
+        ]
+      }
+    },
+    {
+      "name": "OpenTherm Port Pairing is device-wide: circuit address 0x3150 is unknown",
+      "fPort": 100,
+      "payload": "3150 00",
+      "payloadHex": "315000",
+      "expected": {
+        "data": {
+          "error": "Unknown register 0x3150 at index 0"
+        },
+        "errors": [
+          "Unknown register 0x3150 at index 0"
+        ]
+      }
+    },
+    {
+      "name": "OpenTherm Port Pairing is device-wide: circuit address 0x3250 is unknown",
+      "fPort": 100,
+      "payload": "3250 01",
+      "payloadHex": "325001",
+      "expected": {
+        "data": {
+          "error": "Unknown register 0x3250 at index 0"
+        },
+        "errors": [
+          "Unknown register 0x3250 at index 0"
+        ]
+      }
+    },
+    {
+      "name": "read response: thermostat present on OTC1, not present on OTC2",
+      "fPort": 100,
+      "payload": "3112 01 3212 00",
+      "payloadHex": "311201321200",
+      "expected": {
+        "data": {
+          "channel1": {
+            "thermostatPresent": "PRESENT"
+          },
+          "channel2": {
+            "thermostatPresent": "NOT_PRESENT"
+          }
+        }
+      }
+    },
+    {
+      "name": "read response: thermostat present with the OpenTherm settings, thermostat disabled in passthrough mode (OTC2)",
+      "fPort": 100,
+      "payload": "3200 00 3201 01 3210 0384 3211 0384 3212 01 4200 00",
+      "payloadHex": "3200003201013210038432110384321201420000",
+      "expected": {
+        "data": {
+          "channel2": {
+            "operationMode": "PASSTHROUGH",
+            "circuitEnabled": "ENABLED",
+            "thermostatWatchdogTimeout": 900,
+            "boilerWatchdogTimeout": 900,
+            "thermostatPresent": "PRESENT",
+            "thermostatEnabled": "DISABLED"
+          }
+        }
+      }
+    },
+    {
+      "name": "read response: unknown thermostat present value",
+      "fPort": 100,
+      "payload": "3112 02",
+      "payloadHex": "311202",
+      "expected": {
+        "data": {
+          "channel1": {
+            "thermostatPresent": "UNKNOWN (2)"
+          }
+        }
+      }
+    },
+    {
+      "name": "periodic: thermostat present of both circuits with the thermostat communication alarm (fPort 8)",
+      "fPort": 8,
+      "payload": "FF01 6955B900 3112 00 E102 01 3212 01 E202 00",
+      "payloadHex": "FF016955B900311200E10201321201E20200",
+      "expected": {
+        "data": {
+          "dataloggerTimestamp": 1767225600,
+          "channel1": {
+            "thermostatPresent": "NOT_PRESENT",
+            "thermostatCommunicationAlarm": "ALARM"
+          },
+          "channel2": {
+            "thermostatPresent": "PRESENT",
+            "thermostatCommunicationAlarm": "NORMAL"
+          }
+        }
+      }
+    },
+    {
+      "name": "truncated thermostat present is an error",
+      "fPort": 100,
+      "payload": "3101 01 3112",
+      "payloadHex": "3101013112",
+      "expected": {
+        "data": {
+          "channel1": {
+            "circuitEnabled": "ENABLED"
+          },
+          "error": "Payload too short for register 0x3112 at index 3"
+        },
+        "errors": [
+          "Payload too short for register 0x3112 at index 3"
+        ]
+      }
+    },
+    {
+      "name": "thermostat present is per circuit: circuit digit 0 address 0x3012 is unknown",
+      "fPort": 100,
+      "payload": "3012 01",
+      "payloadHex": "301201",
+      "expected": {
+        "data": {
+          "error": "Unknown register 0x3012 at index 0"
+        },
+        "errors": [
+          "Unknown register 0x3012 at index 0"
+        ]
+      }
+    },
+    {
+      "name": "register after thermostat present is unknown (0x3113)",
+      "fPort": 100,
+      "payload": "3112 01 3113 01",
+      "payloadHex": "311201311301",
+      "expected": {
+        "data": {
+          "channel1": {
+            "thermostatPresent": "PRESENT"
+          },
+          "error": "Unknown register 0x3113 at index 3"
+        },
+        "errors": [
+          "Unknown register 0x3113 at index 3"
+        ]
+      }
     }
   ],
   "downlinks": [
@@ -6414,6 +6649,365 @@
       "expected": {
         "fPort": 6,
         "bytes": "FF14003C FF1706A000A001A004"
+      }
+    },
+    {
+      "name": "config: OpenTherm Port Pairing crossed by label",
+      "input": {
+        "fPort": 50,
+        "Type": "Config",
+        "Config": [
+          {
+            "Param": "openThermPortPairing",
+            "Value": "CROSSED"
+          }
+        ]
+      },
+      "expected": {
+        "fPort": 50,
+        "bytes": "305001"
+      }
+    },
+    {
+      "name": "config: OpenTherm Port Pairing straight by label",
+      "input": {
+        "fPort": 50,
+        "Type": "Config",
+        "Config": [
+          {
+            "Param": "openThermPortPairing",
+            "Value": "STRAIGHT"
+          }
+        ]
+      },
+      "expected": {
+        "fPort": 50,
+        "bytes": "305000"
+      }
+    },
+    {
+      "name": "config: OpenTherm Port Pairing by value, crossed then straight",
+      "input": {
+        "fPort": 50,
+        "Type": "Config",
+        "Config": [
+          {
+            "Param": "openThermPortPairing",
+            "Value": 1
+          },
+          {
+            "Param": "openThermPortPairing",
+            "Value": 0
+          }
+        ]
+      },
+      "expected": {
+        "fPort": 50,
+        "bytes": "305001 305000"
+      }
+    },
+    {
+      "name": "config: OpenTherm Port Pairing 2 rejected",
+      "input": {
+        "fPort": 50,
+        "Type": "Config",
+        "Config": [
+          {
+            "Param": "openThermPortPairing",
+            "Value": 2
+          }
+        ]
+      },
+      "expected": {
+        "fPort": 50,
+        "bytes": "",
+        "errors": [
+          "Invalid data in the command: please check openThermPortPairing in the command"
+        ]
+      }
+    },
+    {
+      "name": "config: OpenTherm Port Pairing 255 rejected",
+      "input": {
+        "fPort": 50,
+        "Type": "Config",
+        "Config": [
+          {
+            "Param": "openThermPortPairing",
+            "Value": 255
+          }
+        ]
+      },
+      "expected": {
+        "fPort": 50,
+        "bytes": "",
+        "errors": [
+          "Invalid data in the command: please check openThermPortPairing in the command"
+        ]
+      }
+    },
+    {
+      "name": "config: OpenTherm Port Pairing -1 rejected",
+      "input": {
+        "fPort": 50,
+        "Type": "Config",
+        "Config": [
+          {
+            "Param": "openThermPortPairing",
+            "Value": -1
+          }
+        ]
+      },
+      "expected": {
+        "fPort": 50,
+        "bytes": "",
+        "errors": [
+          "Invalid data in the command: please check openThermPortPairing in the command"
+        ]
+      }
+    },
+    {
+      "name": "config: OpenTherm Port Pairing label SWAPPED rejected",
+      "input": {
+        "fPort": 50,
+        "Type": "Config",
+        "Config": [
+          {
+            "Param": "openThermPortPairing",
+            "Value": "SWAPPED"
+          }
+        ]
+      },
+      "expected": {
+        "fPort": 50,
+        "bytes": "",
+        "errors": [
+          "Invalid data in the command: please check openThermPortPairing in the command"
+        ]
+      }
+    },
+    {
+      "name": "config: OpenTherm Port Pairing lower case label rejected",
+      "input": {
+        "fPort": 50,
+        "Type": "Config",
+        "Config": [
+          {
+            "Param": "openThermPortPairing",
+            "Value": "crossed"
+          }
+        ]
+      },
+      "expected": {
+        "fPort": 50,
+        "bytes": "",
+        "errors": [
+          "Invalid data in the command: please check openThermPortPairing in the command"
+        ]
+      }
+    },
+    {
+      "name": "config: OpenTherm Port Pairing is device-wide, channel1.openThermPortPairing rejected",
+      "input": {
+        "fPort": 50,
+        "Type": "Config",
+        "Config": [
+          {
+            "Param": "channel1.openThermPortPairing",
+            "Value": 1
+          }
+        ]
+      },
+      "expected": {
+        "fPort": 50,
+        "bytes": "",
+        "errors": [
+          "Register not found in the device registers: please check channel1.openThermPortPairing in the command"
+        ]
+      }
+    },
+    {
+      "name": "config: OpenTherm Port Pairing crossed with both circuits enabled in one command",
+      "input": {
+        "fPort": 50,
+        "Type": "Config",
+        "Config": [
+          {
+            "Param": "openThermPortPairing",
+            "Value": "CROSSED"
+          },
+          {
+            "Param": "channel1.circuitEnabled",
+            "Value": "ENABLED"
+          },
+          {
+            "Param": "channel2.circuitEnabled",
+            "Value": 1
+          }
+        ]
+      },
+      "expected": {
+        "fPort": 50,
+        "bytes": "305001 310101 320101"
+      }
+    },
+    {
+      "name": "reading: OpenTherm Port Pairing",
+      "input": {
+        "fPort": 100,
+        "Type": "Reading",
+        "Reading": [
+          "openThermPortPairing"
+        ]
+      },
+      "expected": {
+        "fPort": 100,
+        "bytes": "FFCC 3050"
+      }
+    },
+    {
+      "name": "reading: OpenTherm Port Pairing with the circuit enabled of both circuits",
+      "input": {
+        "fPort": 100,
+        "Type": "Reading",
+        "Reading": [
+          "openThermPortPairing",
+          "channel1.circuitEnabled",
+          "channel2.circuitEnabled"
+        ]
+      },
+      "expected": {
+        "fPort": 100,
+        "bytes": "FFCC 3050 3101 3201"
+      }
+    },
+    {
+      "name": "periodic: OpenTherm Port Pairing every 60 minutes on fPort 7",
+      "input": {
+        "fPort": 7,
+        "Type": "Periodic",
+        "Periodic": {
+          "UplinkInterval": 60,
+          "Registers": [
+            "openThermPortPairing"
+          ]
+        }
+      },
+      "expected": {
+        "fPort": 7,
+        "bytes": "FF14003C FF1702 3050"
+      }
+    },
+    {
+      "name": "config: channel1.thermostatPresent is read-only",
+      "input": {
+        "fPort": 50,
+        "Type": "Config",
+        "Config": [
+          {
+            "Param": "channel1.thermostatPresent",
+            "Value": 1
+          }
+        ]
+      },
+      "expected": {
+        "fPort": 50,
+        "bytes": "",
+        "errors": [
+          "Register not writable: please check channel1.thermostatPresent in the command"
+        ]
+      }
+    },
+    {
+      "name": "config: channel2.thermostatPresent by label is read-only",
+      "input": {
+        "fPort": 50,
+        "Type": "Config",
+        "Config": [
+          {
+            "Param": "channel2.thermostatPresent",
+            "Value": "NOT_PRESENT"
+          }
+        ]
+      },
+      "expected": {
+        "fPort": 50,
+        "bytes": "",
+        "errors": [
+          "Register not writable: please check channel2.thermostatPresent in the command"
+        ]
+      }
+    },
+    {
+      "name": "config: unknown name thermostatPresent rejected (per circuit)",
+      "input": {
+        "fPort": 50,
+        "Type": "Config",
+        "Config": [
+          {
+            "Param": "thermostatPresent",
+            "Value": 0
+          }
+        ]
+      },
+      "expected": {
+        "fPort": 50,
+        "bytes": "",
+        "errors": [
+          "Register not found in the device registers: please check thermostatPresent in the command"
+        ]
+      }
+    },
+    {
+      "name": "reading: thermostat present of both circuits",
+      "input": {
+        "fPort": 100,
+        "Type": "Reading",
+        "Reading": [
+          "channel1.thermostatPresent",
+          "channel2.thermostatPresent"
+        ]
+      },
+      "expected": {
+        "fPort": 100,
+        "bytes": "FFCC 3112 3212"
+      }
+    },
+    {
+      "name": "reading: thermostatPresent without a circuit rejected",
+      "input": {
+        "fPort": 100,
+        "Type": "Reading",
+        "Reading": [
+          "thermostatPresent"
+        ]
+      },
+      "expected": {
+        "fPort": 100,
+        "bytes": "",
+        "errors": [
+          "Register not found in the device registers: please check thermostatPresent in the command"
+        ]
+      }
+    },
+    {
+      "name": "periodic: thermostat present and thermostat communication alarm of both circuits every 15 minutes on fPort 8",
+      "input": {
+        "fPort": 8,
+        "Type": "Periodic",
+        "Periodic": {
+          "UplinkInterval": 15,
+          "Registers": [
+            "channel1.thermostatPresent",
+            "channel1.thermostatCommunicationAlarm",
+            "channel2.thermostatPresent",
+            "channel2.thermostatCommunicationAlarm"
+          ]
+        }
+      },
+      "expected": {
+        "fPort": 8,
+        "bytes": "FF14000F FF1708 3112 E102 3212 E202"
       }
     }
   ]

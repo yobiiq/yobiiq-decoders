@@ -59,12 +59,13 @@
 
 4. Two OpenTherm circuits: channel1 and channel2
 
-The BC has two OpenTherm circuits, OTC1 and OTC2, each with a boiler port and a thermostat port.
+The BC has two OpenTherm circuits, OTC1 and OTC2, each with a boiler port and a thermostat port;
+the OpenTherm Port Pairing (example 12) selects the thermostat port of each circuit.
 The BC-OT1-GBS has OTC1 only: it never sends OTC2 registers or alarms, and it refuses a command
 that writes one.
-Every register below the generic ones exists once per circuit, but the Modbus settings (example 11),
-which are device-wide. Uplinks decode the registers of OTC1 into the object "channel1" and the ones
-of OTC2 into "channel2":
+Every register below the generic ones exists once per circuit, but the Modbus settings (example 11)
+and the OpenTherm Port Pairing (example 12), which are device-wide. Uplinks decode the registers of
+OTC1 into the object "channel1" and the ones of OTC2 into "channel2":
 
 {
     "dataloggerTimestamp": 1767225600,
@@ -77,8 +78,9 @@ of OTC2 into "channel2":
 }
 
 Commands name a circuit register channel1.<name> (OTC1) or channel2.<name> (OTC2), for example
-"channel1.controlStrategy"; the generic registers and the Modbus settings keep their name ("adr",
-"modbusAddress"). One command may mix both circuits, generic registers and Modbus settings.
+"channel1.controlStrategy"; the generic registers and the device-wide settings keep their name
+("adr", "modbusAddress", "openThermPortPairing"). One command may mix both circuits, generic
+registers and device-wide settings.
 
 - On the air, the register address of OTC2 is the one of OTC1 plus 0x0100 (control strategy
   0x1120 on OTC1, 0x1220 on OTC2; Data-ID 25 0x5119 and 0x5219).
@@ -405,6 +407,21 @@ dataId<Data-ID>, with their two data bytes in hexadecimal.
     }
 }
 
+- thermostatPresent (read only, not stored): PRESENT while OpenTherm frames come from the
+  thermostat of the circuit, in both operation modes, whether thermostatEnabled is 0 or 1;
+  NOT_PRESENT after 10 s (firmware default) without a frame, after a restart and while the
+  circuit is disabled. It is not an alarm: its changes send no alarm uplink. Read it (answer on
+  fPort 100), or add it to a periodic uplink:
+
+{
+    "fPort": 100,
+    "Type": "Reading",
+    "Reading": [
+        "channel1.thermostatPresent",
+        "channel2.thermostatPresent"
+    ]
+}
+
 
 11. Modbus settings of the RS485 port (fPort 50)
 
@@ -470,6 +487,41 @@ dataId<Data-ID>, with their two data bytes in hexadecimal.
 }
 
 
+12. OpenTherm Port Pairing: thermostat port of each circuit (fPort 50)
+
+{
+    "fPort": 50,
+    "Type": "Config",
+    "Config": [
+        {
+            "Param": "openThermPortPairing",
+            "Value": "CROSSED"
+        }
+    ]
+}
+
+- Device-wide: one setting for the BC, named without a circuit prefix.
+- openThermPortPairing: 0 = STRAIGHT (factory value), OTC1 on Thermostat Port 1 (THERM1 terminal)
+  and OTC2 on Thermostat Port 2 (THERM terminal). 1 = CROSSED, OTC1 on Thermostat Port 2 and OTC2
+  on Thermostat Port 1.
+- Only the thermostat port moves: OTC1 keeps Boiler Port 1 and OTC2 keeps Boiler Port 2, with
+  their registers, alarms, Data-IDs and periodic uplinks.
+- A new pairing applies at runtime, without a device restart: each enabled circuit restarts as at
+  power up, as after circuitEnabled 0 then 1. Writing the pairing in use changes nothing.
+- The BC-OT1-GBS has one thermostat port and no openThermPortPairing: it refuses a command that
+  writes it (answer 01) and leaves it out of the answer to a read (01 when it is the only register
+  read).
+- Read the pairing (answer on fPort 100):
+
+{
+    "fPort": 100,
+    "Type": "Reading",
+    "Reading": [
+        "openThermPortPairing"
+    ]
+}
+
+
 ******************  List of registers ********************
 (R) readable, (W) writable, (RW) both. Circuit registers exist as channel1.<name> (OTC1) and
 channel2.<name> (OTC2). Other OpenTherm Data-IDs: channel1.dataId<Data-ID>,
@@ -513,6 +565,9 @@ linkCheckTimeframe (RW)
 dataRetransmission (RW)
 lorawanWatchdogAlarm (R)
 
+OpenTherm Port Pairing (device-wide, not on the BC-OT1-GBS):
+openThermPortPairing (RW)
+
 Modbus settings (device-wide):
 modbusMode (RW)
 modbusBaudRate (RW)
@@ -545,6 +600,7 @@ operationMode (RW)
 circuitEnabled (RW)
 thermostatWatchdogTimeout (RW)
 boilerWatchdogTimeout (RW)
+thermostatPresent (R)
 thermostatEnabled (RW)
 boilerCentralHeating (RW)
 boilerDomesticHotWater (RW)
