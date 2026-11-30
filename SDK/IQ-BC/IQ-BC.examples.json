@@ -2624,6 +2624,114 @@
       }
     },
     {
+      "name": "read response: LoRa Antenna Path internal (firmware default)",
+      "fPort": 100,
+      "payload": "3051 00",
+      "payloadHex": "305100",
+      "expected": {
+        "data": {
+          "loraAntennaPath": "INTERNAL"
+        }
+      }
+    },
+    {
+      "name": "read response: LoRa Antenna Path external",
+      "fPort": 100,
+      "payload": "3051 01",
+      "payloadHex": "305101",
+      "expected": {
+        "data": {
+          "loraAntennaPath": "EXTERNAL"
+        }
+      }
+    },
+    {
+      "name": "read response: unknown LoRa Antenna Path value",
+      "fPort": 100,
+      "payload": "3051 02",
+      "payloadHex": "305102",
+      "expected": {
+        "data": {
+          "loraAntennaPath": "UNKNOWN (2)"
+        }
+      }
+    },
+    {
+      "name": "read response: OpenTherm Port Pairing and LoRa Antenna Path",
+      "fPort": 100,
+      "payload": "3050 01 3051 01",
+      "payloadHex": "305001305101",
+      "expected": {
+        "data": {
+          "openThermPortPairing": "CROSSED",
+          "loraAntennaPath": "EXTERNAL"
+        }
+      }
+    },
+    {
+      "name": "periodic: LoRa Antenna Path with the join status and the room temperature of OTC1 (fPort 4)",
+      "fPort": 4,
+      "payload": "FF01 6955B900 3051 00 FF96 01 5118 AA 1400",
+      "payloadHex": "FF016955B900305100FF96015118AA1400",
+      "expected": {
+        "data": {
+          "dataloggerTimestamp": 1767225600,
+          "loraAntennaPath": "INTERNAL",
+          "joinStatus": "ONLINE",
+          "channel1": {
+            "roomTemperature": {
+              "status": "REFRESHED",
+              "value": 20
+            }
+          }
+        }
+      }
+    },
+    {
+      "name": "truncated LoRa Antenna Path is an error",
+      "fPort": 100,
+      "payload": "3050 00 3051",
+      "payloadHex": "3050003051",
+      "expected": {
+        "data": {
+          "openThermPortPairing": "STRAIGHT",
+          "error": "Payload too short for register 0x3051 at index 3"
+        },
+        "errors": [
+          "Payload too short for register 0x3051 at index 3"
+        ]
+      }
+    },
+    {
+      "name": "LoRa Antenna Path is device-wide, circuit address 0x3151 is unknown",
+      "fPort": 100,
+      "payload": "3151 01",
+      "payloadHex": "315101",
+      "expected": {
+        "data": {
+          "error": "Unknown register 0x3151 at index 0"
+        },
+        "errors": [
+          "Unknown register 0x3151 at index 0"
+        ]
+      }
+    },
+    {
+      "name": "register after the LoRa Antenna Path is unknown (0x3052)",
+      "fPort": 100,
+      "payload": "3051 01 3052 00",
+      "payloadHex": "305101305200",
+      "expected": {
+        "data": {
+          "loraAntennaPath": "EXTERNAL",
+          "error": "Unknown register 0x3052 at index 3"
+        },
+        "errors": [
+          "Unknown register 0x3052 at index 3"
+        ]
+      }
+    },
+    {
       "name": "OpenTherm Port Pairing is device-wide: circuit address 0x3150 is unknown",
       "fPort": 100,
       "payload": "3150 00",
@@ -7037,6 +7145,252 @@
       "expected": {
         "fPort": 7,
         "bytes": "FF14003C FF1702 3050"
+      }
+    },
+    {
+      "name": "config: LoRa Antenna Path external by label",
+      "input": {
+        "fPort": 50,
+        "Type": "Config",
+        "Config": [
+          {
+            "Param": "loraAntennaPath",
+            "Value": "EXTERNAL"
+          }
+        ]
+      },
+      "expected": {
+        "fPort": 50,
+        "bytes": "305101"
+      }
+    },
+    {
+      "name": "config: LoRa Antenna Path internal by label",
+      "input": {
+        "fPort": 50,
+        "Type": "Config",
+        "Config": [
+          {
+            "Param": "loraAntennaPath",
+            "Value": "INTERNAL"
+          }
+        ]
+      },
+      "expected": {
+        "fPort": 50,
+        "bytes": "305100"
+      }
+    },
+    {
+      "name": "config: LoRa Antenna Path by value, external then internal",
+      "input": {
+        "fPort": 50,
+        "Type": "Config",
+        "Config": [
+          {
+            "Param": "loraAntennaPath",
+            "Value": 1
+          },
+          {
+            "Param": "loraAntennaPath",
+            "Value": 0
+          }
+        ]
+      },
+      "expected": {
+        "fPort": 50,
+        "bytes": "305101 305100"
+      }
+    },
+    {
+      "name": "config: LoRa Antenna Path 2 rejected",
+      "input": {
+        "fPort": 50,
+        "Type": "Config",
+        "Config": [
+          {
+            "Param": "loraAntennaPath",
+            "Value": 2
+          }
+        ]
+      },
+      "expected": {
+        "fPort": 50,
+        "bytes": "",
+        "errors": [
+          "Invalid data in the command: please check loraAntennaPath in the command"
+        ]
+      }
+    },
+    {
+      "name": "config: LoRa Antenna Path 255 rejected",
+      "input": {
+        "fPort": 50,
+        "Type": "Config",
+        "Config": [
+          {
+            "Param": "loraAntennaPath",
+            "Value": 255
+          }
+        ]
+      },
+      "expected": {
+        "fPort": 50,
+        "bytes": "",
+        "errors": [
+          "Invalid data in the command: please check loraAntennaPath in the command"
+        ]
+      }
+    },
+    {
+      "name": "config: LoRa Antenna Path -1 rejected",
+      "input": {
+        "fPort": 50,
+        "Type": "Config",
+        "Config": [
+          {
+            "Param": "loraAntennaPath",
+            "Value": -1
+          }
+        ]
+      },
+      "expected": {
+        "fPort": 50,
+        "bytes": "",
+        "errors": [
+          "Invalid data in the command: please check loraAntennaPath in the command"
+        ]
+      }
+    },
+    {
+      "name": "config: LoRa Antenna Path label SMA rejected",
+      "input": {
+        "fPort": 50,
+        "Type": "Config",
+        "Config": [
+          {
+            "Param": "loraAntennaPath",
+            "Value": "SMA"
+          }
+        ]
+      },
+      "expected": {
+        "fPort": 50,
+        "bytes": "",
+        "errors": [
+          "Invalid data in the command: please check loraAntennaPath in the command"
+        ]
+      }
+    },
+    {
+      "name": "config: LoRa Antenna Path lower case label rejected",
+      "input": {
+        "fPort": 50,
+        "Type": "Config",
+        "Config": [
+          {
+            "Param": "loraAntennaPath",
+            "Value": "external"
+          }
+        ]
+      },
+      "expected": {
+        "fPort": 50,
+        "bytes": "",
+        "errors": [
+          "Invalid data in the command: please check loraAntennaPath in the command"
+        ]
+      }
+    },
+    {
+      "name": "config: LoRa Antenna Path is device-wide, channel1.loraAntennaPath rejected",
+      "input": {
+        "fPort": 50,
+        "Type": "Config",
+        "Config": [
+          {
+            "Param": "channel1.loraAntennaPath",
+            "Value": 1
+          }
+        ]
+      },
+      "expected": {
+        "fPort": 50,
+        "bytes": "",
+        "errors": [
+          "Register not found in the device registers: please check channel1.loraAntennaPath in the command"
+        ]
+      }
+    },
+    {
+      "name": "config: LoRa Antenna Path external with the OpenTherm Port Pairing and ADR in one command",
+      "input": {
+        "fPort": 50,
+        "Type": "Config",
+        "Config": [
+          {
+            "Param": "openThermPortPairing",
+            "Value": "CROSSED"
+          },
+          {
+            "Param": "loraAntennaPath",
+            "Value": "EXTERNAL"
+          },
+          {
+            "Param": "adr",
+            "Value": "ENABLED"
+          }
+        ]
+      },
+      "expected": {
+        "fPort": 50,
+        "bytes": "305001 305101 FFA001"
+      }
+    },
+    {
+      "name": "reading: LoRa Antenna Path",
+      "input": {
+        "fPort": 100,
+        "Type": "Reading",
+        "Reading": [
+          "loraAntennaPath"
+        ]
+      },
+      "expected": {
+        "fPort": 100,
+        "bytes": "FFCC 3051"
+      }
+    },
+    {
+      "name": "reading: OpenTherm Port Pairing and LoRa Antenna Path",
+      "input": {
+        "fPort": 100,
+        "Type": "Reading",
+        "Reading": [
+          "openThermPortPairing",
+          "loraAntennaPath"
+        ]
+      },
+      "expected": {
+        "fPort": 100,
+        "bytes": "FFCC 3050 3051"
+      }
+    },
+    {
+      "name": "periodic: LoRa Antenna Path every 1440 minutes on fPort 8",
+      "input": {
+        "fPort": 8,
+        "Type": "Periodic",
+        "Periodic": {
+          "UplinkInterval": 1440,
+          "Registers": [
+            "loraAntennaPath"
+          ]
+        }
+      },
+      "expected": {
+        "fPort": 8,
+        "bytes": "FF1405A0 FF1702 3051"
       }
     },
     {

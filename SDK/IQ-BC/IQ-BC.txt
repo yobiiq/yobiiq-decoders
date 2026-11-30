@@ -63,9 +63,10 @@ The BC has two OpenTherm circuits, OTC1 and OTC2, each with a boiler port and a 
 the OpenTherm Port Pairing (example 12) selects the thermostat port of each circuit.
 The BC-OT1-GBS has OTC1 only: it never sends OTC2 registers or alarms, and it refuses a command
 that writes one.
-Every register below the generic ones exists once per circuit, but the Modbus settings (example 11)
-and the OpenTherm Port Pairing (example 12), which are device-wide. Uplinks decode the registers of
-OTC1 into the object "channel1" and the ones of OTC2 into "channel2":
+Every register below the generic ones exists once per circuit, but the Modbus settings (example 11),
+the OpenTherm Port Pairing (example 12) and the LoRa Antenna Path (example 14), which are
+device-wide. Uplinks decode the registers of OTC1 into the object "channel1" and the ones of OTC2
+into "channel2":
 
 {
     "dataloggerTimestamp": 1767225600,
@@ -79,8 +80,8 @@ OTC1 into the object "channel1" and the ones of OTC2 into "channel2":
 
 Commands name a circuit register channel1.<name> (OTC1) or channel2.<name> (OTC2), for example
 "channel1.controlStrategy"; the generic registers and the device-wide settings keep their name
-("adr", "modbusAddress", "openThermPortPairing"). One command may mix both circuits, generic
-registers and device-wide settings.
+("adr", "modbusAddress", "openThermPortPairing", "loraAntennaPath"). One command may mix both
+circuits, generic registers and device-wide settings.
 
 - On the air, the register address of OTC2 is the one of OTC1 plus 0x0100 (control strategy
   0x1120 on OTC1, 0x1220 on OTC2; Data-ID 25 0x5119 and 0x5219).
@@ -555,6 +556,38 @@ dataId<Data-ID>, with their two data bytes in hexadecimal.
 }
 
 
+14. LoRa Antenna Path: antenna of the LoRa radio (fPort 50)
+
+{
+    "fPort": 50,
+    "Type": "Config",
+    "Config": [
+        {
+            "Param": "loraAntennaPath",
+            "Value": "EXTERNAL"
+        }
+    ]
+}
+
+- Device-wide: one setting for the BC, named without a circuit prefix.
+- loraAntennaPath: 0 = INTERNAL (firmware default), the internal antenna. 1 = EXTERNAL, an
+  external antenna on the SMA connector. Any other value is refused (the codec rejects the
+  command).
+- The value is stored and the new antenna is used at once, without a device restart. Writing the
+  antenna in use changes nothing.
+- EXTERNAL without an antenna on the SMA connector cuts the LoRaWAN link: write INTERNAL back over
+  BLE or Modbus.
+- Read the antenna path (answer on fPort 100):
+
+{
+    "fPort": 100,
+    "Type": "Reading",
+    "Reading": [
+        "loraAntennaPath"
+    ]
+}
+
+
 ******************  List of registers ********************
 (R) readable, (W) writable, (RW) both. Circuit registers exist as channel1.<name> (OTC1) and
 channel2.<name> (OTC2). Other OpenTherm Data-IDs: channel1.dataId<Data-ID>,
@@ -600,6 +633,9 @@ lorawanWatchdogAlarm (R)
 
 OpenTherm Port Pairing (device-wide, not on the BC-OT1-GBS):
 openThermPortPairing (RW)
+
+LoRa Antenna Path (device-wide):
+loraAntennaPath (RW)
 
 Modbus settings (device-wide):
 modbusMode (RW)

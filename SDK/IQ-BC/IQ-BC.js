@@ -252,6 +252,12 @@ var REGISTERS = {
        Two-circuit devices only: the BC-OT1-GBS has no such register */
     "0x3050": {NAME: "openThermPortPairing", TYPE: "ENUM", RW: "RW", VALUES: {0: "STRAIGHT", 1: "CROSSED"}},
 
+    /* LoRa Antenna Path, device-wide (not per circuit): the antenna of the LoRa radio. INTERNAL (firmware
+       default): the internal antenna. EXTERNAL: an external antenna on the SMA connector. Stored, and taken at
+       once, without a device restart. EXTERNAL without an antenna on the SMA connector cuts the LoRaWAN link:
+       write INTERNAL back over BLE or Modbus. Devices with the antenna switch only */
+    "0x3051": {NAME: "loraAntennaPath", TYPE: "ENUM", RW: "RW", VALUES: {0: "INTERNAL", 1: "EXTERNAL"}},
+
     /* Modbus RTU settings of the RS485 port, device-wide (not per circuit). A new value applies after the
        answer of the Modbus request in progress. Factory: Modbus server, 19200 baud, 8 data bits, no parity,
        1 stop bit, address 100 */
