@@ -333,6 +333,14 @@ var CIRCUIT_REGISTERS = {
        the circuit, in both operation modes; NOT_PRESENT after 10 s (firmware default) without one, after a restart
        and while the circuit is disabled. Not the thermostat communication alarm */
     "0x3012": {NAME: "thermostatPresent", TYPE: "ENUM", RW: "R", VALUES: {0: "NOT_PRESENT", 1: "PRESENT"}},
+    /* Boiler Reset, not stored: write 1 (or PENDING) to send the OpenTherm boiler lockout reset (Data-ID 4) once
+       to the boiler of the circuit, in both operation modes; any other value is refused. The device refuses the
+       write while the circuit is disabled and within 60 s (firmware default) of the last reset sent. A read gives
+       the result of the last reset: NONE after a start, a circuit restart and while the circuit is disabled,
+       PENDING until the boiler answers, COMPLETED (acknowledged), REFUSED (refused or data invalid),
+       NOT_SUPPORTED (unknown Data-ID), NO_ANSWER. A new result sends no uplink */
+    "0x3040": {NAME: "boilerReset", TYPE: "ENUM", RW: "RW", VALUES: {0: "NONE", 1: "PENDING", 2: "COMPLETED",
+        3: "REFUSED", 4: "NOT_SUPPORTED", 5: "NO_ANSWER"}, MIN: 1, MAX: 1},
 
     /* Controller mode: thermostat, and the boiler functions requested from the boiler */
     "0x4000": {NAME: "thermostatEnabled", TYPE: "ENUM", RW: "RW", VALUES: FUNCTION_VALUES},

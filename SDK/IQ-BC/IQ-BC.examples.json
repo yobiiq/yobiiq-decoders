@@ -2764,6 +2764,147 @@
           "Unknown register 0x3113 at index 3"
         ]
       }
+    },
+    {
+      "name": "read response: boiler reset completed on OTC1, none on OTC2",
+      "fPort": 100,
+      "payload": "3140 02 3240 00",
+      "payloadHex": "314002324000",
+      "expected": {
+        "data": {
+          "channel1": {
+            "boilerReset": "COMPLETED"
+          },
+          "channel2": {
+            "boilerReset": "NONE"
+          }
+        }
+      }
+    },
+    {
+      "name": "read response: boiler reset pending on OTC1, refused on OTC2",
+      "fPort": 100,
+      "payload": "3140 01 3240 03",
+      "payloadHex": "314001324003",
+      "expected": {
+        "data": {
+          "channel1": {
+            "boilerReset": "PENDING"
+          },
+          "channel2": {
+            "boilerReset": "REFUSED"
+          }
+        }
+      }
+    },
+    {
+      "name": "read response: boiler reset not supported on OTC1, no answer on OTC2",
+      "fPort": 100,
+      "payload": "3140 04 3240 05",
+      "payloadHex": "314004324005",
+      "expected": {
+        "data": {
+          "channel1": {
+            "boilerReset": "NOT_SUPPORTED"
+          },
+          "channel2": {
+            "boilerReset": "NO_ANSWER"
+          }
+        }
+      }
+    },
+    {
+      "name": "read response: unknown boiler reset value",
+      "fPort": 100,
+      "payload": "3140 06",
+      "payloadHex": "314006",
+      "expected": {
+        "data": {
+          "channel1": {
+            "boilerReset": "UNKNOWN (6)"
+          }
+        }
+      }
+    },
+    {
+      "name": "read response: boiler reset with the OpenTherm settings and the boiler fault alarm (OTC1)",
+      "fPort": 100,
+      "payload": "3100 00 3101 01 3112 01 3140 02 E103 00",
+      "payloadHex": "310000310101311201314002E10300",
+      "expected": {
+        "data": {
+          "channel1": {
+            "operationMode": "PASSTHROUGH",
+            "circuitEnabled": "ENABLED",
+            "thermostatPresent": "PRESENT",
+            "boilerReset": "COMPLETED",
+            "boilerFaultAlarm": "NORMAL"
+          }
+        }
+      }
+    },
+    {
+      "name": "periodic: boiler reset and boiler fault alarm of OTC1 (fPort 1)",
+      "fPort": 1,
+      "payload": "FF01 6955B900 3140 03 E103 01",
+      "payloadHex": "FF016955B900314003E10301",
+      "expected": {
+        "data": {
+          "dataloggerTimestamp": 1767225600,
+          "channel1": {
+            "boilerReset": "REFUSED",
+            "boilerFaultAlarm": "ALARM"
+          }
+        }
+      }
+    },
+    {
+      "name": "truncated boiler reset is an error",
+      "fPort": 100,
+      "payload": "3101 01 3140",
+      "payloadHex": "3101013140",
+      "expected": {
+        "data": {
+          "channel1": {
+            "circuitEnabled": "ENABLED"
+          },
+          "error": "Payload too short for register 0x3140 at index 3"
+        },
+        "errors": [
+          "Payload too short for register 0x3140 at index 3"
+        ]
+      }
+    },
+    {
+      "name": "boiler reset is per circuit: circuit digit 0 address 0x3040 is unknown",
+      "fPort": 100,
+      "payload": "3040 01",
+      "payloadHex": "304001",
+      "expected": {
+        "data": {
+          "error": "Unknown register 0x3040 at index 0"
+        },
+        "errors": [
+          "Unknown register 0x3040 at index 0"
+        ]
+      }
+    },
+    {
+      "name": "register after boiler reset is unknown (0x3241)",
+      "fPort": 100,
+      "payload": "3240 02 3241 01",
+      "payloadHex": "324002324101",
+      "expected": {
+        "data": {
+          "channel2": {
+            "boilerReset": "COMPLETED"
+          },
+          "error": "Unknown register 0x3241 at index 3"
+        },
+        "errors": [
+          "Unknown register 0x3241 at index 3"
+        ]
+      }
     }
   ],
   "downlinks": [
@@ -7008,6 +7149,232 @@
       "expected": {
         "fPort": 8,
         "bytes": "FF14000F FF1708 3112 E102 3212 E202"
+      }
+    },
+    {
+      "name": "config: boiler reset of OTC1",
+      "input": {
+        "fPort": 50,
+        "Type": "Config",
+        "Config": [
+          {
+            "Param": "channel1.boilerReset",
+            "Value": 1
+          }
+        ]
+      },
+      "expected": {
+        "fPort": 50,
+        "bytes": "314001"
+      }
+    },
+    {
+      "name": "config: boiler reset of OTC2 by the label of 1 (PENDING)",
+      "input": {
+        "fPort": 50,
+        "Type": "Config",
+        "Config": [
+          {
+            "Param": "channel2.boilerReset",
+            "Value": "PENDING"
+          }
+        ]
+      },
+      "expected": {
+        "fPort": 50,
+        "bytes": "324001"
+      }
+    },
+    {
+      "name": "config: boiler reset of both circuits",
+      "input": {
+        "fPort": 50,
+        "Type": "Config",
+        "Config": [
+          {
+            "Param": "channel1.boilerReset",
+            "Value": 1
+          },
+          {
+            "Param": "channel2.boilerReset",
+            "Value": 1
+          }
+        ]
+      },
+      "expected": {
+        "fPort": 50,
+        "bytes": "314001 324001"
+      }
+    },
+    {
+      "name": "config: enable OTC2 and reset its boiler in one command",
+      "input": {
+        "fPort": 50,
+        "Type": "Config",
+        "Config": [
+          {
+            "Param": "channel2.circuitEnabled",
+            "Value": 1
+          },
+          {
+            "Param": "channel2.boilerReset",
+            "Value": 1
+          }
+        ]
+      },
+      "expected": {
+        "fPort": 50,
+        "bytes": "320101 324001"
+      }
+    },
+    {
+      "name": "config: boiler reset value 0 rejected",
+      "input": {
+        "fPort": 50,
+        "Type": "Config",
+        "Config": [
+          {
+            "Param": "channel1.boilerReset",
+            "Value": 0
+          }
+        ]
+      },
+      "expected": {
+        "fPort": 50,
+        "bytes": "",
+        "errors": [
+          "Invalid data in the command: please check channel1.boilerReset in the command"
+        ]
+      }
+    },
+    {
+      "name": "config: boiler reset value 2 rejected",
+      "input": {
+        "fPort": 50,
+        "Type": "Config",
+        "Config": [
+          {
+            "Param": "channel1.boilerReset",
+            "Value": 2
+          }
+        ]
+      },
+      "expected": {
+        "fPort": 50,
+        "bytes": "",
+        "errors": [
+          "Invalid data in the command: please check channel1.boilerReset in the command"
+        ]
+      }
+    },
+    {
+      "name": "config: boiler reset result label COMPLETED rejected",
+      "input": {
+        "fPort": 50,
+        "Type": "Config",
+        "Config": [
+          {
+            "Param": "channel2.boilerReset",
+            "Value": "COMPLETED"
+          }
+        ]
+      },
+      "expected": {
+        "fPort": 50,
+        "bytes": "",
+        "errors": [
+          "Invalid data in the command: please check channel2.boilerReset in the command"
+        ]
+      }
+    },
+    {
+      "name": "config: boiler reset value NONE rejected",
+      "input": {
+        "fPort": 50,
+        "Type": "Config",
+        "Config": [
+          {
+            "Param": "channel2.boilerReset",
+            "Value": "NONE"
+          }
+        ]
+      },
+      "expected": {
+        "fPort": 50,
+        "bytes": "",
+        "errors": [
+          "Invalid data in the command: please check channel2.boilerReset in the command"
+        ]
+      }
+    },
+    {
+      "name": "config: unknown name boilerReset rejected (per circuit)",
+      "input": {
+        "fPort": 50,
+        "Type": "Config",
+        "Config": [
+          {
+            "Param": "boilerReset",
+            "Value": 1
+          }
+        ]
+      },
+      "expected": {
+        "fPort": 50,
+        "bytes": "",
+        "errors": [
+          "Register not found in the device registers: please check boilerReset in the command"
+        ]
+      }
+    },
+    {
+      "name": "reading: boiler reset result of both circuits",
+      "input": {
+        "fPort": 100,
+        "Type": "Reading",
+        "Reading": [
+          "channel1.boilerReset",
+          "channel2.boilerReset"
+        ]
+      },
+      "expected": {
+        "fPort": 100,
+        "bytes": "FFCC 3140 3240"
+      }
+    },
+    {
+      "name": "reading: boilerReset without a circuit rejected",
+      "input": {
+        "fPort": 100,
+        "Type": "Reading",
+        "Reading": [
+          "boilerReset"
+        ]
+      },
+      "expected": {
+        "fPort": 100,
+        "bytes": "",
+        "errors": [
+          "Register not found in the device registers: please check boilerReset in the command"
+        ]
+      }
+    },
+    {
+      "name": "periodic: boiler reset and boiler fault alarm of OTC1 every 15 minutes on fPort 1",
+      "input": {
+        "fPort": 1,
+        "Type": "Periodic",
+        "Periodic": {
+          "UplinkInterval": 15,
+          "Registers": [
+            "channel1.boilerReset",
+            "channel1.boilerFaultAlarm"
+          ]
+        }
+      },
+      "expected": {
+        "fPort": 1,
+        "bytes": "FF14000F FF1704 3140 E103"
       }
     }
   ]

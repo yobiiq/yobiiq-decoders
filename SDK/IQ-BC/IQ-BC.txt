@@ -522,6 +522,39 @@ dataId<Data-ID>, with their two data bytes in hexadecimal.
 }
 
 
+13. Boiler reset: OpenTherm boiler lockout reset (fPort 50)
+
+{
+    "fPort": 50,
+    "Type": "Config",
+    "Config": [
+        {
+            "Param": "channel1.boilerReset",
+            "Value": 1
+        }
+    ]
+}
+
+- boilerReset (not stored): write 1 (or its label PENDING) to send the OpenTherm boiler lockout
+  reset (Data-ID 4) once to the boiler of the circuit, in passthrough mode and in controller mode.
+  Any other value is refused (the codec rejects the command).
+- The BC refuses the write (answer 01) while the circuit is disabled, and within 60 s (firmware
+  default) of the last reset sent. A write while a reset is pending changes nothing.
+- A read gives the result of the last reset: NONE (no reset since the start of the circuit, after
+  a circuit restart and while the circuit is disabled), PENDING (not answered yet), COMPLETED (the
+  boiler acknowledged it), REFUSED (the boiler refused it), NOT_SUPPORTED (the boiler has no
+  remote command), NO_ANSWER (no valid answer from the boiler). A new result sends no uplink:
+  read it (answer on fPort 100), or add it to a periodic uplink:
+
+{
+    "fPort": 100,
+    "Type": "Reading",
+    "Reading": [
+        "channel1.boilerReset"
+    ]
+}
+
+
 ******************  List of registers ********************
 (R) readable, (W) writable, (RW) both. Circuit registers exist as channel1.<name> (OTC1) and
 channel2.<name> (OTC2). Other OpenTherm Data-IDs: channel1.dataId<Data-ID>,
@@ -601,6 +634,7 @@ circuitEnabled (RW)
 thermostatWatchdogTimeout (RW)
 boilerWatchdogTimeout (RW)
 thermostatPresent (R)
+boilerReset (RW)
 thermostatEnabled (RW)
 boilerCentralHeating (RW)
 boilerDomesticHotWater (RW)

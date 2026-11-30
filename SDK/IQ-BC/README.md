@@ -45,7 +45,7 @@ A one byte answer (`00` or `01`) on the fPort of a downlink reports that the com
 fPort | `Type` | Content
 ---|---|---
 1-10 | `Periodic` | Periodic uplink configuration of the fPort: interval, confirmation, status, registers
-50 | `Config` | Register writes (circuit settings, control strategy inputs, heating curve, OpenTherm Port Pairing, Modbus settings, LoRaWAN settings and commands)
+50 | `Config` | Register writes (circuit settings, boiler reset, control strategy inputs, heating curve, OpenTherm Port Pairing, Modbus settings, LoRaWAN settings and commands)
 100 | `Reading` | Register reads, answered on fPort 100
 
 [IQ-BC.txt](IQ-BC.txt) lists ready to use commands: the JSON object to pass to the encoder, with notes on the parameters.
