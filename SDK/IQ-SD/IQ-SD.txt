@@ -1,0 +1,220 @@
+1. Start a remote test of the smoke detector (fPort 50)
+
+{
+    "fPort": 50,
+    "Type": "Config",
+    "Config": [
+        {
+            "Param": "remoteTest",
+            "Value": 1
+        }
+    ]
+}
+
+- Value 1 only: any other value fails the whole command and nothing is sent to the detector.
+- The command goes to the detector once the downlink is accepted. The result shows in the events:
+  smokeDetectorTestStarted is TRUE while the test runs.
+
+
+2. Silence the smoke detector (fPort 50)
+
+{
+    "fPort": 50,
+    "Type": "Config",
+    "Config": [
+        {
+            "Param": "remoteSilence",
+            "Value": 1
+        }
+    ]
+}
+
+- Value 1 only. The result shows in the events: hushActivated is TRUE while the detector is silenced.
+- remoteTest and remoteSilence can be sent in one command, in any order: the test is sent first.
+- When another parameter of the same command is rejected, neither command is sent to the detector.
+
+
+3. Restart the LoRaWAN interface (fPort 50)
+
+{
+    "fPort": 50,
+    "Type": "Config",
+    "Config": [
+        {
+            "Param": "restartLoRaWAN",
+            "Value": 1
+        }
+    ]
+}
+
+
+4. Configure ADR and SF (2 parameters, fPort 50)
+
+{
+    "fPort": 50,
+    "Type": "Config",
+    "Config": [
+        {
+            "Param": "adr",
+            "Value": 0
+        },
+        {
+            "Param": "sf",
+            "Value": "SF9BW125"
+        }
+    ]
+}
+
+- Enum values are given as a number (3) or as the label shown in uplinks ("SF9BW125").
+- At most 10 parameters, and at most 64 bytes once encoded (a 15 character string takes 18).
+- Strings are ASCII, at most 15 characters.
+- The device runs on battery: keep deviceClass on CLASS_A.
+
+
+5. Read the smoke detector registers (fPort 100)
+
+{
+    "fPort": 100,
+    "Type": "Reading",
+    "Reading": [
+        "serialCommunicationAlarm",
+        "detectorModel",
+        "detectorFirmwareVersion",
+        "detectorSerialNumber",
+        "batteryStatus",
+        "detectorBatteryVoltage",
+        "mainsPowerStatus",
+        "events"
+    ]
+}
+
+- At most 10 registers per Reading. Registers marked (W) below cannot be read.
+- The answer comes as an uplink on fPort 100. The values are the smoke detector data as last
+  received from the detector; a register the detector has not sent yet is left out of the answer.
+- detectorBatteryVoltage is in V; detectorFirmwareVersion reads as v<major>.<minor>.<patch>, for example
+  v2.1.6; mainsPowerStatus is PRESENT or NOT_PRESENT, as reported by the detector.
+
+
+6. Read the battery and the temperature and humidity (fPort 100)
+
+{
+    "fPort": 100,
+    "Type": "Reading",
+    "Reading": [
+        "batteryVoltage",
+        "batteryPercentage",
+        "ambientTemperature",
+        "ambientHumidity"
+    ]
+}
+
+- batteryVoltage (V, 0.1 V steps) and batteryPercentage are computed from the detector battery voltage.
+- ambientTemperature (degrees Celsius) and ambientHumidity (%) are sent by every product whose smoke
+  detector reports them, and left out of the answer otherwise.
+
+
+7. Configure the daily uplink of the events and the battery on fPort 1
+
+{
+    "fPort": 1,
+    "Type": "Periodic",
+    "Periodic": {
+        "UplinkInterval": 1440,
+        "Mode": 0,
+        "Status": 1,
+        "Registers": [
+            "events",
+            "batteryStatus",
+            "batteryVoltage",
+            "batteryPercentage",
+            "ambientTemperature",
+            "ambientHumidity"
+        ]
+    }
+}
+
+- This is the factory configuration of fPort 1, the same on every product. ambientTemperature and
+  ambientHumidity are left out of the uplink when the smoke detector does not report them.
+- fPort 1 to 10, one configuration per fPort. Any subset of the four fields may be sent.
+- UplinkInterval: minutes, 1 to 65535. Short intervals shorten the battery life.
+- Mode: 0 = unconfirmed uplink, 1 = confirmed uplink
+- Status: 0 = fPort disabled, 1 = fPort enabled
+- Registers: at most 10 readable registers
+
+
+8. Alarms (fPort 11, no command)
+
+- An alarm uplink starts with dataloggerTimestamp (0 when the device has no network time yet), then
+  the values that changed: events (when one of the events E-01 to E-18 changes, for example
+  smokeDetected TRUE), batteryStatus (NOT_OK at the end of life of the battery) and
+  serialCommunicationAlarm (ALARM when the smoke detector sent nothing in three rounds of requests in
+  a row, NORMAL again at its next message).
+- events holds one key per detector event, TRUE while the event is true: baseDisconnected (E-01),
+  baseConnected (E-02), hushButtonPushed (E-03), hushButtonReleased (E-04), smokeDetectorTestStarted
+  (E-05), smokeDetectorTestFinished (E-06), hushActivated (E-07), hushDeactivated (E-08), smokeDetected
+  (E-09), smokeNoLongerDetected (E-10), buzzerActive (E-11), buzzerInactive (E-12), mainsPowerPresent
+  (E-13), mainsPowerNotPresent (E-14), deviceAlarm (E-15), deviceNoAlarm (E-16), communicationAlarm
+  (E-17, the smoke detector reports a fault of its link to the LoRaWAN module) and communicationNoAlarm
+  (E-18).
+- Once a day the device checks the link to the smoke detector. When the detector does not answer, the
+  device sends serialCommunicationAlarm ALARM, then restarts.
+- After each start of the device, its first alarm uplink always carries batteryStatus, OK or NOT_OK,
+  and events when an event bit is set.
+- serialCommunicationAlarm stays NORMAL when the smoke detector answers some requests only: a value
+  it never sends is left out of the register reads.
+
+
+******************  List of registers ********************
+(R) readable, (W) writable, (RW) both.
+
+buildingName (RW)
+buildingRoom (RW)
+deviceName (RW)
+deviceStatus (R)
+manufacturer (R)
+originalEquipmentManufacturer (R)
+deviceModel (R)
+deviceSerialNumber (R)
+firmwareVersion (R)
+hardwareVersion (R)
+externalPowerStatus (R)
+batteryVoltage (R)
+batteryPercentage (R)
+rebootDevice (W)
+sdkVersion (R)
+hardwareWatchdogStatus (R)
+lastResetCause (R)
+loraRadioStatus (R)
+socPart (R)
+internalCircuitTemperatureAlarm (R)
+internalCircuitTemperatureNumberOfAlarms (R)
+internalCircuitTemperature (R, no sensor: never sent)
+internalCircuitHumidity (R, no sensor: never sent)
+ambientTemperature (R, when the smoke detector reports it)
+ambientHumidity (R, when the smoke detector reports it)
+restartLoRaWAN (W)
+joinStatus (R)
+radioModule (R)
+lorawanRegion (R)
+lorawanVersion (R)
+applicationPort (R)
+joinType (R)
+deviceClass (RW)
+adr (RW)
+sf (RW)
+adrProfile (RW)
+radioMode (RW)
+numberOfJoinAttempts (RW)
+linkCheckTimeframe (RW)
+dataRetransmission (RW)
+lorawanWatchdogAlarm (R)
+serialCommunicationAlarm (R)
+detectorModel (R)
+detectorFirmwareVersion (R)
+detectorSerialNumber (R)
+batteryStatus (R)
+detectorBatteryVoltage (R)
+mainsPowerStatus (R)
+events (R)
+remoteTest (W)
+remoteSilence (W)
