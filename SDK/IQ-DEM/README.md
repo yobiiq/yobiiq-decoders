@@ -6,14 +6,14 @@ Codec for the DEM electricity meters with LoRaWAN, models DEM1, DEM2 and DEM4 (p
 
 File | Content
 ---|---
-[IQ-DEM.js](IQ-DEM.js) | Codec, version 1.2.0
+[IQ-DEM.js](IQ-DEM.js) | Codec, version 1.3.0
 [IQ-DEM.txt](IQ-DEM.txt) | Downlink examples
 [IQ-DEM.examples.json](IQ-DEM.examples.json) | Payload examples: uplinks with their decoded output, downlinks with their bytes
 `firmware/` | Signed firmware images for over-the-air updates
 
 ## Codec
 
-- Version **1.2.0**, written for the DEM firmware **v1.2.0**. The codec version follows the firmware version.
+- Version **1.3.0**, written for the DEM firmware **v1.3.0**. The codec version follows the firmware version.
 - Entry points: `decodeUplink` and `encodeDownlink` (LoRa Alliance TS013-1.0.0) for The Things Stack, ChirpStack v4, LORIOT, ThingPark; `Decode` and `Encode` for ChirpStack v3.
 - Written in ES3 syntax without ES5+ library calls, so it runs on every network server engine, including the ChirpStack v3 one.
 - Every decoded uplink also carries the codec information: `codecVersion`, `genericModel`, `manufacturer` (and `productCode` where the product has one).
@@ -74,4 +74,5 @@ firmware/
 
 Firmware | Codec | DEM1 | DEM2 | DEM4 | Changes
 ---|---|---|---|---|---
+v1.3.0 | 1.3.0 | [IQ-DEM1_v1.3.0.bin](firmware/v1.3.0/IQ-DEM1_v1.3.0.bin) | [IQ-DEM2_v1.3.0.bin](firmware/v1.3.0/IQ-DEM2_v1.3.0.bin) | [IQ-DEM4_v1.3.0.bin](firmware/v1.3.0/IQ-DEM4_v1.3.0.bin) | [CHANGELOG.md](firmware/v1.3.0/CHANGELOG.md)
 v1.2.0 | 1.2.0 | [IQ-DEM1_v1.2.0.bin](firmware/v1.2.0/IQ-DEM1_v1.2.0.bin) | [IQ-DEM2_v1.2.0.bin](firmware/v1.2.0/IQ-DEM2_v1.2.0.bin) | [IQ-DEM4_v1.2.0.bin](firmware/v1.2.0/IQ-DEM4_v1.2.0.bin) | [CHANGELOG.md](firmware/v1.2.0/CHANGELOG.md)

@@ -6,13 +6,13 @@ Codec for the registers that every current generation YOBIIQ device shares (rang
 
 File | Content
 ---|---
-[IQ-GENERIC.js](IQ-GENERIC.js) | Codec, version 1.0.0
+[IQ-GENERIC.js](IQ-GENERIC.js) | Codec, version 1.0.6
 [IQ-GENERIC.txt](IQ-GENERIC.txt) | Downlink examples
 [IQ-GENERIC.examples.json](IQ-GENERIC.examples.json) | Payload examples: uplinks with their decoded output, downlinks with their bytes
 
 ## Codec
 
-- Version **1.0.0**, written for the YOBIIQ SDK firmware **v1.0.0**. The codec version follows the firmware version.
+- Version **1.0.6**, written for the YOBIIQ SDK firmware **v1.0.6**. The codec version follows the firmware version.
 - Entry points: `decodeUplink` and `encodeDownlink` (LoRa Alliance TS013-1.0.0) for The Things Stack, ChirpStack v4, LORIOT, ThingPark; `Decode` and `Encode` for ChirpStack v3.
 - Written in ES3 syntax without ES5+ library calls, so it runs on every network server engine, including the ChirpStack v3 one.
 - Every decoded uplink also carries the codec information: `codecVersion`, `genericModel`, `manufacturer` (and `productCode` where the product has one).

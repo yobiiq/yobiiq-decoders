@@ -6,14 +6,14 @@ Codec for the PEM431 smart 3-phase electricity meter with LoRaWAN (product code 
 
 File | Content
 ---|---
-[IQ-PEM.js](IQ-PEM.js) | Codec, version 1.1.0
+[IQ-PEM.js](IQ-PEM.js) | Codec, version 1.1.1
 [IQ-PEM.txt](IQ-PEM.txt) | Downlink examples
 [IQ-PEM.examples.json](IQ-PEM.examples.json) | Payload examples: uplinks with their decoded output, downlinks with their bytes
 `firmware/` | Signed firmware images for over-the-air updates
 
 ## Codec
 
-- Version **1.1.0**, written for the PEM firmware **v1.1.0**. The codec version follows the firmware version.
+- Version **1.1.1**, written for the PEM firmware **v1.1.1**. The codec version follows the firmware version.
 - Entry points: `decodeUplink` and `encodeDownlink` (LoRa Alliance TS013-1.0.0) for The Things Stack, ChirpStack v4, LORIOT, ThingPark; `Decode` and `Encode` for ChirpStack v3.
 - Written in ES3 syntax without ES5+ library calls, so it runs on every network server engine, including the ChirpStack v3 one.
 - Every decoded uplink also carries the codec information: `codecVersion`, `genericModel`, `manufacturer` (and `productCode` where the product has one).
@@ -65,4 +65,5 @@ firmware/
 
 Firmware | Codec | Image | Changes
 ---|---|---|---
+v1.1.1 | 1.1.1 | Not published yet | Generic registers 0xFF70 to 0xFF74 (SDK version, hardware watchdog, last reset cause, LoRa radio status, SoC part)
 v1.1.0 | 1.1.0 | Not published yet | -

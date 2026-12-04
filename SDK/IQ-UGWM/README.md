@@ -6,14 +6,14 @@ Codec for the LoRaWAN module of the UWM ultrasonic water meters and the UGM gas 
 
 File | Content
 ---|---
-[IQ-UGWM.js](IQ-UGWM.js) | Codec, version 1.0.0
+[IQ-UGWM.js](IQ-UGWM.js) | Codec, version 1.0.1
 [IQ-UGWM.txt](IQ-UGWM.txt) | Downlink examples
 [IQ-UGWM.examples.json](IQ-UGWM.examples.json) | Payload examples: uplinks with their decoded output, downlinks with their bytes
 `firmware/` | Signed firmware images for over-the-air updates
 
 ## Codec
 
-- Version **1.0.0**, written for the UGWM (UWM and UGM) firmware **v1.0.0**. The codec version follows the firmware version.
+- Version **1.0.1**, written for the UGWM (UWM and UGM) firmware **v1.0.1**. The codec version follows the firmware version.
 - Entry points: `decodeUplink` and `encodeDownlink` (LoRa Alliance TS013-1.0.0) for The Things Stack, ChirpStack v4, LORIOT, ThingPark; `Decode` and `Encode` for ChirpStack v3.
 - Written in ES3 syntax without ES5+ library calls, so it runs on every network server engine, including the ChirpStack v3 one.
 - Every decoded uplink also carries the codec information: `codecVersion`, `genericModel`, `manufacturer` (and `productCode` where the product has one).
@@ -70,4 +70,5 @@ firmware/
 
 Firmware | Codec | UWM | UGM | Changes
 ---|---|---|---|---
+v1.0.1 | 1.0.1 | Not published yet | Not published yet | Generic registers 0xFF70 to 0xFF74 (SDK version, hardware watchdog, last reset cause, LoRa radio status, SoC part)
 v1.0.0 | 1.0.0 | Not published yet | Not published yet | -

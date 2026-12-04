@@ -1,8 +1,8 @@
 {
   "codec": "IQ-RCM.js",
-  "codecVersion": "1.1.0",
+  "codecVersion": "1.1.1",
   "uplinkCommon": {
-    "codecVersion": "1.1.0",
+    "codecVersion": "1.1.1",
     "genericModel": "IQ RCM",
     "productCode": "P1002003",
     "manufacturer": "YOBIIQ B.V."
@@ -92,6 +92,59 @@
           "radioModule": "LR1110",
           "lorawanRegion": "EU868",
           "lorawanVersion": "v1.0.4"
+        }
+      }
+    },
+    {
+      "name": "read response: SDK version, hardware watchdog status and last reset cause",
+      "fPort": 100,
+      "payload": "FF70 010000 FF71 02 FF72 00000011",
+      "payloadHex": "FF70010000FF7102FF7200000011",
+      "expected": {
+        "data": {
+          "sdkVersion": "v1.0.0",
+          "hardwareWatchdogStatus": "UNSUPPORTED",
+          "lastResetCause": {
+            "pin": "TRUE",
+            "software": "FALSE",
+            "brownout": "FALSE",
+            "powerOn": "FALSE",
+            "watchdog": "TRUE",
+            "debug": "FALSE",
+            "security": "FALSE",
+            "lowPowerWake": "FALSE",
+            "cpuLockup": "FALSE",
+            "parity": "FALSE",
+            "pll": "FALSE",
+            "clock": "FALSE",
+            "hardware": "FALSE",
+            "user": "FALSE",
+            "temperature": "FALSE",
+            "bootloader": "FALSE",
+            "flash": "FALSE"
+          }
+        }
+      }
+    },
+    {
+      "name": "read response: LoRa radio status",
+      "fPort": 100,
+      "payload": "FF73 00",
+      "payloadHex": "FF7300",
+      "expected": {
+        "data": {
+          "loraRadioStatus": "RUNNING"
+        }
+      }
+    },
+    {
+      "name": "read response: SoC part",
+      "fPort": 100,
+      "payload": "FF74 00054B15",
+      "payloadHex": "FF7400054B15",
+      "expected": {
+        "data": {
+          "socPart": "00054B15"
         }
       }
     },
@@ -1288,6 +1341,50 @@
       "expected": {
         "fPort": 100,
         "bytes": "FFCC FF69"
+      }
+    },
+    {
+      "name": "reading: SDK version, hardware watchdog status and last reset cause",
+      "input": {
+        "fPort": 100,
+        "Type": "Reading",
+        "Reading": [
+          "sdkVersion",
+          "hardwareWatchdogStatus",
+          "lastResetCause"
+        ]
+      },
+      "expected": {
+        "fPort": 100,
+        "bytes": "FFCC FF70 FF71 FF72"
+      }
+    },
+    {
+      "name": "reading: LoRa radio status",
+      "input": {
+        "fPort": 100,
+        "Type": "Reading",
+        "Reading": [
+          "loraRadioStatus"
+        ]
+      },
+      "expected": {
+        "fPort": 100,
+        "bytes": "FFCC FF73"
+      }
+    },
+    {
+      "name": "reading: SoC part",
+      "input": {
+        "fPort": 100,
+        "Type": "Reading",
+        "Reading": [
+          "socPart"
+        ]
+      },
+      "expected": {
+        "fPort": 100,
+        "bytes": "FFCC FF74"
       }
     },
     {

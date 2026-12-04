@@ -13,22 +13,22 @@
  *                Written in ES3 syntax without ES5+ library calls, console or global state between calls.
  *
  * @author      Fostin Kpodar <f.kpodar@yobiiq.com>
- * @version     1.0.0
+ * @version     1.0.1
  * @copyright   YOBIIQ B.V. | https://www.yobiiq.com
  *
  * @release     15-10-2026
- * @update      17-11-2026
+ * @update      04-12-2026
  *
  * @product     IQ UGWM (LoRaWAN module of the ultrasonic water meters UWM and gas meters UGM)
  *
- * @firmware    IQ UGWM v1.0.0
+ * @firmware    IQ UGWM v1.0.1
  *
  */
 
 
 // Added to every decoded uplink, without overwriting decoded fields.
 var CODEC_INFO = {
-    codecVersion: "1.0.0",
+    codecVersion: "1.0.1",
     genericModel: "IQ UGWM",
     manufacturer: "YOBIIQ B.V."
 };
@@ -97,6 +97,29 @@ var GAS_METER_ALARM_FLAGS = [
     {NAME: "batteryCoverOpeningAbnormality", BIT: 8, VALUES: NO_ALARM_ALARM}
 ];
 
+// Last reset cause (0xFF72): bit n is set when the reset that started this boot had that cause, several
+// bits can be set together, none when the device reports no cause. Bits 17 to 31 are not decoded.
+var RESET_CAUSE_VALUES = ["FALSE", "TRUE"];
+var RESET_CAUSE_FLAGS = [
+    {NAME: "pin", BIT: 0, VALUES: RESET_CAUSE_VALUES},
+    {NAME: "software", BIT: 1, VALUES: RESET_CAUSE_VALUES},
+    {NAME: "brownout", BIT: 2, VALUES: RESET_CAUSE_VALUES},
+    {NAME: "powerOn", BIT: 3, VALUES: RESET_CAUSE_VALUES},
+    {NAME: "watchdog", BIT: 4, VALUES: RESET_CAUSE_VALUES},
+    {NAME: "debug", BIT: 5, VALUES: RESET_CAUSE_VALUES},
+    {NAME: "security", BIT: 6, VALUES: RESET_CAUSE_VALUES},
+    {NAME: "lowPowerWake", BIT: 7, VALUES: RESET_CAUSE_VALUES},
+    {NAME: "cpuLockup", BIT: 8, VALUES: RESET_CAUSE_VALUES},
+    {NAME: "parity", BIT: 9, VALUES: RESET_CAUSE_VALUES},
+    {NAME: "pll", BIT: 10, VALUES: RESET_CAUSE_VALUES},
+    {NAME: "clock", BIT: 11, VALUES: RESET_CAUSE_VALUES},
+    {NAME: "hardware", BIT: 12, VALUES: RESET_CAUSE_VALUES},
+    {NAME: "user", BIT: 13, VALUES: RESET_CAUSE_VALUES},
+    {NAME: "temperature", BIT: 14, VALUES: RESET_CAUSE_VALUES},
+    {NAME: "bootloader", BIT: 15, VALUES: RESET_CAUSE_VALUES},
+    {NAME: "flash", BIT: 16, VALUES: RESET_CAUSE_VALUES}
+];
+
 /*
  * Register table: one entry per register address, used to decode uplinks AND
  * to encode downlinks, so the two directions can never disagree on an address.
@@ -133,6 +156,13 @@ var REGISTERS = {
     "0xFF6C": {NAME: "batteryVoltage", TYPE: "U8", RW: "R", RESOLUTION: 0.1, DECIMALS: 1},
     "0xFF6D": {NAME: "batteryPercentage", TYPE: "U8", RW: "R"},
     "0xFF6F": {NAME: "rebootDevice", TYPE: "U8", RW: "W", MIN: 1, MAX: 1},
+    "0xFF70": {NAME: "sdkVersion", TYPE: "VER3", RW: "R"},
+    "0xFF71": {NAME: "hardwareWatchdogStatus", TYPE: "ENUM", RW: "R", VALUES: {0: "RUNNING", 1: "STOPPED",
+        2: "UNSUPPORTED"}},
+    "0xFF72": {NAME: "lastResetCause", TYPE: "FLAGS", RW: "R", SIZE: 4, FLAGS: RESET_CAUSE_FLAGS},
+    "0xFF73": {NAME: "loraRadioStatus", TYPE: "ENUM", RW: "R", VALUES: {0: "RUNNING", 1: "STARTING",
+        2: "RADIO_ERROR"}},
+    "0xFF74": {NAME: "socPart", TYPE: "HEX", RW: "R", SIZE: 4},
     "0xFF78": {NAME: "internalCircuitTemperatureAlarm", TYPE: "ENUM", RW: "R", VALUES: {0: "NORMAL", 1: "ALARM"}},
     "0xFF79": {NAME: "internalCircuitTemperatureNumberOfAlarms", TYPE: "U32", RW: "R"},
     "0xFF7A": {NAME: "internalCircuitTemperature", TYPE: "I16", RW: "R", RESOLUTION: 0.01, DECIMALS: 2},

@@ -1,8 +1,8 @@
 {
   "codec": "IQ-DEM.js",
-  "codecVersion": "1.2.0",
+  "codecVersion": "1.3.0",
   "uplinkCommon": {
-    "codecVersion": "1.2.0",
+    "codecVersion": "1.3.0",
     "genericModel": "IQ DEM",
     "productCode": "26000x",
     "manufacturer": "YOBIIQ B.V."
@@ -11,8 +11,8 @@
     {
       "name": "join uplink (fPort 50)",
       "fPort": 50,
-      "payload": "FF6A 0100 FF69 0102 FF68 00BC614E FF9F 02 FF6B 01 FF6C 00 FF67 0749512044454D34",
-      "payloadHex": "FF6A0100FF690102FF6800BC614EFF9F02FF6B01FF6C00FF670749512044454D34",
+      "payload": "FF6A 0100 FF69 0102 FF68 00BC614E FF9F 02 FF6B 01 FF6C 00 FF67 0444454D34",
+      "payloadHex": "FF6A0100FF690102FF6800BC614EFF9F02FF6B01FF6C00FF670444454D34",
       "expected": {
         "data": {
           "hardwareVersion": "v1.0",
@@ -21,7 +21,7 @@
           "deviceClass": "CLASS_C",
           "externalPowerStatus": "MAINS_POWER",
           "batteryVoltage": 0,
-          "deviceModel": "IQ DEM4"
+          "deviceModel": "DEM4"
         }
       }
     },
@@ -92,6 +92,59 @@
           "radioModule": "LR1110",
           "lorawanRegion": "EU868",
           "lorawanVersion": "v1.0.4"
+        }
+      }
+    },
+    {
+      "name": "read response: SDK version, hardware watchdog status and last reset cause",
+      "fPort": 100,
+      "payload": "FF70 010000 FF71 02 FF72 00000011",
+      "payloadHex": "FF70010000FF7102FF7200000011",
+      "expected": {
+        "data": {
+          "sdkVersion": "v1.0.0",
+          "hardwareWatchdogStatus": "UNSUPPORTED",
+          "lastResetCause": {
+            "pin": "TRUE",
+            "software": "FALSE",
+            "brownout": "FALSE",
+            "powerOn": "FALSE",
+            "watchdog": "TRUE",
+            "debug": "FALSE",
+            "security": "FALSE",
+            "lowPowerWake": "FALSE",
+            "cpuLockup": "FALSE",
+            "parity": "FALSE",
+            "pll": "FALSE",
+            "clock": "FALSE",
+            "hardware": "FALSE",
+            "user": "FALSE",
+            "temperature": "FALSE",
+            "bootloader": "FALSE",
+            "flash": "FALSE"
+          }
+        }
+      }
+    },
+    {
+      "name": "read response: LoRa radio status",
+      "fPort": 100,
+      "payload": "FF73 00",
+      "payloadHex": "FF7300",
+      "expected": {
+        "data": {
+          "loraRadioStatus": "RUNNING"
+        }
+      }
+    },
+    {
+      "name": "read response: SoC part",
+      "fPort": 100,
+      "payload": "FF74 00054B15",
+      "payloadHex": "FF7400054B15",
+      "expected": {
+        "data": {
+          "socPart": "00054B15"
         }
       }
     },
@@ -554,6 +607,44 @@
       }
     },
     {
+      "name": "read response: device model (firmware variant DEM2), meter model and meter firmware version",
+      "fPort": 100,
+      "payload": "FF67 0444454D32 EE3F 0C44454D322D38302D324F2D4C EE3E 0207",
+      "payloadHex": "FF670444454D32EE3F0C44454D322D38302D324F2D4CEE3E0207",
+      "expected": {
+        "data": {
+          "deviceModel": "DEM2",
+          "meterModel": "DEM2-80-2O-L",
+          "meterFirmwareVersion": "v2.7"
+        }
+      }
+    },
+    {
+      "name": "read response: meter model before the meter has answered (empty string)",
+      "fPort": 100,
+      "payload": "EE3F 00 FF67 0444454D31",
+      "payloadHex": "EE3F00FF670444454D31",
+      "expected": {
+        "data": {
+          "meterModel": "",
+          "deviceModel": "DEM1"
+        }
+      }
+    },
+    {
+      "name": "periodic: device model and 15 character meter model (fPort 2)",
+      "fPort": 2,
+      "payload": "FF01 6955B900 FF67 0444454D34 EE3F 0F44454D342D3130302D3249324F2D4C",
+      "payloadHex": "FF016955B900FF670444454D34EE3F0F44454D342D3130302D3249324F2D4C",
+      "expected": {
+        "data": {
+          "dataloggerTimestamp": 1767225600,
+          "deviceModel": "DEM4",
+          "meterModel": "DEM4-100-2I2O-L"
+        }
+      }
+    },
+    {
       "name": "read response: digital outputs",
       "fPort": 100,
       "payload": "1000 01 1002 00 1004 01 1008 03 100C 0032 1020 05 1022 01 1028 06",
@@ -568,6 +659,18 @@
           "digitalOutput2Source": "REMOTE",
           "digitalOutput2Mode": "ALARM",
           "digitalOutput2Multiplier": "x1000"
+        }
+      }
+    },
+    {
+      "name": "read response: digital output 2 multiplier",
+      "fPort": 100,
+      "payload": "1028 00 1008 03",
+      "payloadHex": "102800100803",
+      "expected": {
+        "data": {
+          "digitalOutput2Multiplier": "x0.001",
+          "digitalOutput1Multiplier": "x1"
         }
       }
     },
@@ -1597,6 +1700,50 @@
       }
     },
     {
+      "name": "reading: SDK version, hardware watchdog status and last reset cause",
+      "input": {
+        "fPort": 100,
+        "Type": "Reading",
+        "Reading": [
+          "sdkVersion",
+          "hardwareWatchdogStatus",
+          "lastResetCause"
+        ]
+      },
+      "expected": {
+        "fPort": 100,
+        "bytes": "FFCC FF70 FF71 FF72"
+      }
+    },
+    {
+      "name": "reading: LoRa radio status",
+      "input": {
+        "fPort": 100,
+        "Type": "Reading",
+        "Reading": [
+          "loraRadioStatus"
+        ]
+      },
+      "expected": {
+        "fPort": 100,
+        "bytes": "FFCC FF73"
+      }
+    },
+    {
+      "name": "reading: SoC part",
+      "input": {
+        "fPort": 100,
+        "Type": "Reading",
+        "Reading": [
+          "socPart"
+        ]
+      },
+      "expected": {
+        "fPort": 100,
+        "bytes": "FFCC FF74"
+      }
+    },
+    {
       "name": "reading: meter firmware version",
       "input": {
         "fPort": 100,
@@ -1609,6 +1756,22 @@
       "expected": {
         "fPort": 100,
         "bytes": "FFCC EE3E FF69"
+      }
+    },
+    {
+      "name": "reading: meter model, meter firmware version and device model",
+      "input": {
+        "fPort": 100,
+        "Type": "Reading",
+        "Reading": [
+          "meterModel",
+          "meterFirmwareVersion",
+          "deviceModel"
+        ]
+      },
+      "expected": {
+        "fPort": 100,
+        "bytes": "FFCC EE3F EE3E FF67"
       }
     },
     {
@@ -2145,6 +2308,26 @@
       }
     },
     {
+      "name": "config: meter model is read-only",
+      "input": {
+        "fPort": 50,
+        "Type": "Config",
+        "Config": [
+          {
+            "Param": "meterModel",
+            "Value": "DEM4"
+          }
+        ]
+      },
+      "expected": {
+        "fPort": 50,
+        "bytes": "",
+        "errors": [
+          "Register not writable: please check meterModel in the command"
+        ]
+      }
+    },
+    {
       "name": "config: electrical cabinet",
       "input": {
         "fPort": 50,
@@ -2192,6 +2375,95 @@
       "expected": {
         "fPort": 50,
         "bytes": "102001 102200 102405 102804 102C 0064"
+      }
+    },
+    {
+      "name": "config: digital output 2 multiplier x0.001 alone",
+      "input": {
+        "fPort": 50,
+        "Type": "Config",
+        "Config": [
+          {
+            "Param": "digitalOutput2Multiplier",
+            "Value": "x0.001"
+          }
+        ]
+      },
+      "expected": {
+        "fPort": 50,
+        "bytes": "102800"
+      }
+    },
+    {
+      "name": "config: digital output 2 multiplier x1000 by number",
+      "input": {
+        "fPort": 50,
+        "Type": "Config",
+        "Config": [
+          {
+            "Param": "digitalOutput2Multiplier",
+            "Value": 6
+          }
+        ]
+      },
+      "expected": {
+        "fPort": 50,
+        "bytes": "102806"
+      }
+    },
+    {
+      "name": "config: digital output 2 multiplier 7 rejected",
+      "input": {
+        "fPort": 50,
+        "Type": "Config",
+        "Config": [
+          {
+            "Param": "digitalOutput2Multiplier",
+            "Value": 7
+          }
+        ]
+      },
+      "expected": {
+        "fPort": 50,
+        "bytes": "",
+        "errors": [
+          "Invalid data in the command: please check digitalOutput2Multiplier in the command"
+        ]
+      }
+    },
+    {
+      "name": "config: digital output 1 multiplier is read-only",
+      "input": {
+        "fPort": 50,
+        "Type": "Config",
+        "Config": [
+          {
+            "Param": "digitalOutput1Multiplier",
+            "Value": 3
+          }
+        ]
+      },
+      "expected": {
+        "fPort": 50,
+        "bytes": "",
+        "errors": [
+          "Register not writable: please check digitalOutput1Multiplier in the command"
+        ]
+      }
+    },
+    {
+      "name": "reading: digital output 2 multiplier",
+      "input": {
+        "fPort": 100,
+        "Type": "Reading",
+        "Reading": [
+          "digitalOutput2Multiplier",
+          "digitalOutput1Multiplier"
+        ]
+      },
+      "expected": {
+        "fPort": 100,
+        "bytes": "FFCC 1028 1008"
       }
     },
     {
@@ -2482,6 +2754,43 @@
         "errors": [
           "Invalid data in the command: please check currentTransformerPrimary in the command"
         ]
+      }
+    },
+    {
+      "name": "config: current transformer primary 4 A rejected",
+      "input": {
+        "fPort": 50,
+        "Type": "Config",
+        "Config": [
+          {
+            "Param": "currentTransformerPrimary",
+            "Value": 4
+          }
+        ]
+      },
+      "expected": {
+        "fPort": 50,
+        "bytes": "",
+        "errors": [
+          "Invalid data in the command: please check currentTransformerPrimary in the command"
+        ]
+      }
+    },
+    {
+      "name": "config: current transformer primary 5 A (minimum) accepted",
+      "input": {
+        "fPort": 50,
+        "Type": "Config",
+        "Config": [
+          {
+            "Param": "currentTransformerPrimary",
+            "Value": 5
+          }
+        ]
+      },
+      "expected": {
+        "fPort": 50,
+        "bytes": "5002 0005"
       }
     },
     {
@@ -2784,6 +3093,67 @@
       }
     },
     {
+      "name": "relay: channel 1 current limit 0 rejected",
+      "input": {
+        "fPort": 50,
+        "Type": "Config",
+        "Config": [
+          {
+            "Param": "channel1CurrentLimit",
+            "Value": 0
+          }
+        ]
+      },
+      "expected": {
+        "fPort": 50,
+        "bytes": "",
+        "errors": [
+          "Invalid data in the command: please check channel1CurrentLimit in the command"
+        ]
+      }
+    },
+    {
+      "name": "relay: channel 2 current limit 0 rejected",
+      "input": {
+        "fPort": 50,
+        "Type": "Config",
+        "Config": [
+          {
+            "Param": "channel2CurrentLimit",
+            "Value": 0
+          }
+        ]
+      },
+      "expected": {
+        "fPort": 50,
+        "bytes": "",
+        "errors": [
+          "Invalid data in the command: please check channel2CurrentLimit in the command"
+        ]
+      }
+    },
+    {
+      "name": "relay: current limit 1 A (minimum) accepted on both channels",
+      "input": {
+        "fPort": 50,
+        "Type": "Config",
+        "Config": [
+          {
+            "Param": "channel1CurrentLimit",
+            "Value": 1
+          },
+          {
+            "Param": "channel2CurrentLimit",
+            "Value": 1
+          }
+        ]
+      },
+      "expected": {
+        "fPort": 50,
+        "bytes": "B10A0001 B20A0001"
+      }
+    },
+    {
       "name": "relay: prepaid budget and user consumption reset",
       "input": {
         "fPort": 50,
@@ -2911,6 +3281,43 @@
         "errors": [
           "Invalid data in the command: please check overheatThreshold in the command"
         ]
+      }
+    },
+    {
+      "name": "relay: overheat threshold 0 rejected",
+      "input": {
+        "fPort": 50,
+        "Type": "Config",
+        "Config": [
+          {
+            "Param": "overheatThreshold",
+            "Value": 0
+          }
+        ]
+      },
+      "expected": {
+        "fPort": 50,
+        "bytes": "",
+        "errors": [
+          "Invalid data in the command: please check overheatThreshold in the command"
+        ]
+      }
+    },
+    {
+      "name": "relay: overheat threshold 1 C (minimum) accepted",
+      "input": {
+        "fPort": 50,
+        "Type": "Config",
+        "Config": [
+          {
+            "Param": "overheatThreshold",
+            "Value": 1
+          }
+        ]
+      },
+      "expected": {
+        "fPort": 50,
+        "bytes": "B0EC01"
       }
     },
     {

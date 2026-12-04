@@ -13,22 +13,22 @@
  *                Written in ES3 syntax without ES5+ library calls, console or global state between calls.
  *
  * @author      Fostin Kpodar <f.kpodar@yobiiq.com>
- * @version     1.2.0
+ * @version     1.3.0
  * @copyright   YOBIIQ B.V. | https://www.yobiiq.com
  *
  * @release     16-07-2026
- * @update      17-11-2026
+ * @update      04-12-2026
  *
  * @product     26000x   IQ DEM (compatible with DEM1, DEM2 and DEM4 models)
  *
- * @firmware    IQ DEM v1.2.0
+ * @firmware    IQ DEM v1.3.0
  *
  */
 
 
 // Added to every decoded uplink, without overwriting decoded fields.
 var CODEC_INFO = {
-    codecVersion: "1.2.0",
+    codecVersion: "1.3.0",
     genericModel: "IQ DEM",
     productCode: "26000x",
     manufacturer: "YOBIIQ B.V."
@@ -112,6 +112,29 @@ function decodeRelayChangeOfState(bytes, index) {
     };
 }
 
+// Last reset cause (0xFF72): bit n is set when the reset that started this boot had that cause, several
+// bits can be set together, none when the device reports no cause. Bits 17 to 31 are not decoded.
+var RESET_CAUSE_VALUES = ["FALSE", "TRUE"];
+var RESET_CAUSE_FLAGS = [
+    {NAME: "pin", BIT: 0, VALUES: RESET_CAUSE_VALUES},
+    {NAME: "software", BIT: 1, VALUES: RESET_CAUSE_VALUES},
+    {NAME: "brownout", BIT: 2, VALUES: RESET_CAUSE_VALUES},
+    {NAME: "powerOn", BIT: 3, VALUES: RESET_CAUSE_VALUES},
+    {NAME: "watchdog", BIT: 4, VALUES: RESET_CAUSE_VALUES},
+    {NAME: "debug", BIT: 5, VALUES: RESET_CAUSE_VALUES},
+    {NAME: "security", BIT: 6, VALUES: RESET_CAUSE_VALUES},
+    {NAME: "lowPowerWake", BIT: 7, VALUES: RESET_CAUSE_VALUES},
+    {NAME: "cpuLockup", BIT: 8, VALUES: RESET_CAUSE_VALUES},
+    {NAME: "parity", BIT: 9, VALUES: RESET_CAUSE_VALUES},
+    {NAME: "pll", BIT: 10, VALUES: RESET_CAUSE_VALUES},
+    {NAME: "clock", BIT: 11, VALUES: RESET_CAUSE_VALUES},
+    {NAME: "hardware", BIT: 12, VALUES: RESET_CAUSE_VALUES},
+    {NAME: "user", BIT: 13, VALUES: RESET_CAUSE_VALUES},
+    {NAME: "temperature", BIT: 14, VALUES: RESET_CAUSE_VALUES},
+    {NAME: "bootloader", BIT: 15, VALUES: RESET_CAUSE_VALUES},
+    {NAME: "flash", BIT: 16, VALUES: RESET_CAUSE_VALUES}
+];
+
 /*
  * Register table: one entry per register address, used to decode uplinks AND
  * to encode downlinks, so the two directions can never disagree on an address.
@@ -149,6 +172,13 @@ var REGISTERS = {
     "0xFF6C": {NAME: "batteryVoltage", TYPE: "U8", RW: "R", RESOLUTION: 0.1, DECIMALS: 1},
     "0xFF6D": {NAME: "batteryPercentage", TYPE: "U8", RW: "R"},
     "0xFF6F": {NAME: "rebootDevice", TYPE: "U8", RW: "W", MIN: 1, MAX: 1},
+    "0xFF70": {NAME: "sdkVersion", TYPE: "VER3", RW: "R"},
+    "0xFF71": {NAME: "hardwareWatchdogStatus", TYPE: "ENUM", RW: "R", VALUES: {0: "RUNNING", 1: "STOPPED",
+        2: "UNSUPPORTED"}},
+    "0xFF72": {NAME: "lastResetCause", TYPE: "FLAGS", RW: "R", SIZE: 4, FLAGS: RESET_CAUSE_FLAGS},
+    "0xFF73": {NAME: "loraRadioStatus", TYPE: "ENUM", RW: "R", VALUES: {0: "RUNNING", 1: "STARTING",
+        2: "RADIO_ERROR"}},
+    "0xFF74": {NAME: "socPart", TYPE: "HEX", RW: "R", SIZE: 4},
     "0xFF78": {NAME: "internalCircuitTemperatureAlarm", TYPE: "ENUM", RW: "R", VALUES: {0: "NORMAL", 1: "ALARM"}},
     "0xFF79": {NAME: "internalCircuitTemperatureNumberOfAlarms", TYPE: "U32", RW: "R"},
     "0xFF7A": {NAME: "internalCircuitTemperature", TYPE: "I16", RW: "R", RESOLUTION: 0.01, DECIMALS: 2},
@@ -435,6 +465,9 @@ var REGISTERS = {
     // Firmware version reported by the meter after each start, v0.0 until the meter has answered.
     // firmwareVersion (0xFF69) is the firmware version of the communication module.
     "0xEE3E": {NAME: "meterFirmwareVersion", TYPE: "VER", RW: "R"},
+    // Model reported by the meter after each start, empty until the meter has answered.
+    // deviceModel (0xFF67) is the firmware variant of the communication module: DEM1, DEM2 or DEM4.
+    "0xEE3F": {NAME: "meterModel", TYPE: "STR", RW: "R"},
 
     /* Serial link to the meter */
     "0x6000": {NAME: "serialWatchdogAlarm", TYPE: "ENUM", RW: "R", VALUES: NORMAL_ALARM},
@@ -485,11 +518,11 @@ var REGISTERS = {
     /* Voltage and current transformers (DEM4) */
     "0x5000": {NAME: "voltageTransformerPrimary", TYPE: "U32", RW: "R"},
     "0x5001": {NAME: "voltageTransformerSecondary", TYPE: "U16", RW: "R"},
-    "0x5002": {NAME: "currentTransformerPrimary", TYPE: "U16", RW: "RW", MIN: 1, MAX: 9999},
+    "0x5002": {NAME: "currentTransformerPrimary", TYPE: "U16", RW: "RW", MIN: 5, MAX: 9999},
     "0x5003": {NAME: "currentTransformerSecondary", TYPE: "U16", RW: "RW", MIN: 0, MAX: 1},
 
     /* Relay outputs: global settings (IQ meter RCM) */
-    "0xB0EC": {NAME: "overheatThreshold", TYPE: "U8", RW: "RW", MIN: 0, MAX: 75},
+    "0xB0EC": {NAME: "overheatThreshold", TYPE: "U8", RW: "RW", MIN: 1, MAX: 75},
     "0xB0ED": {NAME: "protectionDelay", TYPE: "U16", RW: "RW", MIN: 1, MAX: 600},
     // LoRaWAN relay watchdog: relays to their initial state as soon as the network is lost, until the next join
     "0xB0EE": {NAME: "watchdog", TYPE: "ENUM", RW: "RW", VALUES: DISABLED_ENABLED},
@@ -505,7 +538,7 @@ var REGISTERS = {
     "0xB107": {NAME: "channel1VoltageHighLimit", TYPE: "U16", RW: "RW", MIN: 0, MAX: 300},
     "0xB108": {NAME: "channel1VoltageLowLimit", TYPE: "U16", RW: "RW", MIN: 0, MAX: 300},
     "0xB109": {NAME: "channel1CurrentProtection", TYPE: "ENUM", RW: "RW", VALUES: DISABLED_ENABLED},
-    "0xB10A": {NAME: "channel1CurrentLimit", TYPE: "U16", RW: "RW", MIN: 0, MAX: 20},
+    "0xB10A": {NAME: "channel1CurrentLimit", TYPE: "U16", RW: "RW", MIN: 1, MAX: 20},
     "0xB10B": {NAME: "channel1ConsumptionCumulative", TYPE: "U32", RW: "R"},
     "0xB10C": {NAME: "channel1ConsumptionCurrentUser", TYPE: "U32", RW: "RW", MIN: 0, MAX: 0},
     "0xB10D": {NAME: "channel1Prepaid", TYPE: "ENUM", RW: "RW", VALUES: DISABLED_ENABLED},
@@ -528,7 +561,7 @@ var REGISTERS = {
     "0xB207": {NAME: "channel2VoltageHighLimit", TYPE: "U16", RW: "RW", MIN: 0, MAX: 300},
     "0xB208": {NAME: "channel2VoltageLowLimit", TYPE: "U16", RW: "RW", MIN: 0, MAX: 300},
     "0xB209": {NAME: "channel2CurrentProtection", TYPE: "ENUM", RW: "RW", VALUES: DISABLED_ENABLED},
-    "0xB20A": {NAME: "channel2CurrentLimit", TYPE: "U16", RW: "RW", MIN: 0, MAX: 20},
+    "0xB20A": {NAME: "channel2CurrentLimit", TYPE: "U16", RW: "RW", MIN: 1, MAX: 20},
     "0xB20B": {NAME: "channel2ConsumptionCumulative", TYPE: "U32", RW: "R"},
     "0xB20C": {NAME: "channel2ConsumptionCurrentUser", TYPE: "U32", RW: "RW", MIN: 0, MAX: 0},
     "0xB20D": {NAME: "channel2Prepaid", TYPE: "ENUM", RW: "RW", VALUES: DISABLED_ENABLED},
