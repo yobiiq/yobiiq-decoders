@@ -17,7 +17,7 @@
  * @copyright   YOBIIQ B.V. | https://www.yobiiq.com
  *
  * @release     07-11-2026
- * @update      02-12-2026
+ * @update      09-12-2026
  *
  * @product     P1002004   IQ BC (Boiler Controller: OpenTherm gateway between a room thermostat
  *              and a boiler, with a controller mode that computes the boiler setpoint)
@@ -81,13 +81,13 @@ var MODBUS_BAUD_RATES = [1200, 2400, 4800, 9600, 19200, 38400, 57600, 115200];
 /*
  * OpenTherm circuits: register address 0xGCNN, with G the register group, C the circuit (1 for OTC1,
  * 2 for OTC2) and NN the register in the group. An OTC2 address is the OTC1 address plus 0x0100.
- * The registers of a circuit decode into the object channel1 (OTC1) or channel2 (OTC2), and commands
- * name them channel1.<name> or channel2.<name>.
+ * The registers of a circuit decode into the object otc1 (OTC1) or otc2 (OTC2), and commands
+ * name them otc1.<name> or otc2.<name>.
  */
 var CIRCUIT = {
     FIRST: 1,
     LAST: 2,
-    PREFIX: "channel",
+    PREFIX: "otc",
     SEPARATOR: "."
 };
 
@@ -197,8 +197,8 @@ var RESET_CAUSE_FLAGS = [
  * by address, CIRCUIT_REGISTERS the registers of an OpenTherm circuit by address with the circuit
  * digit 0 (0xG0NN), for both circuits.
  *
- *   NAME        key in the decoded object (in channel1 or channel2 for a circuit register),
- *               Param / Registers name in commands (channel1.<NAME> or channel2.<NAME>)
+ *   NAME        key in the decoded object (in otc1 or otc2 for a circuit register),
+ *               Param / Registers name in commands (otc1.<NAME> or otc2.<NAME>)
  *   TYPE        U8 U16 U24 U32 I8 I16 I32 F32 F64 STR VER VER3 ENUM FLAGS HEX STRUCT DP
  *   RW          what the firmware accepts over LoRaWAN: "R", "W", "RW" or "" (uplink only)
  *   RESOLUTION  decoded value = raw * RESOLUTION (and raw = value / RESOLUTION when encoding)
@@ -929,13 +929,13 @@ function writeUint(out, value, size) {
 /************************************************************************************************************/
 
 /*
- * Commands (see IQ-BC.txt for examples). A circuit register is named channel1.<name> (OTC1) or
- * channel2.<name> (OTC2), a device-wide register by its name:
- *   {"fPort": 50, "Type": "Config", "Config": [{"Param": "channel1.controlStrategy", "Value": 3}]}
+ * Commands (see IQ-BC.txt for examples). A circuit register is named otc1.<name> (OTC1) or
+ * otc2.<name> (OTC2), a device-wide register by its name:
+ *   {"fPort": 50, "Type": "Config", "Config": [{"Param": "otc1.controlStrategy", "Value": 3}]}
  *       (an input takes null as its Value to clear it)
- *   {"fPort": 100, "Type": "Reading", "Reading": ["adr", "channel2.boilerFlowWaterTemperature"]}
+ *   {"fPort": 100, "Type": "Reading", "Reading": ["adr", "otc2.boilerFlowWaterTemperature"]}
  *   {"fPort": 1-10, "Type": "Periodic", "Periodic": {"UplinkInterval": 15, "Mode": 0, "Status": 1,
- *       "Registers": ["channel1.roomTemperature"]}}      (any subset of the four fields)
+ *       "Registers": ["otc1.roomTemperature"]}}      (any subset of the four fields)
  */
 function encodeCommand(fPort, command) {
     var result = {bytes: [], fPort: fPort, errors: [], warnings: []};
@@ -1094,7 +1094,7 @@ function dataPointKey(name) {
     return addressKey(DATA_POINT.FIRST + id);
 }
 
-/* Register key of a command name: a device-wide name, or channel<C>.<name> of circuit C. @returns the key or null */
+/* Register key of a command name: a device-wide name, or otc<C>.<name> of circuit C. @returns the key or null */
 function commandKey(name) {
     var keys = registerKeys();
     if (typeof name !== "string") {

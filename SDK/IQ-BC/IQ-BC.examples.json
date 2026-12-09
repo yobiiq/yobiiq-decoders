@@ -455,7 +455,7 @@
       "expected": {
         "data": {
           "dataloggerTimestamp": 1767225600,
-          "channel1": {
+          "otc1": {
             "masterSlaveStatus": {
               "status": "REFRESHED",
               "value": {
@@ -549,7 +549,7 @@
       "expected": {
         "data": {
           "dataloggerTimestamp": 1767225600,
-          "channel1": {
+          "otc1": {
             "roomSetpoint": {
               "status": "REFRESHED",
               "value": 21.5
@@ -594,7 +594,7 @@
       "expected": {
         "data": {
           "dataloggerTimestamp": 1767225600,
-          "channel2": {
+          "otc2": {
             "roomSetpoint": {
               "status": "REFRESHED",
               "value": 21.5
@@ -639,7 +639,7 @@
       "expected": {
         "data": {
           "dataloggerTimestamp": 1767225600,
-          "channel2": {
+          "otc2": {
             "roomSetpoint": {
               "status": "REFRESHED",
               "value": 21.5
@@ -671,7 +671,7 @@
       "payloadHex": "511BAAD7805118AAFF80511CAA15015119AA8000511AAA7FFF",
       "expected": {
         "data": {
-          "channel1": {
+          "otc1": {
             "outsideTemperature": {
               "status": "REFRESHED",
               "value": -40.5
@@ -703,7 +703,7 @@
       "payloadHex": "5100AA1F7F",
       "expected": {
         "data": {
-          "channel1": {
+          "otc1": {
             "masterSlaveStatus": {
               "status": "REFRESHED",
               "value": {
@@ -736,7 +736,7 @@
       "payloadHex": "5100AB0000",
       "expected": {
         "data": {
-          "channel1": {
+          "otc1": {
             "masterSlaveStatus": {
               "status": "NOT_REFRESHED",
               "value": {
@@ -769,7 +769,7 @@
       "payloadHex": "5103AA3E005105AA3F2A",
       "expected": {
         "data": {
-          "channel1": {
+          "otc1": {
             "slaveConfiguration": {
               "status": "REFRESHED",
               "value": {
@@ -809,7 +809,7 @@
       "payloadHex": "5106AA00025164AA0003",
       "expected": {
         "data": {
-          "channel1": {
+          "otc1": {
             "remoteParameterFlags": {
               "status": "REFRESHED",
               "value": {
@@ -844,7 +844,7 @@
       "payloadHex": "5164AB0001",
       "expected": {
         "data": {
-          "channel1": {
+          "otc1": {
             "remoteOverrideFunction": {
               "status": "NOT_REFRESHED",
               "value": {
@@ -866,7 +866,7 @@
       "payloadHex": "5164AA05FE",
       "expected": {
         "data": {
-          "channel1": {
+          "otc1": {
             "remoteOverrideFunction": {
               "status": "REFRESHED",
               "value": {
@@ -888,7 +888,7 @@
       "payloadHex": "5164AA0300",
       "expected": {
         "data": {
-          "channel1": {
+          "otc1": {
             "remoteOverrideFunction": {
               "status": "REFRESHED",
               "value": {
@@ -910,7 +910,7 @@
       "payloadHex": "5104AA0180",
       "expected": {
         "data": {
-          "channel1": {
+          "otc1": {
             "remoteCommand": {
               "status": "REFRESHED",
               "value": {
@@ -930,7 +930,7 @@
       "payloadHex": "5104AB0205",
       "expected": {
         "data": {
-          "channel1": {
+          "otc1": {
             "remoteCommand": {
               "status": "NOT_REFRESHED",
               "value": {
@@ -950,7 +950,7 @@
       "payloadHex": "5104AA09FF",
       "expected": {
         "data": {
-          "channel1": {
+          "otc1": {
             "remoteCommand": {
               "status": "REFRESHED",
               "value": {
@@ -970,7 +970,7 @@
       "payloadHex": "5214AA6E1E5215AA0B075216AA07EA",
       "expected": {
         "data": {
-          "channel2": {
+          "otc2": {
             "dayOfWeekAndTime": {
               "status": "REFRESHED",
               "value": {
@@ -1001,7 +1001,7 @@
       "payloadHex": "5114AA0A055114ABE000",
       "expected": {
         "data": {
-          "channel1": {
+          "otc1": {
             "dayOfWeekAndTime": {
               "status": "NOT_REFRESHED",
               "value": {
@@ -1021,7 +1021,7 @@
       "payloadHex": "5114AA0A05",
       "expected": {
         "data": {
-          "channel1": {
+          "otc1": {
             "dayOfWeekAndTime": {
               "status": "REFRESHED",
               "value": {
@@ -1041,7 +1041,7 @@
       "payloadHex": "5130AA41285131AA5A145132AA28F6",
       "expected": {
         "data": {
-          "channel1": {
+          "otc1": {
             "domesticHotWaterSetpointBounds": {
               "status": "REFRESHED",
               "value": {
@@ -1074,7 +1074,7 @@
       "payloadHex": "5138AA3C005139AA5000513AAA0F80",
       "expected": {
         "data": {
-          "channel1": {
+          "otc1": {
             "domesticHotWaterSetpoint": {
               "status": "REFRESHED",
               "value": 60
@@ -1098,7 +1098,7 @@
       "payloadHex": "510FAA1814510AAA0300510BAA0207510CAA0800510DAB0103",
       "expected": {
         "data": {
-          "channel1": {
+          "otc1": {
             "boilerCapacityAndModulation": {
               "status": "REFRESHED",
               "value": {
@@ -1139,7 +1139,7 @@
       "payloadHex": "5207AA32005208AA28005217AA12005213AA0C40521DAA2D80521EAA4B00521FAA3A005220AA2F00",
       "expected": {
         "data": {
-          "channel2": {
+          "otc2": {
             "coolingControlSignal": {
               "status": "REFRESHED",
               "value": 50
@@ -1183,7 +1183,7 @@
       "payloadHex": "5121AAFF9C",
       "expected": {
         "data": {
-          "channel1": {
+          "otc1": {
             "boilerExhaustTemperature": {
               "status": "REFRESHED",
               "value": -100
@@ -1199,7 +1199,7 @@
       "payloadHex": "5121AB012C",
       "expected": {
         "data": {
-          "channel1": {
+          "otc1": {
             "boilerExhaustTemperature": {
               "status": "NOT_REFRESHED",
               "value": 300
@@ -1215,7 +1215,7 @@
       "payloadHex": "5173AA00C85174AA12345175AA00015176AA00025177AA00035178AAFFFF5179AA8000517AAA0100517BAB00FF",
       "expected": {
         "data": {
-          "channel1": {
+          "otc1": {
             "oemDiagnosticCode": {
               "status": "REFRESHED",
               "value": 200
@@ -1263,7 +1263,7 @@
       "payloadHex": "517CAA0233517DAA0200517EAA0A14517FAA0102",
       "expected": {
         "data": {
-          "channel1": {
+          "otc1": {
             "masterOpenThermVersion": {
               "status": "REFRESHED",
               "value": 2.2
@@ -1297,7 +1297,7 @@
       "payloadHex": "5222AA12345246000000525AAB00FF",
       "expected": {
         "data": {
-          "channel2": {
+          "otc2": {
             "dataId34": {
               "status": "REFRESHED",
               "value": "1234"
@@ -1321,7 +1321,7 @@
       "payloadHex": "51000000005101000000510200000051030000005104000000510500000051060000005114000000511500000051300000005164000000517E000000",
       "expected": {
         "data": {
-          "channel1": {
+          "otc1": {
             "masterSlaveStatus": {
               "status": "UNAVAILABLE",
               "value": null
@@ -1382,7 +1382,7 @@
       "expected": {
         "data": {
           "dataloggerTimestamp": 1767225600,
-          "channel2": {
+          "otc2": {
             "masterSlaveStatus": {
               "status": "REFRESHED",
               "value": {
@@ -1476,7 +1476,7 @@
       "expected": {
         "data": {
           "dataloggerTimestamp": 1767225600,
-          "channel1": {
+          "otc1": {
             "boilerFlowWaterTemperature": {
               "status": "REFRESHED",
               "value": 45.5
@@ -1486,7 +1486,7 @@
               "value": null
             }
           },
-          "channel2": {
+          "otc2": {
             "boilerFlowWaterTemperature": {
               "status": "NOT_REFRESHED",
               "value": 60.25
@@ -1506,7 +1506,7 @@
       "payloadHex": "5100AB0000527FAA0102",
       "expected": {
         "data": {
-          "channel1": {
+          "otc1": {
             "masterSlaveStatus": {
               "status": "NOT_REFRESHED",
               "value": {
@@ -1529,7 +1529,7 @@
               }
             }
           },
-          "channel2": {
+          "otc2": {
             "slaveProductVersion": {
               "status": "REFRESHED",
               "value": {
@@ -1548,7 +1548,7 @@
       "payloadHex": "5110AA15805118551234",
       "expected": {
         "data": {
-          "channel1": {
+          "otc1": {
             "roomSetpoint": {
               "status": "REFRESHED",
               "value": 21.5
@@ -1582,7 +1582,7 @@
       "payloadHex": "5110AA15805218",
       "expected": {
         "data": {
-          "channel1": {
+          "otc1": {
             "roomSetpoint": {
               "status": "REFRESHED",
               "value": 21.5
@@ -1644,7 +1644,7 @@
       "payloadHex": "112002112117701124012C11270FA011301F40113103E81132FC1811331770113407D0113507D0",
       "expected": {
         "data": {
-          "channel1": {
+          "otc1": {
             "controlStrategy": "OPENTHERM_MASTER",
             "fixedSetpoint": 60,
             "dewpointOffset": 3,
@@ -1666,7 +1666,7 @@
       "payloadHex": "124001F4124101F41242FED41243012C122280001223800012258000122680001250800012518000",
       "expected": {
         "data": {
-          "channel2": {
+          "otc2": {
             "compensationFactorHigh": 5,
             "compensationFactorLow": 5,
             "compensationMinimum": -3,
@@ -1688,7 +1688,7 @@
       "payloadHex": "3100003101013110038431110384410001413001413101413200413300413400",
       "expected": {
         "data": {
-          "channel1": {
+          "otc1": {
             "operationMode": "PASSTHROUGH",
             "circuitEnabled": "ENABLED",
             "thermostatWatchdogTimeout": 900,
@@ -1710,14 +1710,14 @@
       "payloadHex": "E10000E10100E10200E10300E10500E20000E20100E20200E20300E20500",
       "expected": {
         "data": {
-          "channel1": {
+          "otc1": {
             "configurationAlarm": "NORMAL",
             "boilerCommunicationAlarm": "NORMAL",
             "thermostatCommunicationAlarm": "NORMAL",
             "boilerFaultAlarm": "NORMAL",
             "thermostatSourceWarning": "NORMAL"
           },
-          "channel2": {
+          "otc2": {
             "configurationAlarm": "NORMAL",
             "boilerCommunicationAlarm": "NORMAL",
             "thermostatCommunicationAlarm": "NORMAL",
@@ -1734,11 +1734,11 @@
       "payloadHex": "112003122005310001320000",
       "expected": {
         "data": {
-          "channel1": {
+          "otc1": {
             "controlStrategy": "HEATING_CURVE",
             "operationMode": "CONTROLLER"
           },
-          "channel2": {
+          "otc2": {
             "controlStrategy": "HEATING_CURVE_DEWPOINT_FLOOR",
             "operationMode": "PASSTHROUGH"
           }
@@ -1752,7 +1752,7 @@
       "payloadHex": "3100011120041122FF061125FF88114101F41142FED4115013881151125CE10000",
       "expected": {
         "data": {
-          "channel1": {
+          "otc1": {
             "operationMode": "CONTROLLER",
             "controlStrategy": "HEATING_CURVE_ROOM_COMPENSATION",
             "outsideTemperatureInput": -2.5,
@@ -1773,7 +1773,7 @@
       "payloadHex": "320001122005122207D0122307081224012C1250083412510834",
       "expected": {
         "data": {
-          "channel2": {
+          "otc2": {
             "operationMode": "CONTROLLER",
             "controlStrategy": "HEATING_CURVE_DEWPOINT_FLOOR",
             "outsideTemperatureInput": 20,
@@ -1792,7 +1792,7 @@
       "payloadHex": "112006112680001150800011510FA0E10006",
       "expected": {
         "data": {
-          "channel1": {
+          "otc1": {
             "controlStrategy": "EXTERNAL_HEAT_DEMAND",
             "externalHeatDemand": null,
             "heatingCurveValue": null,
@@ -1809,7 +1809,7 @@
       "payloadHex": "122006122615AE125115AE",
       "expected": {
         "data": {
-          "channel2": {
+          "otc2": {
             "controlStrategy": "EXTERNAL_HEAT_DEMAND",
             "externalHeatDemand": 55.5,
             "calculatedBoilerSetpoint": 55.5
@@ -1824,7 +1824,7 @@
       "payloadHex": "31000111200241000011510FA0E10000E10501",
       "expected": {
         "data": {
-          "channel1": {
+          "otc1": {
             "operationMode": "CONTROLLER",
             "controlStrategy": "OPENTHERM_MASTER",
             "thermostatEnabled": "DISABLED",
@@ -1842,7 +1842,7 @@
       "payloadHex": "122001122115AE125115AE",
       "expected": {
         "data": {
-          "channel2": {
+          "otc2": {
             "controlStrategy": "FIXED_SETPOINT",
             "fixedSetpoint": 55.5,
             "calculatedBoilerSetpoint": 55.5
@@ -1857,7 +1857,7 @@
       "payloadHex": "320100125080001251800052000000005219000000E20100E20200",
       "expected": {
         "data": {
-          "channel2": {
+          "otc2": {
             "circuitEnabled": "DISABLED",
             "heatingCurveValue": null,
             "calculatedBoilerSetpoint": null,
@@ -1882,7 +1882,7 @@
       "payloadHex": "1132F06011341770112127101125EC78122513881142D8F0114327101140FE0C1141FFCE3110003C3111FFFF11270001122407D0",
       "expected": {
         "data": {
-          "channel1": {
+          "otc1": {
             "heatingCurveOutsideTemperature1": -40,
             "heatingCurveOutsideTemperature2": 60,
             "fixedSetpoint": 100,
@@ -1895,7 +1895,7 @@
             "boilerWatchdogTimeout": 65535,
             "defaultBoilerSetpoint": 0.01
           },
-          "channel2": {
+          "otc2": {
             "deltaRoomTemperatureInput": 50,
             "dewpointOffset": 20
           }
@@ -1909,7 +1909,7 @@
       "payloadHex": "1122FFFF1123FF9C1125FFFF",
       "expected": {
         "data": {
-          "channel1": {
+          "otc1": {
             "outsideTemperatureInput": -0.01,
             "dewpointTemperatureInput": -1,
             "deltaRoomTemperatureInput": -0.01
@@ -1924,14 +1924,14 @@
       "payloadHex": "112007122000310002E10003E10102E20502410002",
       "expected": {
         "data": {
-          "channel1": {
+          "otc1": {
             "controlStrategy": "UNKNOWN (7)",
             "operationMode": "UNKNOWN (2)",
             "configurationAlarm": "UNKNOWN (3)",
             "boilerCommunicationAlarm": "UNKNOWN (2)",
             "thermostatEnabled": "UNKNOWN (2)"
           },
-          "channel2": {
+          "otc2": {
             "controlStrategy": "UNKNOWN (0)",
             "thermostatSourceWarning": "UNKNOWN (2)"
           }
@@ -1945,7 +1945,7 @@
       "payloadHex": "E10001",
       "expected": {
         "data": {
-          "channel1": {
+          "otc1": {
             "configurationAlarm": "UNKNOWN (1)"
           }
         }
@@ -1960,10 +1960,10 @@
         "data": {
           "firmwareVersion": "v1.0",
           "adr": "ENABLED",
-          "channel1": {
+          "otc1": {
             "controlStrategy": "HEATING_CURVE"
           },
-          "channel2": {
+          "otc2": {
             "boilerFlowWaterTemperature": {
               "status": "REFRESHED",
               "value": 45.5
@@ -1980,7 +1980,7 @@
       "expected": {
         "data": {
           "dataloggerTimestamp": 1767225600,
-          "channel1": {
+          "otc1": {
             "configurationAlarm": "OUTSIDE_TEMPERATURE_MISSING"
           }
         }
@@ -1994,7 +1994,7 @@
       "expected": {
         "data": {
           "dataloggerTimestamp": 1767225600,
-          "channel2": {
+          "otc2": {
             "configurationAlarm": "DEWPOINT_TEMPERATURE_MISSING"
           }
         }
@@ -2008,7 +2008,7 @@
       "expected": {
         "data": {
           "dataloggerTimestamp": 1767225600,
-          "channel1": {
+          "otc1": {
             "configurationAlarm": "DELTA_ROOM_TEMPERATURE_MISSING"
           }
         }
@@ -2022,7 +2022,7 @@
       "expected": {
         "data": {
           "dataloggerTimestamp": 1767225600,
-          "channel2": {
+          "otc2": {
             "configurationAlarm": "EXTERNAL_HEAT_DEMAND_MISSING"
           }
         }
@@ -2036,11 +2036,11 @@
       "expected": {
         "data": {
           "dataloggerTimestamp": 1767225600,
-          "channel1": {
+          "otc1": {
             "boilerCommunicationAlarm": "ALARM",
             "thermostatCommunicationAlarm": "ALARM"
           },
-          "channel2": {
+          "otc2": {
             "boilerCommunicationAlarm": "ALARM",
             "thermostatCommunicationAlarm": "NORMAL"
           }
@@ -2055,7 +2055,7 @@
       "expected": {
         "data": {
           "dataloggerTimestamp": 1767225600,
-          "channel1": {
+          "otc1": {
             "boilerFaultAlarm": "ALARM",
             "applicationFaults": {
               "status": "REFRESHED",
@@ -2083,7 +2083,7 @@
       "expected": {
         "data": {
           "dataloggerTimestamp": 1767225600,
-          "channel2": {
+          "otc2": {
             "boilerFaultAlarm": "ALARM",
             "applicationFaults": {
               "status": "UNAVAILABLE",
@@ -2101,7 +2101,7 @@
       "expected": {
         "data": {
           "dataloggerTimestamp": 1767225600,
-          "channel1": {
+          "otc1": {
             "boilerFaultAlarm": "ALARM",
             "applicationFaults": {
               "status": "NOT_REFRESHED",
@@ -2130,7 +2130,7 @@
       "expected": {
         "data": {
           "dataloggerTimestamp": 1767225600,
-          "channel2": {
+          "otc2": {
             "boilerFaultAlarm": "NORMAL"
           }
         }
@@ -2144,7 +2144,7 @@
       "expected": {
         "data": {
           "dataloggerTimestamp": 1767225600,
-          "channel2": {
+          "otc2": {
             "thermostatSourceWarning": "NORMAL"
           }
         }
@@ -2158,7 +2158,7 @@
       "expected": {
         "data": {
           "dataloggerTimestamp": 1767225600,
-          "channel1": {
+          "otc1": {
             "configurationAlarm": "OUTSIDE_TEMPERATURE_MISSING",
             "boilerCommunicationAlarm": "ALARM",
             "thermostatCommunicationAlarm": "ALARM",
@@ -2179,7 +2179,7 @@
             },
             "thermostatSourceWarning": "WARNING"
           },
-          "channel2": {
+          "otc2": {
             "configurationAlarm": "DEWPOINT_TEMPERATURE_MISSING",
             "boilerCommunicationAlarm": "ALARM",
             "thermostatCommunicationAlarm": "NORMAL",
@@ -2211,7 +2211,7 @@
       "expected": {
         "data": {
           "dataloggerTimestamp": 1767225600,
-          "channel1": {
+          "otc1": {
             "configurationAlarm": "NORMAL",
             "boilerCommunicationAlarm": "NORMAL",
             "thermostatCommunicationAlarm": "NORMAL",
@@ -2517,7 +2517,7 @@
           "modbusMode": 0,
           "modbusBaudRate": 9600,
           "modbusAddress": 10,
-          "channel1": {
+          "otc1": {
             "boilerFlowWaterTemperature": {
               "status": "REFRESHED",
               "value": 45.5
@@ -2624,11 +2624,11 @@
       "expected": {
         "data": {
           "openThermPortPairing": "CROSSED",
-          "channel1": {
+          "otc1": {
             "operationMode": "PASSTHROUGH",
             "circuitEnabled": "ENABLED"
           },
-          "channel2": {
+          "otc2": {
             "operationMode": "PASSTHROUGH",
             "circuitEnabled": "ENABLED"
           }
@@ -2644,13 +2644,13 @@
         "data": {
           "dataloggerTimestamp": 1767225600,
           "openThermPortPairing": "CROSSED",
-          "channel1": {
+          "otc1": {
             "roomTemperature": {
               "status": "REFRESHED",
               "value": 20
             }
           },
-          "channel2": {
+          "otc2": {
             "roomTemperature": {
               "status": "REFRESHED",
               "value": 19.5
@@ -2666,7 +2666,7 @@
       "payloadHex": "3101013050",
       "expected": {
         "data": {
-          "channel1": {
+          "otc1": {
             "circuitEnabled": "ENABLED"
           },
           "error": "Payload too short for register 0x3050 at index 3"
@@ -2731,7 +2731,7 @@
           "dataloggerTimestamp": 1767225600,
           "loraAntennaPath": "INTERNAL",
           "joinStatus": "ONLINE",
-          "channel1": {
+          "otc1": {
             "roomTemperature": {
               "status": "REFRESHED",
               "value": 20
@@ -2819,10 +2819,10 @@
       "payloadHex": "311201321200",
       "expected": {
         "data": {
-          "channel1": {
+          "otc1": {
             "thermostatPresent": "PRESENT"
           },
-          "channel2": {
+          "otc2": {
             "thermostatPresent": "NOT_PRESENT"
           }
         }
@@ -2835,7 +2835,7 @@
       "payloadHex": "3200003201013210038432110384321201420000",
       "expected": {
         "data": {
-          "channel2": {
+          "otc2": {
             "operationMode": "PASSTHROUGH",
             "circuitEnabled": "ENABLED",
             "thermostatWatchdogTimeout": 900,
@@ -2853,7 +2853,7 @@
       "payloadHex": "311202",
       "expected": {
         "data": {
-          "channel1": {
+          "otc1": {
             "thermostatPresent": "UNKNOWN (2)"
           }
         }
@@ -2867,11 +2867,11 @@
       "expected": {
         "data": {
           "dataloggerTimestamp": 1767225600,
-          "channel1": {
+          "otc1": {
             "thermostatPresent": "NOT_PRESENT",
             "thermostatCommunicationAlarm": "ALARM"
           },
-          "channel2": {
+          "otc2": {
             "thermostatPresent": "PRESENT",
             "thermostatCommunicationAlarm": "NORMAL"
           }
@@ -2885,7 +2885,7 @@
       "payloadHex": "3101013112",
       "expected": {
         "data": {
-          "channel1": {
+          "otc1": {
             "circuitEnabled": "ENABLED"
           },
           "error": "Payload too short for register 0x3112 at index 3"
@@ -2916,7 +2916,7 @@
       "payloadHex": "311201311301",
       "expected": {
         "data": {
-          "channel1": {
+          "otc1": {
             "thermostatPresent": "PRESENT"
           },
           "error": "Unknown register 0x3113 at index 3"
@@ -2933,10 +2933,10 @@
       "payloadHex": "314002324000",
       "expected": {
         "data": {
-          "channel1": {
+          "otc1": {
             "boilerReset": "COMPLETED"
           },
-          "channel2": {
+          "otc2": {
             "boilerReset": "NONE"
           }
         }
@@ -2949,10 +2949,10 @@
       "payloadHex": "314001324003",
       "expected": {
         "data": {
-          "channel1": {
+          "otc1": {
             "boilerReset": "PENDING"
           },
-          "channel2": {
+          "otc2": {
             "boilerReset": "REFUSED"
           }
         }
@@ -2965,10 +2965,10 @@
       "payloadHex": "314004324005",
       "expected": {
         "data": {
-          "channel1": {
+          "otc1": {
             "boilerReset": "NOT_SUPPORTED"
           },
-          "channel2": {
+          "otc2": {
             "boilerReset": "NO_ANSWER"
           }
         }
@@ -2981,7 +2981,7 @@
       "payloadHex": "314006",
       "expected": {
         "data": {
-          "channel1": {
+          "otc1": {
             "boilerReset": "UNKNOWN (6)"
           }
         }
@@ -2994,7 +2994,7 @@
       "payloadHex": "310000310101311201314002E10300",
       "expected": {
         "data": {
-          "channel1": {
+          "otc1": {
             "operationMode": "PASSTHROUGH",
             "circuitEnabled": "ENABLED",
             "thermostatPresent": "PRESENT",
@@ -3012,7 +3012,7 @@
       "expected": {
         "data": {
           "dataloggerTimestamp": 1767225600,
-          "channel1": {
+          "otc1": {
             "boilerReset": "REFUSED",
             "boilerFaultAlarm": "ALARM"
           }
@@ -3026,7 +3026,7 @@
       "payloadHex": "3101013140",
       "expected": {
         "data": {
-          "channel1": {
+          "otc1": {
             "circuitEnabled": "ENABLED"
           },
           "error": "Payload too short for register 0x3140 at index 3"
@@ -3057,7 +3057,7 @@
       "payloadHex": "324002324101",
       "expected": {
         "data": {
-          "channel2": {
+          "otc2": {
             "boilerReset": "COMPLETED"
           },
           "error": "Unknown register 0x3241 at index 3"
@@ -3899,14 +3899,14 @@
           "Mode": 0,
           "Status": 1,
           "Registers": [
-            "channel1.roomSetpoint",
-            "channel1.relativeModulationLevel",
-            "channel1.centralHeatingWaterPressure",
-            "channel1.roomTemperature",
-            "channel1.boilerFlowWaterTemperature",
-            "channel1.domesticHotWaterTemperature",
-            "channel1.outsideTemperature",
-            "channel1.returnWaterTemperature"
+            "otc1.roomSetpoint",
+            "otc1.relativeModulationLevel",
+            "otc1.centralHeatingWaterPressure",
+            "otc1.roomTemperature",
+            "otc1.boilerFlowWaterTemperature",
+            "otc1.domesticHotWaterTemperature",
+            "otc1.outsideTemperature",
+            "otc1.returnWaterTemperature"
           ]
         }
       },
@@ -4035,17 +4035,17 @@
         "Type": "Periodic",
         "Periodic": {
           "Registers": [
-            "channel1.roomTemperature",
-            "channel1.roomTemperature",
-            "channel1.roomTemperature",
-            "channel1.roomTemperature",
-            "channel1.roomTemperature",
-            "channel1.roomTemperature",
-            "channel1.roomTemperature",
-            "channel1.roomTemperature",
-            "channel1.roomTemperature",
-            "channel1.roomTemperature",
-            "channel1.roomTemperature"
+            "otc1.roomTemperature",
+            "otc1.roomTemperature",
+            "otc1.roomTemperature",
+            "otc1.roomTemperature",
+            "otc1.roomTemperature",
+            "otc1.roomTemperature",
+            "otc1.roomTemperature",
+            "otc1.roomTemperature",
+            "otc1.roomTemperature",
+            "otc1.roomTemperature",
+            "otc1.roomTemperature"
           ]
         }
       },
@@ -4136,7 +4136,7 @@
         "Type": "Config",
         "Config": [
           {
-            "Param": "channel1.controlStrategy",
+            "Param": "otc1.controlStrategy",
             "Value": 3
           }
         ]
@@ -4153,7 +4153,7 @@
         "Type": "Config",
         "Config": [
           {
-            "Param": "channel2.controlStrategy",
+            "Param": "otc2.controlStrategy",
             "Value": "HEATING_CURVE_DEWPOINT_FLOOR"
           }
         ]
@@ -4170,27 +4170,27 @@
         "Type": "Config",
         "Config": [
           {
-            "Param": "channel1.controlStrategy",
+            "Param": "otc1.controlStrategy",
             "Value": "FIXED_SETPOINT"
           },
           {
-            "Param": "channel1.controlStrategy",
+            "Param": "otc1.controlStrategy",
             "Value": "OPENTHERM_MASTER"
           },
           {
-            "Param": "channel1.controlStrategy",
+            "Param": "otc1.controlStrategy",
             "Value": "HEATING_CURVE"
           },
           {
-            "Param": "channel1.controlStrategy",
+            "Param": "otc1.controlStrategy",
             "Value": "HEATING_CURVE_ROOM_COMPENSATION"
           },
           {
-            "Param": "channel1.controlStrategy",
+            "Param": "otc1.controlStrategy",
             "Value": "HEATING_CURVE_DEWPOINT_FLOOR"
           },
           {
-            "Param": "channel1.controlStrategy",
+            "Param": "otc1.controlStrategy",
             "Value": "EXTERNAL_HEAT_DEMAND"
           }
         ]
@@ -4207,7 +4207,7 @@
         "Type": "Config",
         "Config": [
           {
-            "Param": "channel1.controlStrategy",
+            "Param": "otc1.controlStrategy",
             "Value": 0
           }
         ]
@@ -4216,7 +4216,7 @@
         "fPort": 50,
         "bytes": "",
         "errors": [
-          "Invalid data in the command: please check channel1.controlStrategy in the command"
+          "Invalid data in the command: please check otc1.controlStrategy in the command"
         ]
       }
     },
@@ -4227,7 +4227,7 @@
         "Type": "Config",
         "Config": [
           {
-            "Param": "channel2.controlStrategy",
+            "Param": "otc2.controlStrategy",
             "Value": 7
           }
         ]
@@ -4236,7 +4236,7 @@
         "fPort": 50,
         "bytes": "",
         "errors": [
-          "Invalid data in the command: please check channel2.controlStrategy in the command"
+          "Invalid data in the command: please check otc2.controlStrategy in the command"
         ]
       }
     },
@@ -4247,11 +4247,11 @@
         "Type": "Config",
         "Config": [
           {
-            "Param": "channel1.operationMode",
+            "Param": "otc1.operationMode",
             "Value": "CONTROLLER"
           },
           {
-            "Param": "channel2.operationMode",
+            "Param": "otc2.operationMode",
             "Value": 0
           }
         ]
@@ -4268,11 +4268,11 @@
         "Type": "Config",
         "Config": [
           {
-            "Param": "channel1.operationMode",
+            "Param": "otc1.operationMode",
             "Value": 1
           },
           {
-            "Param": "channel1.controlStrategy",
+            "Param": "otc1.controlStrategy",
             "Value": "HEATING_CURVE"
           }
         ]
@@ -4289,7 +4289,7 @@
         "Type": "Config",
         "Config": [
           {
-            "Param": "channel1.operationMode",
+            "Param": "otc1.operationMode",
             "Value": 2
           }
         ]
@@ -4298,7 +4298,7 @@
         "fPort": 50,
         "bytes": "",
         "errors": [
-          "Invalid data in the command: please check channel1.operationMode in the command"
+          "Invalid data in the command: please check otc1.operationMode in the command"
         ]
       }
     },
@@ -4309,7 +4309,7 @@
         "Type": "Config",
         "Config": [
           {
-            "Param": "channel1.operationMode",
+            "Param": "otc1.operationMode",
             "Value": "GATEWAY"
           }
         ]
@@ -4318,7 +4318,7 @@
         "fPort": 50,
         "bytes": "",
         "errors": [
-          "Invalid data in the command: please check channel1.operationMode in the command"
+          "Invalid data in the command: please check otc1.operationMode in the command"
         ]
       }
     },
@@ -4329,7 +4329,7 @@
         "Type": "Config",
         "Config": [
           {
-            "Param": "channel2.circuitEnabled",
+            "Param": "otc2.circuitEnabled",
             "Value": "DISABLED"
           }
         ]
@@ -4346,7 +4346,7 @@
         "Type": "Config",
         "Config": [
           {
-            "Param": "channel2.circuitEnabled",
+            "Param": "otc2.circuitEnabled",
             "Value": 1
           }
         ]
@@ -4363,7 +4363,7 @@
         "Type": "Config",
         "Config": [
           {
-            "Param": "channel1.circuitEnabled",
+            "Param": "otc1.circuitEnabled",
             "Value": 2
           }
         ]
@@ -4372,7 +4372,7 @@
         "fPort": 50,
         "bytes": "",
         "errors": [
-          "Invalid data in the command: please check channel1.circuitEnabled in the command"
+          "Invalid data in the command: please check otc1.circuitEnabled in the command"
         ]
       }
     },
@@ -4383,11 +4383,11 @@
         "Type": "Config",
         "Config": [
           {
-            "Param": "channel1.thermostatWatchdogTimeout",
+            "Param": "otc1.thermostatWatchdogTimeout",
             "Value": 900
           },
           {
-            "Param": "channel2.boilerWatchdogTimeout",
+            "Param": "otc2.boilerWatchdogTimeout",
             "Value": 900
           }
         ]
@@ -4404,11 +4404,11 @@
         "Type": "Config",
         "Config": [
           {
-            "Param": "channel1.boilerWatchdogTimeout",
+            "Param": "otc1.boilerWatchdogTimeout",
             "Value": 60
           },
           {
-            "Param": "channel2.thermostatWatchdogTimeout",
+            "Param": "otc2.thermostatWatchdogTimeout",
             "Value": 65535
           }
         ]
@@ -4425,7 +4425,7 @@
         "Type": "Config",
         "Config": [
           {
-            "Param": "channel1.boilerWatchdogTimeout",
+            "Param": "otc1.boilerWatchdogTimeout",
             "Value": 59
           }
         ]
@@ -4434,7 +4434,7 @@
         "fPort": 50,
         "bytes": "",
         "errors": [
-          "Invalid data in the command: please check channel1.boilerWatchdogTimeout in the command"
+          "Invalid data in the command: please check otc1.boilerWatchdogTimeout in the command"
         ]
       }
     },
@@ -4445,7 +4445,7 @@
         "Type": "Config",
         "Config": [
           {
-            "Param": "channel1.thermostatWatchdogTimeout",
+            "Param": "otc1.thermostatWatchdogTimeout",
             "Value": 65536
           }
         ]
@@ -4454,7 +4454,7 @@
         "fPort": 50,
         "bytes": "",
         "errors": [
-          "Invalid data in the command: please check channel1.thermostatWatchdogTimeout in the command"
+          "Invalid data in the command: please check otc1.thermostatWatchdogTimeout in the command"
         ]
       }
     },
@@ -4465,7 +4465,7 @@
         "Type": "Config",
         "Config": [
           {
-            "Param": "channel1.thermostatEnabled",
+            "Param": "otc1.thermostatEnabled",
             "Value": "DISABLED"
           }
         ]
@@ -4482,7 +4482,7 @@
         "Type": "Config",
         "Config": [
           {
-            "Param": "channel2.thermostatEnabled",
+            "Param": "otc2.thermostatEnabled",
             "Value": 1
           }
         ]
@@ -4499,23 +4499,23 @@
         "Type": "Config",
         "Config": [
           {
-            "Param": "channel1.boilerCentralHeating",
+            "Param": "otc1.boilerCentralHeating",
             "Value": "ENABLED"
           },
           {
-            "Param": "channel1.boilerDomesticHotWater",
+            "Param": "otc1.boilerDomesticHotWater",
             "Value": 0
           },
           {
-            "Param": "channel1.boilerCooling",
+            "Param": "otc1.boilerCooling",
             "Value": 1
           },
           {
-            "Param": "channel1.boilerOutsideTemperatureCompensation",
+            "Param": "otc1.boilerOutsideTemperatureCompensation",
             "Value": "DISABLED"
           },
           {
-            "Param": "channel1.boilerCentralHeating2",
+            "Param": "otc1.boilerCentralHeating2",
             "Value": 1
           }
         ]
@@ -4532,11 +4532,11 @@
         "Type": "Config",
         "Config": [
           {
-            "Param": "channel2.boilerCentralHeating",
+            "Param": "otc2.boilerCentralHeating",
             "Value": 0
           },
           {
-            "Param": "channel2.boilerCentralHeating2",
+            "Param": "otc2.boilerCentralHeating2",
             "Value": "ENABLED"
           }
         ]
@@ -4553,7 +4553,7 @@
         "Type": "Config",
         "Config": [
           {
-            "Param": "channel2.boilerCooling",
+            "Param": "otc2.boilerCooling",
             "Value": 2
           }
         ]
@@ -4562,7 +4562,7 @@
         "fPort": 50,
         "bytes": "",
         "errors": [
-          "Invalid data in the command: please check channel2.boilerCooling in the command"
+          "Invalid data in the command: please check otc2.boilerCooling in the command"
         ]
       }
     },
@@ -4573,27 +4573,27 @@
         "Type": "Config",
         "Config": [
           {
-            "Param": "channel1.heatingCurveMaximumTemperature",
+            "Param": "otc1.heatingCurveMaximumTemperature",
             "Value": 75
           },
           {
-            "Param": "channel1.heatingCurveMinimumTemperature",
+            "Param": "otc1.heatingCurveMinimumTemperature",
             "Value": 15
           },
           {
-            "Param": "channel1.heatingCurveOutsideTemperature1",
+            "Param": "otc1.heatingCurveOutsideTemperature1",
             "Value": -12
           },
           {
-            "Param": "channel1.heatingCurveSupplyTemperature1",
+            "Param": "otc1.heatingCurveSupplyTemperature1",
             "Value": 65
           },
           {
-            "Param": "channel1.heatingCurveOutsideTemperature2",
+            "Param": "otc1.heatingCurveOutsideTemperature2",
             "Value": 18
           },
           {
-            "Param": "channel1.heatingCurveSupplyTemperature2",
+            "Param": "otc1.heatingCurveSupplyTemperature2",
             "Value": 25
           }
         ]
@@ -4610,43 +4610,43 @@
         "Type": "Config",
         "Config": [
           {
-            "Param": "channel2.heatingCurveMaximumTemperature",
+            "Param": "otc2.heatingCurveMaximumTemperature",
             "Value": 80
           },
           {
-            "Param": "channel2.heatingCurveMinimumTemperature",
+            "Param": "otc2.heatingCurveMinimumTemperature",
             "Value": 10
           },
           {
-            "Param": "channel2.heatingCurveOutsideTemperature1",
+            "Param": "otc2.heatingCurveOutsideTemperature1",
             "Value": -10
           },
           {
-            "Param": "channel2.heatingCurveSupplyTemperature1",
+            "Param": "otc2.heatingCurveSupplyTemperature1",
             "Value": 60
           },
           {
-            "Param": "channel2.heatingCurveOutsideTemperature2",
+            "Param": "otc2.heatingCurveOutsideTemperature2",
             "Value": 20
           },
           {
-            "Param": "channel2.heatingCurveSupplyTemperature2",
+            "Param": "otc2.heatingCurveSupplyTemperature2",
             "Value": 20
           },
           {
-            "Param": "channel2.compensationFactorHigh",
+            "Param": "otc2.compensationFactorHigh",
             "Value": 5
           },
           {
-            "Param": "channel2.compensationFactorLow",
+            "Param": "otc2.compensationFactorLow",
             "Value": 5
           },
           {
-            "Param": "channel2.compensationMinimum",
+            "Param": "otc2.compensationMinimum",
             "Value": -3
           },
           {
-            "Param": "channel2.compensationMaximum",
+            "Param": "otc2.compensationMaximum",
             "Value": 3
           }
         ]
@@ -4663,7 +4663,7 @@
         "Type": "Config",
         "Config": [
           {
-            "Param": "channel1.fixedSetpoint",
+            "Param": "otc1.fixedSetpoint",
             "Value": 55.5
           }
         ]
@@ -4680,11 +4680,11 @@
         "Type": "Config",
         "Config": [
           {
-            "Param": "channel1.fixedSetpoint",
+            "Param": "otc1.fixedSetpoint",
             "Value": 0
           },
           {
-            "Param": "channel2.heatingCurveMaximumTemperature",
+            "Param": "otc2.heatingCurveMaximumTemperature",
             "Value": 100
           }
         ]
@@ -4701,15 +4701,15 @@
         "Type": "Config",
         "Config": [
           {
-            "Param": "channel1.heatingCurveOutsideTemperature1",
+            "Param": "otc1.heatingCurveOutsideTemperature1",
             "Value": -40
           },
           {
-            "Param": "channel2.outsideTemperatureInput",
+            "Param": "otc2.outsideTemperatureInput",
             "Value": 60
           },
           {
-            "Param": "channel1.dewpointTemperatureInput",
+            "Param": "otc1.dewpointTemperatureInput",
             "Value": -40
           }
         ]
@@ -4726,11 +4726,11 @@
         "Type": "Config",
         "Config": [
           {
-            "Param": "channel1.defaultBoilerSetpoint",
+            "Param": "otc1.defaultBoilerSetpoint",
             "Value": 0.01
           },
           {
-            "Param": "channel2.defaultBoilerSetpoint",
+            "Param": "otc2.defaultBoilerSetpoint",
             "Value": 100
           }
         ]
@@ -4747,7 +4747,7 @@
         "Type": "Config",
         "Config": [
           {
-            "Param": "channel1.defaultBoilerSetpoint",
+            "Param": "otc1.defaultBoilerSetpoint",
             "Value": 0
           }
         ]
@@ -4756,7 +4756,7 @@
         "fPort": 50,
         "bytes": "",
         "errors": [
-          "Invalid data in the command: please check channel1.defaultBoilerSetpoint in the command"
+          "Invalid data in the command: please check otc1.defaultBoilerSetpoint in the command"
         ]
       }
     },
@@ -4767,7 +4767,7 @@
         "Type": "Config",
         "Config": [
           {
-            "Param": "channel2.defaultBoilerSetpoint",
+            "Param": "otc2.defaultBoilerSetpoint",
             "Value": 100.01
           }
         ]
@@ -4776,7 +4776,7 @@
         "fPort": 50,
         "bytes": "",
         "errors": [
-          "Invalid data in the command: please check channel2.defaultBoilerSetpoint in the command"
+          "Invalid data in the command: please check otc2.defaultBoilerSetpoint in the command"
         ]
       }
     },
@@ -4787,7 +4787,7 @@
         "Type": "Config",
         "Config": [
           {
-            "Param": "channel1.fixedSetpoint",
+            "Param": "otc1.fixedSetpoint",
             "Value": 100.01
           }
         ]
@@ -4796,7 +4796,7 @@
         "fPort": 50,
         "bytes": "",
         "errors": [
-          "Invalid data in the command: please check channel1.fixedSetpoint in the command"
+          "Invalid data in the command: please check otc1.fixedSetpoint in the command"
         ]
       }
     },
@@ -4807,7 +4807,7 @@
         "Type": "Config",
         "Config": [
           {
-            "Param": "channel1.heatingCurveMinimumTemperature",
+            "Param": "otc1.heatingCurveMinimumTemperature",
             "Value": -0.01
           }
         ]
@@ -4816,7 +4816,7 @@
         "fPort": 50,
         "bytes": "",
         "errors": [
-          "Invalid data in the command: please check channel1.heatingCurveMinimumTemperature in the command"
+          "Invalid data in the command: please check otc1.heatingCurveMinimumTemperature in the command"
         ]
       }
     },
@@ -4827,7 +4827,7 @@
         "Type": "Config",
         "Config": [
           {
-            "Param": "channel2.heatingCurveSupplyTemperature2",
+            "Param": "otc2.heatingCurveSupplyTemperature2",
             "Value": 101
           }
         ]
@@ -4836,7 +4836,7 @@
         "fPort": 50,
         "bytes": "",
         "errors": [
-          "Invalid data in the command: please check channel2.heatingCurveSupplyTemperature2 in the command"
+          "Invalid data in the command: please check otc2.heatingCurveSupplyTemperature2 in the command"
         ]
       }
     },
@@ -4847,7 +4847,7 @@
         "Type": "Config",
         "Config": [
           {
-            "Param": "channel1.heatingCurveOutsideTemperature2",
+            "Param": "otc1.heatingCurveOutsideTemperature2",
             "Value": -40.01
           }
         ]
@@ -4856,7 +4856,7 @@
         "fPort": 50,
         "bytes": "",
         "errors": [
-          "Invalid data in the command: please check channel1.heatingCurveOutsideTemperature2 in the command"
+          "Invalid data in the command: please check otc1.heatingCurveOutsideTemperature2 in the command"
         ]
       }
     },
@@ -4867,11 +4867,11 @@
         "Type": "Config",
         "Config": [
           {
-            "Param": "channel1.dewpointOffset",
+            "Param": "otc1.dewpointOffset",
             "Value": 3.5
           },
           {
-            "Param": "channel2.dewpointOffset",
+            "Param": "otc2.dewpointOffset",
             "Value": 20
           }
         ]
@@ -4888,7 +4888,7 @@
         "Type": "Config",
         "Config": [
           {
-            "Param": "channel1.dewpointOffset",
+            "Param": "otc1.dewpointOffset",
             "Value": 0
           }
         ]
@@ -4905,7 +4905,7 @@
         "Type": "Config",
         "Config": [
           {
-            "Param": "channel1.dewpointOffset",
+            "Param": "otc1.dewpointOffset",
             "Value": -0.01
           }
         ]
@@ -4914,7 +4914,7 @@
         "fPort": 50,
         "bytes": "",
         "errors": [
-          "Invalid data in the command: please check channel1.dewpointOffset in the command"
+          "Invalid data in the command: please check otc1.dewpointOffset in the command"
         ]
       }
     },
@@ -4925,7 +4925,7 @@
         "Type": "Config",
         "Config": [
           {
-            "Param": "channel2.dewpointOffset",
+            "Param": "otc2.dewpointOffset",
             "Value": 20.01
           }
         ]
@@ -4934,7 +4934,7 @@
         "fPort": 50,
         "bytes": "",
         "errors": [
-          "Invalid data in the command: please check channel2.dewpointOffset in the command"
+          "Invalid data in the command: please check otc2.dewpointOffset in the command"
         ]
       }
     },
@@ -4945,7 +4945,7 @@
         "Type": "Config",
         "Config": [
           {
-            "Param": "channel1.dewpointOffset",
+            "Param": "otc1.dewpointOffset",
             "Value": null
           }
         ]
@@ -4954,7 +4954,7 @@
         "fPort": 50,
         "bytes": "",
         "errors": [
-          "Invalid data in the command: please check channel1.dewpointOffset in the command"
+          "Invalid data in the command: please check otc1.dewpointOffset in the command"
         ]
       }
     },
@@ -4965,19 +4965,19 @@
         "Type": "Config",
         "Config": [
           {
-            "Param": "channel1.outsideTemperatureInput",
+            "Param": "otc1.outsideTemperatureInput",
             "Value": -5.25
           },
           {
-            "Param": "channel1.dewpointTemperatureInput",
+            "Param": "otc1.dewpointTemperatureInput",
             "Value": 12.3
           },
           {
-            "Param": "channel1.deltaRoomTemperatureInput",
+            "Param": "otc1.deltaRoomTemperatureInput",
             "Value": -1.2
           },
           {
-            "Param": "channel2.externalHeatDemand",
+            "Param": "otc2.externalHeatDemand",
             "Value": 55
           }
         ]
@@ -4994,11 +4994,11 @@
         "Type": "Config",
         "Config": [
           {
-            "Param": "channel1.deltaRoomTemperatureInput",
+            "Param": "otc1.deltaRoomTemperatureInput",
             "Value": -50
           },
           {
-            "Param": "channel2.deltaRoomTemperatureInput",
+            "Param": "otc2.deltaRoomTemperatureInput",
             "Value": 50
           }
         ]
@@ -5015,11 +5015,11 @@
         "Type": "Config",
         "Config": [
           {
-            "Param": "channel1.outsideTemperatureInput",
+            "Param": "otc1.outsideTemperatureInput",
             "Value": -0.01
           },
           {
-            "Param": "channel2.deltaRoomTemperatureInput",
+            "Param": "otc2.deltaRoomTemperatureInput",
             "Value": -0.01
           }
         ]
@@ -5036,19 +5036,19 @@
         "Type": "Config",
         "Config": [
           {
-            "Param": "channel1.outsideTemperatureInput",
+            "Param": "otc1.outsideTemperatureInput",
             "Value": null
           },
           {
-            "Param": "channel1.dewpointTemperatureInput",
+            "Param": "otc1.dewpointTemperatureInput",
             "Value": null
           },
           {
-            "Param": "channel2.deltaRoomTemperatureInput",
+            "Param": "otc2.deltaRoomTemperatureInput",
             "Value": null
           },
           {
-            "Param": "channel2.externalHeatDemand",
+            "Param": "otc2.externalHeatDemand",
             "Value": null
           }
         ]
@@ -5065,7 +5065,7 @@
         "Type": "Config",
         "Config": [
           {
-            "Param": "channel1.outsideTemperatureInput",
+            "Param": "otc1.outsideTemperatureInput",
             "Value": 60.01
           }
         ]
@@ -5074,7 +5074,7 @@
         "fPort": 50,
         "bytes": "",
         "errors": [
-          "Invalid data in the command: please check channel1.outsideTemperatureInput in the command"
+          "Invalid data in the command: please check otc1.outsideTemperatureInput in the command"
         ]
       }
     },
@@ -5085,7 +5085,7 @@
         "Type": "Config",
         "Config": [
           {
-            "Param": "channel2.dewpointTemperatureInput",
+            "Param": "otc2.dewpointTemperatureInput",
             "Value": -40.01
           }
         ]
@@ -5094,7 +5094,7 @@
         "fPort": 50,
         "bytes": "",
         "errors": [
-          "Invalid data in the command: please check channel2.dewpointTemperatureInput in the command"
+          "Invalid data in the command: please check otc2.dewpointTemperatureInput in the command"
         ]
       }
     },
@@ -5105,7 +5105,7 @@
         "Type": "Config",
         "Config": [
           {
-            "Param": "channel1.deltaRoomTemperatureInput",
+            "Param": "otc1.deltaRoomTemperatureInput",
             "Value": 50.01
           }
         ]
@@ -5114,7 +5114,7 @@
         "fPort": 50,
         "bytes": "",
         "errors": [
-          "Invalid data in the command: please check channel1.deltaRoomTemperatureInput in the command"
+          "Invalid data in the command: please check otc1.deltaRoomTemperatureInput in the command"
         ]
       }
     },
@@ -5125,7 +5125,7 @@
         "Type": "Config",
         "Config": [
           {
-            "Param": "channel2.externalHeatDemand",
+            "Param": "otc2.externalHeatDemand",
             "Value": -0.01
           }
         ]
@@ -5134,7 +5134,7 @@
         "fPort": 50,
         "bytes": "",
         "errors": [
-          "Invalid data in the command: please check channel2.externalHeatDemand in the command"
+          "Invalid data in the command: please check otc2.externalHeatDemand in the command"
         ]
       }
     },
@@ -5145,7 +5145,7 @@
         "Type": "Config",
         "Config": [
           {
-            "Param": "channel1.externalHeatDemand",
+            "Param": "otc1.externalHeatDemand",
             "Value": 100.01
           }
         ]
@@ -5154,7 +5154,7 @@
         "fPort": 50,
         "bytes": "",
         "errors": [
-          "Invalid data in the command: please check channel1.externalHeatDemand in the command"
+          "Invalid data in the command: please check otc1.externalHeatDemand in the command"
         ]
       }
     },
@@ -5165,7 +5165,7 @@
         "Type": "Config",
         "Config": [
           {
-            "Param": "channel1.outsideTemperatureInput",
+            "Param": "otc1.outsideTemperatureInput",
             "Value": -327.68
           }
         ]
@@ -5174,7 +5174,7 @@
         "fPort": 50,
         "bytes": "",
         "errors": [
-          "Invalid data in the command: please check channel1.outsideTemperatureInput in the command"
+          "Invalid data in the command: please check otc1.outsideTemperatureInput in the command"
         ]
       }
     },
@@ -5185,7 +5185,7 @@
         "Type": "Config",
         "Config": [
           {
-            "Param": "channel1.fixedSetpoint",
+            "Param": "otc1.fixedSetpoint",
             "Value": null
           }
         ]
@@ -5194,7 +5194,7 @@
         "fPort": 50,
         "bytes": "",
         "errors": [
-          "Invalid data in the command: please check channel1.fixedSetpoint in the command"
+          "Invalid data in the command: please check otc1.fixedSetpoint in the command"
         ]
       }
     },
@@ -5205,7 +5205,7 @@
         "Type": "Config",
         "Config": [
           {
-            "Param": "channel1.controlStrategy",
+            "Param": "otc1.controlStrategy",
             "Value": null
           }
         ]
@@ -5214,7 +5214,7 @@
         "fPort": 50,
         "bytes": "",
         "errors": [
-          "Invalid data in the command: please check channel1.controlStrategy in the command"
+          "Invalid data in the command: please check otc1.controlStrategy in the command"
         ]
       }
     },
@@ -5225,7 +5225,7 @@
         "Type": "Config",
         "Config": [
           {
-            "Param": "channel1.fixedSetpoint",
+            "Param": "otc1.fixedSetpoint",
             "Value": "55"
           }
         ]
@@ -5234,7 +5234,7 @@
         "fPort": 50,
         "bytes": "",
         "errors": [
-          "Invalid data in the command: please check channel1.fixedSetpoint in the command"
+          "Invalid data in the command: please check otc1.fixedSetpoint in the command"
         ]
       }
     },
@@ -5245,11 +5245,11 @@
         "Type": "Config",
         "Config": [
           {
-            "Param": "channel1.compensationFactorHigh",
+            "Param": "otc1.compensationFactorHigh",
             "Value": 2.5
           },
           {
-            "Param": "channel1.compensationFactorLow",
+            "Param": "otc1.compensationFactorLow",
             "Value": -0.5
           }
         ]
@@ -5266,15 +5266,15 @@
         "Type": "Config",
         "Config": [
           {
-            "Param": "channel2.compensationFactorHigh",
+            "Param": "otc2.compensationFactorHigh",
             "Value": -5
           },
           {
-            "Param": "channel2.compensationFactorLow",
+            "Param": "otc2.compensationFactorLow",
             "Value": 5
           },
           {
-            "Param": "channel1.compensationFactorHigh",
+            "Param": "otc1.compensationFactorHigh",
             "Value": 0
           }
         ]
@@ -5291,7 +5291,7 @@
         "Type": "Config",
         "Config": [
           {
-            "Param": "channel1.compensationFactorHigh",
+            "Param": "otc1.compensationFactorHigh",
             "Value": 0.25
           }
         ]
@@ -5300,7 +5300,7 @@
         "fPort": 50,
         "bytes": "",
         "errors": [
-          "Invalid data in the command: please check channel1.compensationFactorHigh in the command"
+          "Invalid data in the command: please check otc1.compensationFactorHigh in the command"
         ]
       }
     },
@@ -5311,7 +5311,7 @@
         "Type": "Config",
         "Config": [
           {
-            "Param": "channel2.compensationFactorLow",
+            "Param": "otc2.compensationFactorLow",
             "Value": -1.75
           }
         ]
@@ -5320,7 +5320,7 @@
         "fPort": 50,
         "bytes": "",
         "errors": [
-          "Invalid data in the command: please check channel2.compensationFactorLow in the command"
+          "Invalid data in the command: please check otc2.compensationFactorLow in the command"
         ]
       }
     },
@@ -5331,7 +5331,7 @@
         "Type": "Config",
         "Config": [
           {
-            "Param": "channel1.compensationFactorLow",
+            "Param": "otc1.compensationFactorLow",
             "Value": 5.5
           }
         ]
@@ -5340,7 +5340,7 @@
         "fPort": 50,
         "bytes": "",
         "errors": [
-          "Invalid data in the command: please check channel1.compensationFactorLow in the command"
+          "Invalid data in the command: please check otc1.compensationFactorLow in the command"
         ]
       }
     },
@@ -5351,7 +5351,7 @@
         "Type": "Config",
         "Config": [
           {
-            "Param": "channel1.compensationFactorHigh",
+            "Param": "otc1.compensationFactorHigh",
             "Value": -5.5
           }
         ]
@@ -5360,7 +5360,7 @@
         "fPort": 50,
         "bytes": "",
         "errors": [
-          "Invalid data in the command: please check channel1.compensationFactorHigh in the command"
+          "Invalid data in the command: please check otc1.compensationFactorHigh in the command"
         ]
       }
     },
@@ -5371,11 +5371,11 @@
         "Type": "Config",
         "Config": [
           {
-            "Param": "channel1.compensationMinimum",
+            "Param": "otc1.compensationMinimum",
             "Value": -3.5
           },
           {
-            "Param": "channel1.compensationMaximum",
+            "Param": "otc1.compensationMaximum",
             "Value": 3.5
           }
         ]
@@ -5392,11 +5392,11 @@
         "Type": "Config",
         "Config": [
           {
-            "Param": "channel2.compensationMinimum",
+            "Param": "otc2.compensationMinimum",
             "Value": -100
           },
           {
-            "Param": "channel2.compensationMaximum",
+            "Param": "otc2.compensationMaximum",
             "Value": 100
           }
         ]
@@ -5413,7 +5413,7 @@
         "Type": "Config",
         "Config": [
           {
-            "Param": "channel1.compensationMaximum",
+            "Param": "otc1.compensationMaximum",
             "Value": 100.01
           }
         ]
@@ -5422,7 +5422,7 @@
         "fPort": 50,
         "bytes": "",
         "errors": [
-          "Invalid data in the command: please check channel1.compensationMaximum in the command"
+          "Invalid data in the command: please check otc1.compensationMaximum in the command"
         ]
       }
     },
@@ -5433,7 +5433,7 @@
         "Type": "Config",
         "Config": [
           {
-            "Param": "channel2.compensationMinimum",
+            "Param": "otc2.compensationMinimum",
             "Value": -101
           }
         ]
@@ -5442,7 +5442,7 @@
         "fPort": 50,
         "bytes": "",
         "errors": [
-          "Invalid data in the command: please check channel2.compensationMinimum in the command"
+          "Invalid data in the command: please check otc2.compensationMinimum in the command"
         ]
       }
     },
@@ -5453,7 +5453,7 @@
         "Type": "Config",
         "Config": [
           {
-            "Param": "channel1.compensationMinimum",
+            "Param": "otc1.compensationMinimum",
             "Value": -3.004
           }
         ]
@@ -5464,13 +5464,13 @@
       }
     },
     {
-      "name": "config: channel1.heatingCurveValue is read-only",
+      "name": "config: otc1.heatingCurveValue is read-only",
       "input": {
         "fPort": 50,
         "Type": "Config",
         "Config": [
           {
-            "Param": "channel1.heatingCurveValue",
+            "Param": "otc1.heatingCurveValue",
             "Value": 1
           }
         ]
@@ -5479,18 +5479,18 @@
         "fPort": 50,
         "bytes": "",
         "errors": [
-          "Register not writable: please check channel1.heatingCurveValue in the command"
+          "Register not writable: please check otc1.heatingCurveValue in the command"
         ]
       }
     },
     {
-      "name": "config: channel2.calculatedBoilerSetpoint is read-only",
+      "name": "config: otc2.calculatedBoilerSetpoint is read-only",
       "input": {
         "fPort": 50,
         "Type": "Config",
         "Config": [
           {
-            "Param": "channel2.calculatedBoilerSetpoint",
+            "Param": "otc2.calculatedBoilerSetpoint",
             "Value": 1
           }
         ]
@@ -5499,18 +5499,18 @@
         "fPort": 50,
         "bytes": "",
         "errors": [
-          "Register not writable: please check channel2.calculatedBoilerSetpoint in the command"
+          "Register not writable: please check otc2.calculatedBoilerSetpoint in the command"
         ]
       }
     },
     {
-      "name": "config: channel1.configurationAlarm is read-only",
+      "name": "config: otc1.configurationAlarm is read-only",
       "input": {
         "fPort": 50,
         "Type": "Config",
         "Config": [
           {
-            "Param": "channel1.configurationAlarm",
+            "Param": "otc1.configurationAlarm",
             "Value": 1
           }
         ]
@@ -5519,18 +5519,18 @@
         "fPort": 50,
         "bytes": "",
         "errors": [
-          "Register not writable: please check channel1.configurationAlarm in the command"
+          "Register not writable: please check otc1.configurationAlarm in the command"
         ]
       }
     },
     {
-      "name": "config: channel2.boilerCommunicationAlarm is read-only",
+      "name": "config: otc2.boilerCommunicationAlarm is read-only",
       "input": {
         "fPort": 50,
         "Type": "Config",
         "Config": [
           {
-            "Param": "channel2.boilerCommunicationAlarm",
+            "Param": "otc2.boilerCommunicationAlarm",
             "Value": 1
           }
         ]
@@ -5539,18 +5539,18 @@
         "fPort": 50,
         "bytes": "",
         "errors": [
-          "Register not writable: please check channel2.boilerCommunicationAlarm in the command"
+          "Register not writable: please check otc2.boilerCommunicationAlarm in the command"
         ]
       }
     },
     {
-      "name": "config: channel1.thermostatCommunicationAlarm is read-only",
+      "name": "config: otc1.thermostatCommunicationAlarm is read-only",
       "input": {
         "fPort": 50,
         "Type": "Config",
         "Config": [
           {
-            "Param": "channel1.thermostatCommunicationAlarm",
+            "Param": "otc1.thermostatCommunicationAlarm",
             "Value": 1
           }
         ]
@@ -5559,18 +5559,18 @@
         "fPort": 50,
         "bytes": "",
         "errors": [
-          "Register not writable: please check channel1.thermostatCommunicationAlarm in the command"
+          "Register not writable: please check otc1.thermostatCommunicationAlarm in the command"
         ]
       }
     },
     {
-      "name": "config: channel2.boilerFaultAlarm is read-only",
+      "name": "config: otc2.boilerFaultAlarm is read-only",
       "input": {
         "fPort": 50,
         "Type": "Config",
         "Config": [
           {
-            "Param": "channel2.boilerFaultAlarm",
+            "Param": "otc2.boilerFaultAlarm",
             "Value": 1
           }
         ]
@@ -5579,18 +5579,18 @@
         "fPort": 50,
         "bytes": "",
         "errors": [
-          "Register not writable: please check channel2.boilerFaultAlarm in the command"
+          "Register not writable: please check otc2.boilerFaultAlarm in the command"
         ]
       }
     },
     {
-      "name": "config: channel1.thermostatSourceWarning is read-only",
+      "name": "config: otc1.thermostatSourceWarning is read-only",
       "input": {
         "fPort": 50,
         "Type": "Config",
         "Config": [
           {
-            "Param": "channel1.thermostatSourceWarning",
+            "Param": "otc1.thermostatSourceWarning",
             "Value": 1
           }
         ]
@@ -5599,18 +5599,18 @@
         "fPort": 50,
         "bytes": "",
         "errors": [
-          "Register not writable: please check channel1.thermostatSourceWarning in the command"
+          "Register not writable: please check otc1.thermostatSourceWarning in the command"
         ]
       }
     },
     {
-      "name": "config: channel1.boilerFlowWaterTemperature is read-only",
+      "name": "config: otc1.boilerFlowWaterTemperature is read-only",
       "input": {
         "fPort": 50,
         "Type": "Config",
         "Config": [
           {
-            "Param": "channel1.boilerFlowWaterTemperature",
+            "Param": "otc1.boilerFlowWaterTemperature",
             "Value": 1
           }
         ]
@@ -5619,18 +5619,18 @@
         "fPort": 50,
         "bytes": "",
         "errors": [
-          "Register not writable: please check channel1.boilerFlowWaterTemperature in the command"
+          "Register not writable: please check otc1.boilerFlowWaterTemperature in the command"
         ]
       }
     },
     {
-      "name": "config: channel2.dataId34 is read-only",
+      "name": "config: otc2.dataId34 is read-only",
       "input": {
         "fPort": 50,
         "Type": "Config",
         "Config": [
           {
-            "Param": "channel2.dataId34",
+            "Param": "otc2.dataId34",
             "Value": 1
           }
         ]
@@ -5639,7 +5639,7 @@
         "fPort": 50,
         "bytes": "",
         "errors": [
-          "Register not writable: please check channel2.dataId34 in the command"
+          "Register not writable: please check otc2.dataId34 in the command"
         ]
       }
     },
@@ -5664,13 +5664,13 @@
       }
     },
     {
-      "name": "config: unknown name channel3.controlStrategy rejected",
+      "name": "config: unknown name otc3.controlStrategy rejected",
       "input": {
         "fPort": 50,
         "Type": "Config",
         "Config": [
           {
-            "Param": "channel3.controlStrategy",
+            "Param": "otc3.controlStrategy",
             "Value": 1
           }
         ]
@@ -5679,18 +5679,18 @@
         "fPort": 50,
         "bytes": "",
         "errors": [
-          "Register not found in the device registers: please check channel3.controlStrategy in the command"
+          "Register not found in the device registers: please check otc3.controlStrategy in the command"
         ]
       }
     },
     {
-      "name": "config: unknown name channel0.controlStrategy rejected",
+      "name": "config: unknown name otc0.controlStrategy rejected",
       "input": {
         "fPort": 50,
         "Type": "Config",
         "Config": [
           {
-            "Param": "channel0.controlStrategy",
+            "Param": "otc0.controlStrategy",
             "Value": 1
           }
         ]
@@ -5699,18 +5699,18 @@
         "fPort": 50,
         "bytes": "",
         "errors": [
-          "Register not found in the device registers: please check channel0.controlStrategy in the command"
+          "Register not found in the device registers: please check otc0.controlStrategy in the command"
         ]
       }
     },
     {
-      "name": "config: unknown name channel1.adr rejected",
+      "name": "config: unknown name otc1.adr rejected",
       "input": {
         "fPort": 50,
         "Type": "Config",
         "Config": [
           {
-            "Param": "channel1.adr",
+            "Param": "otc1.adr",
             "Value": 1
           }
         ]
@@ -5719,18 +5719,18 @@
         "fPort": 50,
         "bytes": "",
         "errors": [
-          "Register not found in the device registers: please check channel1.adr in the command"
+          "Register not found in the device registers: please check otc1.adr in the command"
         ]
       }
     },
     {
-      "name": "config: unknown name channel1. rejected",
+      "name": "config: unknown name otc1. rejected",
       "input": {
         "fPort": 50,
         "Type": "Config",
         "Config": [
           {
-            "Param": "channel1.",
+            "Param": "otc1.",
             "Value": 1
           }
         ]
@@ -5739,18 +5739,18 @@
         "fPort": 50,
         "bytes": "",
         "errors": [
-          "Register not found in the device registers: please check channel1. in the command"
+          "Register not found in the device registers: please check otc1. in the command"
         ]
       }
     },
     {
-      "name": "config: unknown name channel1controlStrategy rejected",
+      "name": "config: unknown name otc1controlStrategy rejected",
       "input": {
         "fPort": 50,
         "Type": "Config",
         "Config": [
           {
-            "Param": "channel1controlStrategy",
+            "Param": "otc1controlStrategy",
             "Value": 1
           }
         ]
@@ -5759,18 +5759,18 @@
         "fPort": 50,
         "bytes": "",
         "errors": [
-          "Register not found in the device registers: please check channel1controlStrategy in the command"
+          "Register not found in the device registers: please check otc1controlStrategy in the command"
         ]
       }
     },
     {
-      "name": "config: unknown name otc1.controlStrategy rejected",
+      "name": "config: unknown name channel1.controlStrategy rejected",
       "input": {
         "fPort": 50,
         "Type": "Config",
         "Config": [
           {
-            "Param": "otc1.controlStrategy",
+            "Param": "channel1.controlStrategy",
             "Value": 1
           }
         ]
@@ -5779,18 +5779,18 @@
         "fPort": 50,
         "bytes": "",
         "errors": [
-          "Register not found in the device registers: please check otc1.controlStrategy in the command"
+          "Register not found in the device registers: please check channel1.controlStrategy in the command"
         ]
       }
     },
     {
-      "name": "config: unknown name channel12.controlStrategy rejected",
+      "name": "config: unknown name otc12.controlStrategy rejected",
       "input": {
         "fPort": 50,
         "Type": "Config",
         "Config": [
           {
-            "Param": "channel12.controlStrategy",
+            "Param": "otc12.controlStrategy",
             "Value": 1
           }
         ]
@@ -5799,18 +5799,18 @@
         "fPort": 50,
         "bytes": "",
         "errors": [
-          "Register not found in the device registers: please check channel12.controlStrategy in the command"
+          "Register not found in the device registers: please check otc12.controlStrategy in the command"
         ]
       }
     },
     {
-      "name": "config: unknown name Channel1.controlStrategy rejected",
+      "name": "config: unknown name OTC1.controlStrategy rejected",
       "input": {
         "fPort": 50,
         "Type": "Config",
         "Config": [
           {
-            "Param": "Channel1.controlStrategy",
+            "Param": "OTC1.controlStrategy",
             "Value": 1
           }
         ]
@@ -5819,18 +5819,18 @@
         "fPort": 50,
         "bytes": "",
         "errors": [
-          "Register not found in the device registers: please check Channel1.controlStrategy in the command"
+          "Register not found in the device registers: please check OTC1.controlStrategy in the command"
         ]
       }
     },
     {
-      "name": "config: unknown name channel1.boilerSetpointMode rejected",
+      "name": "config: unknown name otc1.boilerSetpointMode rejected",
       "input": {
         "fPort": 50,
         "Type": "Config",
         "Config": [
           {
-            "Param": "channel1.boilerSetpointMode",
+            "Param": "otc1.boilerSetpointMode",
             "Value": 1
           }
         ]
@@ -5839,7 +5839,7 @@
         "fPort": 50,
         "bytes": "",
         "errors": [
-          "Register not found in the device registers: please check channel1.boilerSetpointMode in the command"
+          "Register not found in the device registers: please check otc1.boilerSetpointMode in the command"
         ]
       }
     },
@@ -5864,13 +5864,13 @@
       }
     },
     {
-      "name": "config: unknown name channel1.dataId128 rejected",
+      "name": "config: unknown name otc1.dataId128 rejected",
       "input": {
         "fPort": 50,
         "Type": "Config",
         "Config": [
           {
-            "Param": "channel1.dataId128",
+            "Param": "otc1.dataId128",
             "Value": 1
           }
         ]
@@ -5879,7 +5879,7 @@
         "fPort": 50,
         "bytes": "",
         "errors": [
-          "Register not found in the device registers: please check channel1.dataId128 in the command"
+          "Register not found in the device registers: please check otc1.dataId128 in the command"
         ]
       }
     },
@@ -5894,11 +5894,11 @@
             "Value": 1
           },
           {
-            "Param": "channel1.controlStrategy",
+            "Param": "otc1.controlStrategy",
             "Value": 3
           },
           {
-            "Param": "channel2.operationMode",
+            "Param": "otc2.operationMode",
             "Value": 1
           }
         ]
@@ -5914,10 +5914,10 @@
         "fPort": 100,
         "Type": "Reading",
         "Reading": [
-          "channel1.controlStrategy",
-          "channel2.controlStrategy",
-          "channel1.boilerFlowWaterTemperature",
-          "channel2.dataId34",
+          "otc1.controlStrategy",
+          "otc2.controlStrategy",
+          "otc1.boilerFlowWaterTemperature",
+          "otc2.dataId34",
           "adr"
         ]
       },
@@ -5932,9 +5932,9 @@
         "fPort": 100,
         "Type": "Reading",
         "Reading": [
-          "channel1.dataId0",
-          "channel2.dataId127",
-          "channel1.dataId25"
+          "otc1.dataId0",
+          "otc2.dataId127",
+          "otc1.dataId25"
         ]
       },
       "expected": {
@@ -5943,87 +5943,87 @@
       }
     },
     {
-      "name": "reading: channel1.dataId128 rejected",
+      "name": "reading: otc1.dataId128 rejected",
       "input": {
         "fPort": 100,
         "Type": "Reading",
         "Reading": [
-          "channel1.dataId128"
+          "otc1.dataId128"
         ]
       },
       "expected": {
         "fPort": 100,
         "bytes": "",
         "errors": [
-          "Register not found in the device registers: please check channel1.dataId128 in the command"
+          "Register not found in the device registers: please check otc1.dataId128 in the command"
         ]
       }
     },
     {
-      "name": "reading: channel1.dataId05 rejected",
+      "name": "reading: otc1.dataId05 rejected",
       "input": {
         "fPort": 100,
         "Type": "Reading",
         "Reading": [
-          "channel1.dataId05"
+          "otc1.dataId05"
         ]
       },
       "expected": {
         "fPort": 100,
         "bytes": "",
         "errors": [
-          "Register not found in the device registers: please check channel1.dataId05 in the command"
+          "Register not found in the device registers: please check otc1.dataId05 in the command"
         ]
       }
     },
     {
-      "name": "reading: channel1.dataId rejected",
+      "name": "reading: otc1.dataId rejected",
       "input": {
         "fPort": 100,
         "Type": "Reading",
         "Reading": [
-          "channel1.dataId"
+          "otc1.dataId"
         ]
       },
       "expected": {
         "fPort": 100,
         "bytes": "",
         "errors": [
-          "Register not found in the device registers: please check channel1.dataId in the command"
+          "Register not found in the device registers: please check otc1.dataId in the command"
         ]
       }
     },
     {
-      "name": "reading: channel2.dataId-1 rejected",
+      "name": "reading: otc2.dataId-1 rejected",
       "input": {
         "fPort": 100,
         "Type": "Reading",
         "Reading": [
-          "channel2.dataId-1"
+          "otc2.dataId-1"
         ]
       },
       "expected": {
         "fPort": 100,
         "bytes": "",
         "errors": [
-          "Register not found in the device registers: please check channel2.dataId-1 in the command"
+          "Register not found in the device registers: please check otc2.dataId-1 in the command"
         ]
       }
     },
     {
-      "name": "reading: channel1.dataIdA rejected",
+      "name": "reading: otc1.dataIdA rejected",
       "input": {
         "fPort": 100,
         "Type": "Reading",
         "Reading": [
-          "channel1.dataIdA"
+          "otc1.dataIdA"
         ]
       },
       "expected": {
         "fPort": 100,
         "bytes": "",
         "errors": [
-          "Register not found in the device registers: please check channel1.dataIdA in the command"
+          "Register not found in the device registers: please check otc1.dataIdA in the command"
         ]
       }
     },
@@ -6045,19 +6045,19 @@
       }
     },
     {
-      "name": "reading: channel1.boilerTemperature rejected",
+      "name": "reading: otc1.boilerTemperature rejected",
       "input": {
         "fPort": 100,
         "Type": "Reading",
         "Reading": [
-          "channel1.boilerTemperature"
+          "otc1.boilerTemperature"
         ]
       },
       "expected": {
         "fPort": 100,
         "bytes": "",
         "errors": [
-          "Register not found in the device registers: please check channel1.boilerTemperature in the command"
+          "Register not found in the device registers: please check otc1.boilerTemperature in the command"
         ]
       }
     },
@@ -6067,16 +6067,16 @@
         "fPort": 100,
         "Type": "Reading",
         "Reading": [
-          "channel1.configurationAlarm",
-          "channel1.boilerCommunicationAlarm",
-          "channel1.thermostatCommunicationAlarm",
-          "channel1.boilerFaultAlarm",
-          "channel1.thermostatSourceWarning",
-          "channel2.configurationAlarm",
-          "channel2.boilerCommunicationAlarm",
-          "channel2.thermostatCommunicationAlarm",
-          "channel2.boilerFaultAlarm",
-          "channel2.thermostatSourceWarning"
+          "otc1.configurationAlarm",
+          "otc1.boilerCommunicationAlarm",
+          "otc1.thermostatCommunicationAlarm",
+          "otc1.boilerFaultAlarm",
+          "otc1.thermostatSourceWarning",
+          "otc2.configurationAlarm",
+          "otc2.boilerCommunicationAlarm",
+          "otc2.thermostatCommunicationAlarm",
+          "otc2.boilerFaultAlarm",
+          "otc2.thermostatSourceWarning"
         ]
       },
       "expected": {
@@ -6090,12 +6090,12 @@
         "fPort": 100,
         "Type": "Reading",
         "Reading": [
-          "channel2.heatingCurveValue",
-          "channel2.calculatedBoilerSetpoint",
-          "channel2.outsideTemperatureInput",
-          "channel2.dewpointTemperatureInput",
-          "channel2.deltaRoomTemperatureInput",
-          "channel2.externalHeatDemand"
+          "otc2.heatingCurveValue",
+          "otc2.calculatedBoilerSetpoint",
+          "otc2.outsideTemperatureInput",
+          "otc2.dewpointTemperatureInput",
+          "otc2.deltaRoomTemperatureInput",
+          "otc2.externalHeatDemand"
         ]
       },
       "expected": {
@@ -6109,16 +6109,16 @@
         "fPort": 100,
         "Type": "Reading",
         "Reading": [
-          "channel1.operationMode",
-          "channel1.circuitEnabled",
-          "channel1.thermostatWatchdogTimeout",
-          "channel1.boilerWatchdogTimeout",
-          "channel1.thermostatEnabled",
-          "channel1.boilerCentralHeating",
-          "channel1.boilerDomesticHotWater",
-          "channel1.boilerCooling",
-          "channel1.boilerOutsideTemperatureCompensation",
-          "channel1.boilerCentralHeating2"
+          "otc1.operationMode",
+          "otc1.circuitEnabled",
+          "otc1.thermostatWatchdogTimeout",
+          "otc1.boilerWatchdogTimeout",
+          "otc1.thermostatEnabled",
+          "otc1.boilerCentralHeating",
+          "otc1.boilerDomesticHotWater",
+          "otc1.boilerCooling",
+          "otc1.boilerOutsideTemperatureCompensation",
+          "otc1.boilerCentralHeating2"
         ]
       },
       "expected": {
@@ -6136,14 +6136,14 @@
           "Mode": 0,
           "Status": 1,
           "Registers": [
-            "channel1.masterSlaveStatus",
-            "channel1.controlSetpoint",
-            "channel1.masterConfiguration",
-            "channel1.slaveConfiguration",
-            "channel1.remoteCommand",
-            "channel1.applicationFaults",
-            "channel1.remoteParameterFlags",
-            "channel1.remoteOverrideRoomSetpoint"
+            "otc1.masterSlaveStatus",
+            "otc1.controlSetpoint",
+            "otc1.masterConfiguration",
+            "otc1.slaveConfiguration",
+            "otc1.remoteCommand",
+            "otc1.applicationFaults",
+            "otc1.remoteParameterFlags",
+            "otc1.remoteOverrideRoomSetpoint"
           ]
         }
       },
@@ -6159,14 +6159,14 @@
         "Type": "Periodic",
         "Periodic": {
           "Registers": [
-            "channel2.masterSlaveStatus",
-            "channel2.controlSetpoint",
-            "channel2.masterConfiguration",
-            "channel2.slaveConfiguration",
-            "channel2.remoteCommand",
-            "channel2.applicationFaults",
-            "channel2.remoteParameterFlags",
-            "channel2.remoteOverrideRoomSetpoint"
+            "otc2.masterSlaveStatus",
+            "otc2.controlSetpoint",
+            "otc2.masterConfiguration",
+            "otc2.slaveConfiguration",
+            "otc2.remoteCommand",
+            "otc2.applicationFaults",
+            "otc2.remoteParameterFlags",
+            "otc2.remoteOverrideRoomSetpoint"
           ]
         }
       },
@@ -6185,14 +6185,14 @@
           "Mode": 0,
           "Status": 1,
           "Registers": [
-            "channel2.roomSetpoint",
-            "channel2.relativeModulationLevel",
-            "channel2.centralHeatingWaterPressure",
-            "channel2.roomTemperature",
-            "channel2.boilerFlowWaterTemperature",
-            "channel2.domesticHotWaterTemperature",
-            "channel2.outsideTemperature",
-            "channel2.returnWaterTemperature"
+            "otc2.roomSetpoint",
+            "otc2.relativeModulationLevel",
+            "otc2.centralHeatingWaterPressure",
+            "otc2.roomTemperature",
+            "otc2.boilerFlowWaterTemperature",
+            "otc2.domesticHotWaterTemperature",
+            "otc2.outsideTemperature",
+            "otc2.returnWaterTemperature"
           ]
         }
       },
@@ -6223,9 +6223,9 @@
         "Periodic": {
           "UplinkInterval": 15,
           "Registers": [
-            "channel1.calculatedBoilerSetpoint",
-            "channel2.configurationAlarm",
-            "channel1.dataId34"
+            "otc1.calculatedBoilerSetpoint",
+            "otc2.configurationAlarm",
+            "otc1.dataId34"
           ]
         }
       },
@@ -6241,7 +6241,7 @@
         "Type": "Periodic",
         "Periodic": {
           "Registers": [
-            "channel1.boilerTemperature"
+            "otc1.boilerTemperature"
           ]
         }
       },
@@ -6249,7 +6249,7 @@
         "fPort": 1,
         "bytes": "",
         "errors": [
-          "Register not found in the device registers: please check channel1.boilerTemperature in the command"
+          "Register not found in the device registers: please check otc1.boilerTemperature in the command"
         ]
       }
     },
@@ -6916,13 +6916,13 @@
       }
     },
     {
-      "name": "config: Modbus settings are device-wide, channel1.modbusAddress rejected",
+      "name": "config: Modbus settings are device-wide, otc1.modbusAddress rejected",
       "input": {
         "fPort": 50,
         "Type": "Config",
         "Config": [
           {
-            "Param": "channel1.modbusAddress",
+            "Param": "otc1.modbusAddress",
             "Value": 10
           }
         ]
@@ -6931,7 +6931,7 @@
         "fPort": 50,
         "bytes": "",
         "errors": [
-          "Register not found in the device registers: please check channel1.modbusAddress in the command"
+          "Register not found in the device registers: please check otc1.modbusAddress in the command"
         ]
       }
     },
@@ -6950,7 +6950,7 @@
             "Value": "EVEN"
           },
           {
-            "Param": "channel1.controlStrategy",
+            "Param": "otc1.controlStrategy",
             "Value": 3
           }
         ]
@@ -7153,13 +7153,13 @@
       }
     },
     {
-      "name": "config: OpenTherm Port Pairing is device-wide, channel1.openThermPortPairing rejected",
+      "name": "config: OpenTherm Port Pairing is device-wide, otc1.openThermPortPairing rejected",
       "input": {
         "fPort": 50,
         "Type": "Config",
         "Config": [
           {
-            "Param": "channel1.openThermPortPairing",
+            "Param": "otc1.openThermPortPairing",
             "Value": 1
           }
         ]
@@ -7168,7 +7168,7 @@
         "fPort": 50,
         "bytes": "",
         "errors": [
-          "Register not found in the device registers: please check channel1.openThermPortPairing in the command"
+          "Register not found in the device registers: please check otc1.openThermPortPairing in the command"
         ]
       }
     },
@@ -7183,11 +7183,11 @@
             "Value": "CROSSED"
           },
           {
-            "Param": "channel1.circuitEnabled",
+            "Param": "otc1.circuitEnabled",
             "Value": "ENABLED"
           },
           {
-            "Param": "channel2.circuitEnabled",
+            "Param": "otc2.circuitEnabled",
             "Value": 1
           }
         ]
@@ -7218,8 +7218,8 @@
         "Type": "Reading",
         "Reading": [
           "openThermPortPairing",
-          "channel1.circuitEnabled",
-          "channel2.circuitEnabled"
+          "otc1.circuitEnabled",
+          "otc2.circuitEnabled"
         ]
       },
       "expected": {
@@ -7400,13 +7400,13 @@
       }
     },
     {
-      "name": "config: LoRa Antenna Path is device-wide, channel1.loraAntennaPath rejected",
+      "name": "config: LoRa Antenna Path is device-wide, otc1.loraAntennaPath rejected",
       "input": {
         "fPort": 50,
         "Type": "Config",
         "Config": [
           {
-            "Param": "channel1.loraAntennaPath",
+            "Param": "otc1.loraAntennaPath",
             "Value": 1
           }
         ]
@@ -7415,7 +7415,7 @@
         "fPort": 50,
         "bytes": "",
         "errors": [
-          "Register not found in the device registers: please check channel1.loraAntennaPath in the command"
+          "Register not found in the device registers: please check otc1.loraAntennaPath in the command"
         ]
       }
     },
@@ -7491,13 +7491,13 @@
       }
     },
     {
-      "name": "config: channel1.thermostatPresent is read-only",
+      "name": "config: otc1.thermostatPresent is read-only",
       "input": {
         "fPort": 50,
         "Type": "Config",
         "Config": [
           {
-            "Param": "channel1.thermostatPresent",
+            "Param": "otc1.thermostatPresent",
             "Value": 1
           }
         ]
@@ -7506,18 +7506,18 @@
         "fPort": 50,
         "bytes": "",
         "errors": [
-          "Register not writable: please check channel1.thermostatPresent in the command"
+          "Register not writable: please check otc1.thermostatPresent in the command"
         ]
       }
     },
     {
-      "name": "config: channel2.thermostatPresent by label is read-only",
+      "name": "config: otc2.thermostatPresent by label is read-only",
       "input": {
         "fPort": 50,
         "Type": "Config",
         "Config": [
           {
-            "Param": "channel2.thermostatPresent",
+            "Param": "otc2.thermostatPresent",
             "Value": "NOT_PRESENT"
           }
         ]
@@ -7526,7 +7526,7 @@
         "fPort": 50,
         "bytes": "",
         "errors": [
-          "Register not writable: please check channel2.thermostatPresent in the command"
+          "Register not writable: please check otc2.thermostatPresent in the command"
         ]
       }
     },
@@ -7556,8 +7556,8 @@
         "fPort": 100,
         "Type": "Reading",
         "Reading": [
-          "channel1.thermostatPresent",
-          "channel2.thermostatPresent"
+          "otc1.thermostatPresent",
+          "otc2.thermostatPresent"
         ]
       },
       "expected": {
@@ -7590,10 +7590,10 @@
         "Periodic": {
           "UplinkInterval": 15,
           "Registers": [
-            "channel1.thermostatPresent",
-            "channel1.thermostatCommunicationAlarm",
-            "channel2.thermostatPresent",
-            "channel2.thermostatCommunicationAlarm"
+            "otc1.thermostatPresent",
+            "otc1.thermostatCommunicationAlarm",
+            "otc2.thermostatPresent",
+            "otc2.thermostatCommunicationAlarm"
           ]
         }
       },
@@ -7609,7 +7609,7 @@
         "Type": "Config",
         "Config": [
           {
-            "Param": "channel1.boilerReset",
+            "Param": "otc1.boilerReset",
             "Value": 1
           }
         ]
@@ -7626,7 +7626,7 @@
         "Type": "Config",
         "Config": [
           {
-            "Param": "channel2.boilerReset",
+            "Param": "otc2.boilerReset",
             "Value": "PENDING"
           }
         ]
@@ -7643,11 +7643,11 @@
         "Type": "Config",
         "Config": [
           {
-            "Param": "channel1.boilerReset",
+            "Param": "otc1.boilerReset",
             "Value": 1
           },
           {
-            "Param": "channel2.boilerReset",
+            "Param": "otc2.boilerReset",
             "Value": 1
           }
         ]
@@ -7664,11 +7664,11 @@
         "Type": "Config",
         "Config": [
           {
-            "Param": "channel2.circuitEnabled",
+            "Param": "otc2.circuitEnabled",
             "Value": 1
           },
           {
-            "Param": "channel2.boilerReset",
+            "Param": "otc2.boilerReset",
             "Value": 1
           }
         ]
@@ -7685,7 +7685,7 @@
         "Type": "Config",
         "Config": [
           {
-            "Param": "channel1.boilerReset",
+            "Param": "otc1.boilerReset",
             "Value": 0
           }
         ]
@@ -7694,7 +7694,7 @@
         "fPort": 50,
         "bytes": "",
         "errors": [
-          "Invalid data in the command: please check channel1.boilerReset in the command"
+          "Invalid data in the command: please check otc1.boilerReset in the command"
         ]
       }
     },
@@ -7705,7 +7705,7 @@
         "Type": "Config",
         "Config": [
           {
-            "Param": "channel1.boilerReset",
+            "Param": "otc1.boilerReset",
             "Value": 2
           }
         ]
@@ -7714,7 +7714,7 @@
         "fPort": 50,
         "bytes": "",
         "errors": [
-          "Invalid data in the command: please check channel1.boilerReset in the command"
+          "Invalid data in the command: please check otc1.boilerReset in the command"
         ]
       }
     },
@@ -7725,7 +7725,7 @@
         "Type": "Config",
         "Config": [
           {
-            "Param": "channel2.boilerReset",
+            "Param": "otc2.boilerReset",
             "Value": "COMPLETED"
           }
         ]
@@ -7734,7 +7734,7 @@
         "fPort": 50,
         "bytes": "",
         "errors": [
-          "Invalid data in the command: please check channel2.boilerReset in the command"
+          "Invalid data in the command: please check otc2.boilerReset in the command"
         ]
       }
     },
@@ -7745,7 +7745,7 @@
         "Type": "Config",
         "Config": [
           {
-            "Param": "channel2.boilerReset",
+            "Param": "otc2.boilerReset",
             "Value": "NONE"
           }
         ]
@@ -7754,7 +7754,7 @@
         "fPort": 50,
         "bytes": "",
         "errors": [
-          "Invalid data in the command: please check channel2.boilerReset in the command"
+          "Invalid data in the command: please check otc2.boilerReset in the command"
         ]
       }
     },
@@ -7784,8 +7784,8 @@
         "fPort": 100,
         "Type": "Reading",
         "Reading": [
-          "channel1.boilerReset",
-          "channel2.boilerReset"
+          "otc1.boilerReset",
+          "otc2.boilerReset"
         ]
       },
       "expected": {
@@ -7818,8 +7818,8 @@
         "Periodic": {
           "UplinkInterval": 15,
           "Registers": [
-            "channel1.boilerReset",
-            "channel1.boilerFaultAlarm"
+            "otc1.boilerReset",
+            "otc1.boilerFaultAlarm"
           ]
         }
       },

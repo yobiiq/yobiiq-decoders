@@ -57,7 +57,7 @@
 - The answer comes as an uplink on fPort 100.
 
 
-4. Two OpenTherm circuits: channel1 and channel2
+4. Two OpenTherm circuits: otc1 and otc2
 
 The BC has two OpenTherm circuits, OTC1 and OTC2, each with a boiler port and a thermostat port;
 the OpenTherm Port Pairing (example 12) selects the thermostat port of each circuit.
@@ -65,27 +65,27 @@ The BC-OT1-GBS has OTC1 only: it never sends OTC2 registers or alarms, and it re
 that writes one.
 Every register below the generic ones exists once per circuit, but the Modbus settings (example 11),
 the OpenTherm Port Pairing (example 12) and the LoRa Antenna Path (example 14), which are
-device-wide. Uplinks decode the registers of OTC1 into the object "channel1" and the ones of OTC2
-into "channel2":
+device-wide. Uplinks decode the registers of OTC1 into the object "otc1" and the ones of OTC2
+into "otc2":
 
 {
     "dataloggerTimestamp": 1767225600,
-    "channel1": {
+    "otc1": {
         "boilerFlowWaterTemperature": {"status": "REFRESHED", "value": 45.5}
     },
-    "channel2": {
+    "otc2": {
         "boilerFlowWaterTemperature": {"status": "NOT_REFRESHED", "value": 60.25}
     }
 }
 
-Commands name a circuit register channel1.<name> (OTC1) or channel2.<name> (OTC2), for example
-"channel1.controlStrategy"; the generic registers and the device-wide settings keep their name
+Commands name a circuit register otc1.<name> (OTC1) or otc2.<name> (OTC2), for example
+"otc1.controlStrategy"; the generic registers and the device-wide settings keep their name
 ("adr", "modbusAddress", "openThermPortPairing", "loraAntennaPath"). One command may mix both
 circuits, generic registers and device-wide settings.
 
 - On the air, the register address of OTC2 is the one of OTC1 plus 0x0100 (control strategy
   0x1120 on OTC1, 0x1220 on OTC2; Data-ID 25 0x5119 and 0x5219).
-- Both circuits run at the factory. Disable an unused circuit with channel2.circuitEnabled
+- Both circuits run at the factory. Disable an unused circuit with otc2.circuitEnabled
   (example 9), so that its missing boiler raises no communication alarm.
 
 
@@ -99,14 +99,14 @@ circuits, generic registers and device-wide settings.
         "Mode": 0,
         "Status": 1,
         "Registers": [
-            "channel1.roomSetpoint",
-            "channel1.relativeModulationLevel",
-            "channel1.centralHeatingWaterPressure",
-            "channel1.roomTemperature",
-            "channel1.boilerFlowWaterTemperature",
-            "channel1.domesticHotWaterTemperature",
-            "channel1.outsideTemperature",
-            "channel1.returnWaterTemperature"
+            "otc1.roomSetpoint",
+            "otc1.relativeModulationLevel",
+            "otc1.centralHeatingWaterPressure",
+            "otc1.roomTemperature",
+            "otc1.boilerFlowWaterTemperature",
+            "otc1.domesticHotWaterTemperature",
+            "otc1.outsideTemperature",
+            "otc1.returnWaterTemperature"
         ]
     }
 }
@@ -135,18 +135,18 @@ circuits, generic registers and device-wide settings.
 Each OpenTherm Data-ID (0 to 127) of each circuit is a read only register, named after its
 OpenTherm 2.2 meaning (roomTemperature is Data-ID 24, outsideTemperature Data-ID 27, ...). Any
 Data-ID can also be named dataId<Data-ID> in a Reading or a Periodic command, for example
-"channel1.dataId24" or "channel2.dataId34"; the Data-IDs without a name below decode as
+"otc1.dataId24" or "otc2.dataId34"; the Data-IDs without a name below decode as
 dataId<Data-ID>, with their two data bytes in hexadecimal.
 
 {
     "fPort": 100,
     "Type": "Reading",
     "Reading": [
-        "channel1.masterSlaveStatus",
-        "channel1.roomTemperature",
-        "channel1.outsideTemperature",
-        "channel2.masterSlaveStatus",
-        "channel2.dataId34"
+        "otc1.masterSlaveStatus",
+        "otc1.roomTemperature",
+        "otc1.outsideTemperature",
+        "otc2.masterSlaveStatus",
+        "otc2.dataId34"
     ]
 }
 
@@ -176,23 +176,23 @@ dataId<Data-ID>, with their two data bytes in hexadecimal.
     "Type": "Config",
     "Config": [
         {
-            "Param": "channel1.operationMode",
+            "Param": "otc1.operationMode",
             "Value": "CONTROLLER"
         },
         {
-            "Param": "channel1.controlStrategy",
+            "Param": "otc1.controlStrategy",
             "Value": "HEATING_CURVE"
         },
         {
-            "Param": "channel1.thermostatEnabled",
+            "Param": "otc1.thermostatEnabled",
             "Value": "DISABLED"
         },
         {
-            "Param": "channel1.boilerCentralHeating",
+            "Param": "otc1.boilerCentralHeating",
             "Value": "ENABLED"
         },
         {
-            "Param": "channel1.boilerDomesticHotWater",
+            "Param": "otc1.boilerDomesticHotWater",
             "Value": "ENABLED"
         }
     ]
@@ -229,43 +229,43 @@ dataId<Data-ID>, with their two data bytes in hexadecimal.
     "Type": "Config",
     "Config": [
         {
-            "Param": "channel1.heatingCurveOutsideTemperature1",
+            "Param": "otc1.heatingCurveOutsideTemperature1",
             "Value": -10
         },
         {
-            "Param": "channel1.heatingCurveSupplyTemperature1",
+            "Param": "otc1.heatingCurveSupplyTemperature1",
             "Value": 60
         },
         {
-            "Param": "channel1.heatingCurveOutsideTemperature2",
+            "Param": "otc1.heatingCurveOutsideTemperature2",
             "Value": 20
         },
         {
-            "Param": "channel1.heatingCurveSupplyTemperature2",
+            "Param": "otc1.heatingCurveSupplyTemperature2",
             "Value": 20
         },
         {
-            "Param": "channel1.heatingCurveMinimumTemperature",
+            "Param": "otc1.heatingCurveMinimumTemperature",
             "Value": 10
         },
         {
-            "Param": "channel1.heatingCurveMaximumTemperature",
+            "Param": "otc1.heatingCurveMaximumTemperature",
             "Value": 80
         },
         {
-            "Param": "channel1.compensationFactorHigh",
+            "Param": "otc1.compensationFactorHigh",
             "Value": 5
         },
         {
-            "Param": "channel1.compensationFactorLow",
+            "Param": "otc1.compensationFactorLow",
             "Value": 5
         },
         {
-            "Param": "channel1.compensationMinimum",
+            "Param": "otc1.compensationMinimum",
             "Value": -3
         },
         {
-            "Param": "channel1.compensationMaximum",
+            "Param": "otc1.compensationMaximum",
             "Value": 3
         }
     ]
@@ -291,7 +291,7 @@ dataId<Data-ID>, with their two data bytes in hexadecimal.
 - fixedSetpoint (strategy 1): 0 to 100 degC, factory value 60 degC.
 - defaultBoilerSetpoint (0.01 to 100 degC, factory value 40 degC) is sent to the boiler while an
   input of the strategy is missing; configurationAlarm then names the missing input.
-- The same command for OTC2 names channel2.heatingCurveOutsideTemperature1, ...
+- The same command for OTC2 names otc2.heatingCurveOutsideTemperature1, ...
 
 
 9. Inputs and circuit (fPort 50)
@@ -301,23 +301,23 @@ dataId<Data-ID>, with their two data bytes in hexadecimal.
     "Type": "Config",
     "Config": [
         {
-            "Param": "channel1.outsideTemperatureInput",
+            "Param": "otc1.outsideTemperatureInput",
             "Value": -5.25
         },
         {
-            "Param": "channel1.dewpointTemperatureInput",
+            "Param": "otc1.dewpointTemperatureInput",
             "Value": 12.3
         },
         {
-            "Param": "channel1.deltaRoomTemperatureInput",
+            "Param": "otc1.deltaRoomTemperatureInput",
             "Value": -0.5
         },
         {
-            "Param": "channel2.externalHeatDemand",
+            "Param": "otc2.externalHeatDemand",
             "Value": 55
         },
         {
-            "Param": "channel2.circuitEnabled",
+            "Param": "otc2.circuitEnabled",
             "Value": "ENABLED"
         }
     ]
@@ -340,7 +340,7 @@ dataId<Data-ID>, with their two data bytes in hexadecimal.
     "Type": "Config",
     "Config": [
         {
-            "Param": "channel2.externalHeatDemand",
+            "Param": "otc2.externalHeatDemand",
             "Value": null
         }
     ]
@@ -363,11 +363,11 @@ dataId<Data-ID>, with their two data bytes in hexadecimal.
     "Type": "Config",
     "Config": [
         {
-            "Param": "channel1.thermostatWatchdogTimeout",
+            "Param": "otc1.thermostatWatchdogTimeout",
             "Value": 1800
         },
         {
-            "Param": "channel1.boilerWatchdogTimeout",
+            "Param": "otc1.boilerWatchdogTimeout",
             "Value": 1800
         }
     ]
@@ -389,7 +389,7 @@ dataId<Data-ID>, with their two data bytes in hexadecimal.
 
 {
     "dataloggerTimestamp": 1767225600,
-    "channel1": {
+    "otc1": {
         "boilerFaultAlarm": "ALARM",
         "applicationFaults": {
             "status": "REFRESHED",
@@ -418,8 +418,8 @@ dataId<Data-ID>, with their two data bytes in hexadecimal.
     "fPort": 100,
     "Type": "Reading",
     "Reading": [
-        "channel1.thermostatPresent",
-        "channel2.thermostatPresent"
+        "otc1.thermostatPresent",
+        "otc2.thermostatPresent"
     ]
 }
 
@@ -530,7 +530,7 @@ dataId<Data-ID>, with their two data bytes in hexadecimal.
     "Type": "Config",
     "Config": [
         {
-            "Param": "channel1.boilerReset",
+            "Param": "otc1.boilerReset",
             "Value": 1
         }
     ]
@@ -551,7 +551,7 @@ dataId<Data-ID>, with their two data bytes in hexadecimal.
     "fPort": 100,
     "Type": "Reading",
     "Reading": [
-        "channel1.boilerReset"
+        "otc1.boilerReset"
     ]
 }
 
@@ -589,9 +589,9 @@ dataId<Data-ID>, with their two data bytes in hexadecimal.
 
 
 ******************  List of registers ********************
-(R) readable, (W) writable, (RW) both. Circuit registers exist as channel1.<name> (OTC1) and
-channel2.<name> (OTC2). Other OpenTherm Data-IDs: channel1.dataId<Data-ID>,
-channel2.dataId<Data-ID> (R).
+(R) readable, (W) writable, (RW) both. Circuit registers exist as otc1.<name> (OTC1) and
+otc2.<name> (OTC2). Other OpenTherm Data-IDs: otc1.dataId<Data-ID>,
+otc2.dataId<Data-ID> (R).
 
 Generic registers:
 buildingName (RW)
@@ -649,7 +649,7 @@ modbusParity (RW)
 modbusStopBits (RW)
 modbusAddress (RW)
 
-Circuit registers (channel1.<name> and channel2.<name>):
+Circuit registers (otc1.<name> and otc2.<name>):
 controlStrategy (RW)
 fixedSetpoint (RW)
 outsideTemperatureInput (RW)
