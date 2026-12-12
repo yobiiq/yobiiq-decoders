@@ -13,22 +13,22 @@
  *                Written in ES3 syntax without ES5+ library calls, console or global state between calls.
  *
  * @author      Fostin Kpodar <f.kpodar@yobiiq.com>
- * @version     1.3.0
+ * @version     1.3.1
  * @copyright   YOBIIQ B.V. | https://www.yobiiq.com
  *
  * @release     16-07-2026
- * @update      04-12-2026
+ * @update      12-12-2026
  *
  * @product     26000x   IQ DEM (compatible with DEM1, DEM2 and DEM4 models)
  *
- * @firmware    IQ DEM v1.3.0
+ * @firmware    IQ DEM v1.3.1
  *
  */
 
 
 // Added to every decoded uplink, without overwriting decoded fields.
 var CODEC_INFO = {
-    codecVersion: "1.3.0",
+    codecVersion: "1.3.1",
     genericModel: "IQ DEM",
     productCode: "26000x",
     manufacturer: "YOBIIQ B.V."
@@ -468,6 +468,12 @@ var REGISTERS = {
     // Model reported by the meter after each start, empty until the meter has answered.
     // deviceModel (0xFF67) is the firmware variant of the communication module: DEM1, DEM2 or DEM4.
     "0xEE3F": {NAME: "meterModel", TYPE: "STR", RW: "R"},
+
+    /* Device settings */
+    // LoRa Antenna Path: the antenna of the LoRa radio. INTERNAL (firmware default): the internal antenna.
+    // EXTERNAL: an external antenna. Stored, and taken at once, without a device restart. Devices with the
+    // LoRa antenna switch (TCXO board) only: other devices answer it as an unknown register.
+    "0x7000": {NAME: "loraAntennaPath", TYPE: "ENUM", RW: "RW", VALUES: {0: "INTERNAL", 1: "EXTERNAL"}},
 
     /* Serial link to the meter */
     "0x6000": {NAME: "serialWatchdogAlarm", TYPE: "ENUM", RW: "R", VALUES: NORMAL_ALARM},

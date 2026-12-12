@@ -237,6 +237,36 @@
 - lorawanWatchdogAlarm reads ALARM while the network is lost.
 
 
+12. LoRa Antenna Path: antenna of the LoRa radio (fPort 50)
+
+{
+    "fPort": 50,
+    "Type": "Config",
+    "Config": [
+        {
+            "Param": "loraAntennaPath",
+            "Value": "EXTERNAL"
+        }
+    ]
+}
+
+- loraAntennaPath: 0 = INTERNAL (firmware default), the internal antenna. 1 = EXTERNAL, an
+  external antenna. Any other value is refused (the codec rejects the command).
+- The value is stored and the new antenna is used at once, without a device restart.
+- Devices with the LoRa antenna switch (TCXO board) only: other devices answer the command with a
+  failure (01) and leave it out of a read answer.
+- EXTERNAL without an external antenna can cut the LoRaWAN link: write INTERNAL back over BLE.
+- Read the antenna path (answer on fPort 100):
+
+{
+    "fPort": 100,
+    "Type": "Reading",
+    "Reading": [
+        "loraAntennaPath"
+    ]
+}
+
+
 ******************  List of registers ********************
 (R) readable, (W) writable, (RW) both. Values that only appear in uplinks (alarms) are not listed.
 
@@ -501,6 +531,7 @@ electricalCabinet (RW)
 electricalGroup (RW)
 meterFirmwareVersion (R)
 meterModel (R)
+loraAntennaPath (RW)
 serialWatchdogAlarm (R)
 serialModbusSlaveId (RW)
 serialStopBits (RW)

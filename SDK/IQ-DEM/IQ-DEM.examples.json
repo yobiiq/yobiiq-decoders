@@ -1,8 +1,8 @@
 {
   "codec": "IQ-DEM.js",
-  "codecVersion": "1.3.0",
+  "codecVersion": "1.3.1",
   "uplinkCommon": {
-    "codecVersion": "1.3.0",
+    "codecVersion": "1.3.1",
     "genericModel": "IQ DEM",
     "productCode": "26000x",
     "manufacturer": "YOBIIQ B.V."
@@ -628,6 +628,52 @@
         "data": {
           "meterModel": "",
           "deviceModel": "DEM1"
+        }
+      }
+    },
+    {
+      "name": "read response: LoRa Antenna Path internal (firmware default)",
+      "fPort": 100,
+      "payload": "7000 00",
+      "payloadHex": "700000",
+      "expected": {
+        "data": {
+          "loraAntennaPath": "INTERNAL"
+        }
+      }
+    },
+    {
+      "name": "read response: LoRa Antenna Path external",
+      "fPort": 100,
+      "payload": "7000 01",
+      "payloadHex": "700001",
+      "expected": {
+        "data": {
+          "loraAntennaPath": "EXTERNAL"
+        }
+      }
+    },
+    {
+      "name": "read response: unknown LoRa Antenna Path value is labelled",
+      "fPort": 100,
+      "payload": "7000 02",
+      "payloadHex": "700002",
+      "expected": {
+        "data": {
+          "loraAntennaPath": "UNKNOWN (2)"
+        }
+      }
+    },
+    {
+      "name": "periodic: LoRa Antenna Path and device model (fPort 3)",
+      "fPort": 3,
+      "payload": "FF01 6955B900 7000 01 FF67 0444454D34",
+      "payloadHex": "FF016955B900700001FF670444454D34",
+      "expected": {
+        "data": {
+          "dataloggerTimestamp": 1767225600,
+          "loraAntennaPath": "EXTERNAL",
+          "deviceModel": "DEM4"
         }
       }
     },
@@ -2325,6 +2371,128 @@
         "errors": [
           "Register not writable: please check meterModel in the command"
         ]
+      }
+    },
+    {
+      "name": "config: LoRa Antenna Path EXTERNAL by label",
+      "input": {
+        "fPort": 50,
+        "Type": "Config",
+        "Config": [
+          {
+            "Param": "loraAntennaPath",
+            "Value": "EXTERNAL"
+          }
+        ]
+      },
+      "expected": {
+        "fPort": 50,
+        "bytes": "700001"
+      }
+    },
+    {
+      "name": "config: LoRa Antenna Path INTERNAL by label",
+      "input": {
+        "fPort": 50,
+        "Type": "Config",
+        "Config": [
+          {
+            "Param": "loraAntennaPath",
+            "Value": "INTERNAL"
+          }
+        ]
+      },
+      "expected": {
+        "fPort": 50,
+        "bytes": "700000"
+      }
+    },
+    {
+      "name": "config: LoRa Antenna Path 1 (external) by number",
+      "input": {
+        "fPort": 50,
+        "Type": "Config",
+        "Config": [
+          {
+            "Param": "loraAntennaPath",
+            "Value": 1
+          }
+        ]
+      },
+      "expected": {
+        "fPort": 50,
+        "bytes": "700001"
+      }
+    },
+    {
+      "name": "config: LoRa Antenna Path 0 (internal) by number",
+      "input": {
+        "fPort": 50,
+        "Type": "Config",
+        "Config": [
+          {
+            "Param": "loraAntennaPath",
+            "Value": 0
+          }
+        ]
+      },
+      "expected": {
+        "fPort": 50,
+        "bytes": "700000"
+      }
+    },
+    {
+      "name": "config: LoRa Antenna Path 2 rejected",
+      "input": {
+        "fPort": 50,
+        "Type": "Config",
+        "Config": [
+          {
+            "Param": "loraAntennaPath",
+            "Value": 2
+          }
+        ]
+      },
+      "expected": {
+        "fPort": 50,
+        "bytes": "",
+        "errors": [
+          "Invalid data in the command: please check loraAntennaPath in the command"
+        ]
+      }
+    },
+    {
+      "name": "config: unknown LoRa Antenna Path label rejected",
+      "input": {
+        "fPort": 50,
+        "Type": "Config",
+        "Config": [
+          {
+            "Param": "loraAntennaPath",
+            "Value": "AUTO"
+          }
+        ]
+      },
+      "expected": {
+        "fPort": 50,
+        "bytes": "",
+        "errors": [
+          "Invalid data in the command: please check loraAntennaPath in the command"
+        ]
+      }
+    },
+    {
+      "name": "reading: LoRa Antenna Path",
+      "input": {
+        "fPort": 100,
+        "Type": "Reading",
+        "Reading": [
+          "loraAntennaPath"
+        ]
+      },
+      "expected": {
+        "fPort": 100,
+        "bytes": "FFCC 7000"
       }
     },
     {
