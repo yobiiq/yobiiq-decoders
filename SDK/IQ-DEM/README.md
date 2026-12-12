@@ -74,6 +74,6 @@ firmware/
 
 Firmware | Codec | DEM1 | DEM2 | DEM4 | Changes
 ---|---|---|---|---|---
-v1.3.1 | 1.3.1 | Not published yet | Not published yet | Not published yet | LoRa Antenna Path register 0x7000 (devices with the LoRa antenna switch, TCXO board)
+v1.3.1 | 1.3.1 | [IQ-DEM1_v1.3.1.bin](firmware/v1.3.1/IQ-DEM1_v1.3.1.bin) | [IQ-DEM2_v1.3.1.bin](firmware/v1.3.1/IQ-DEM2_v1.3.1.bin) | [IQ-DEM4_v1.3.1.bin](firmware/v1.3.1/IQ-DEM4_v1.3.1.bin) | [CHANGELOG.md](firmware/v1.3.1/CHANGELOG.md)
 v1.3.0 | 1.3.0 | [IQ-DEM1_v1.3.0.bin](firmware/v1.3.0/IQ-DEM1_v1.3.0.bin) | [IQ-DEM2_v1.3.0.bin](firmware/v1.3.0/IQ-DEM2_v1.3.0.bin) | [IQ-DEM4_v1.3.0.bin](firmware/v1.3.0/IQ-DEM4_v1.3.0.bin) | [CHANGELOG.md](firmware/v1.3.0/CHANGELOG.md)
 v1.2.0 | 1.2.0 | [IQ-DEM1_v1.2.0.bin](firmware/v1.2.0/IQ-DEM1_v1.2.0.bin) | [IQ-DEM2_v1.2.0.bin](firmware/v1.2.0/IQ-DEM2_v1.2.0.bin) | [IQ-DEM4_v1.2.0.bin](firmware/v1.2.0/IQ-DEM4_v1.2.0.bin) | [CHANGELOG.md](firmware/v1.2.0/CHANGELOG.md)
